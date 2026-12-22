@@ -856,15 +856,39 @@ code, pre {
 .formula-box {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
+  border-radius: 12px;
+  padding: 14px 16px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  font-size: 14.5px;
+  font-size: 14.8px;
+  line-height: 1.9;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .formula-box .katex-display {
-  margin: 0.4em 0;
+  margin: 0;
+  padding: 6px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.formula-box .katex-display + .katex-display {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 12px;
+}
+
+.katex {
+  padding: 0 2px;
+  font-size: 1.06em;
+}
+
+.algo-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .block-label {
@@ -1620,11 +1644,13 @@ mark.hl {
     padding: 13px 13px;
   }
   .formula-box {
-    padding: 9px 10px;
-    font-size: 13.5px;
+    padding: 11px 12px;
+    font-size: 13.8px;
+    gap: 6px;
   }
   .formula-box .katex-display {
-    font-size: 0.88em;
+    font-size: 0.92em;
+    padding: 5px 2px;
   }
   /* 数据结构算法画布窄屏精调 */
   .algo-panel {

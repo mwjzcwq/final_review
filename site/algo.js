@@ -669,6 +669,428 @@ window.AlgoViz = (function () {
     return steps;
   }
 
+  /* ========================= 完整 C++ 可运行代码库（随算法联动） ========================= */
+  const FULL_CPP_CODE = {
+    sort: {
+      quick: {
+        title: '快速排序（严蔚敏挖坑填数版 · 完整 C++）',
+        code: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int Partition(vector<int>& A, int low, int high) {
+    int pivot = A[low]; // 取区间首元素作枢轴
+    while (low < high) {
+        while (low < high && A[high] >= pivot) --high;
+        A[low] = A[high]; // 比枢轴小的移到左端
+        while (low < high && A[low] <= pivot) ++low;
+        A[high] = A[low]; // 比枢轴大的移到右端
+    }
+    A[low] = pivot; // 枢轴最终归位
+    return low;
+}
+
+void QuickSort(vector<int>& A, int low, int high) {
+    if (low < high) {
+        int pos = Partition(A, low, high);
+        QuickSort(A, low, pos - 1);
+        QuickSort(A, pos + 1, high);
+    }
+}
+
+int main() {
+    vector<int> A = {5, 1, 4, 3, 7, 2, 8, 6};
+    QuickSort(A, 0, (int)A.size() - 1);
+    for (int x : A) cout << x << " ";
+    return 0;
+}`
+      },
+      insert: {
+        title: '直接插入排序（完整 C++）',
+        code: `#include <iostream>
+#include <vector>
+using namespace std;
+
+void InsertSort(vector<int>& A) {
+    int n = (int)A.size();
+    for (int i = 1; i < n; ++i) {
+        int key = A[i];
+        int j = i - 1;
+        while (j >= 0 && A[j] > key) {
+            A[j + 1] = A[j]; // 大于 key 的元素依次后移
+            --j;
+        }
+        A[j + 1] = key; // 插入有序区正确位置
+    }
+}
+
+int main() {
+    vector<int> A = {76, 54, 109, 34, 86};
+    InsertSort(A);
+    for (int x : A) cout << x << " ";
+    return 0;
+}`
+      },
+      shell: {
+        title: '希尔排序（增量 dk = n/2 递减 · 完整 C++）',
+        code: `#include <iostream>
+#include <vector>
+using namespace std;
+
+void ShellSort(vector<int>& A) {
+    int n = (int)A.size();
+    for (int dk = n / 2; dk >= 1; dk /= 2) {
+        for (int i = dk; i < n; ++i) {
+            int key = A[i], j = i - dk;
+            while (j >= 0 && A[j] > key) {
+                A[j + dk] = A[j];
+                j -= dk;
+            }
+            A[j + dk] = key;
+        }
+    }
+}
+
+int main() {
+    vector<int> A = {49, 38, 65, 97, 76, 13, 27, 49};
+    ShellSort(A);
+    for (int x : A) cout << x << " ";
+    return 0;
+}`
+      },
+      heap: {
+        title: '堆排序（大根堆建堆与下滤 · 完整 C++）',
+        code: `#include <iostream>
+#include <vector>
+#include <utility>
+using namespace std;
+
+// 对以 root 为根、大小为 size 的子树向下调整为大根堆
+void HeapAdjust(vector<int>& A, int root, int size) {
+    int cur = root, key = A[root];
+    for (int child = 2 * cur + 1; child < size; child = 2 * cur + 1) {
+        if (child + 1 < size && A[child + 1] > A[child]) ++child;
+        if (A[child] > key) {
+            A[cur] = A[child];
+            cur = child;
+        } else break;
+    }
+    A[cur] = key;
+}
+
+void HeapSort(vector<int>& A) {
+    int n = (int)A.size();
+    for (int i = n / 2 - 1; i >= 0; --i) HeapAdjust(A, i, n);
+    for (int end = n - 1; end > 0; --end) {
+        swap(A[0], A[end]);      // 堆顶最大值换到末尾
+        HeapAdjust(A, 0, end);   // 重新调整剩余元素
+    }
+}
+
+int main() {
+    vector<int> A = {49, 38, 65, 97, 76, 13, 27, 49};
+    HeapSort(A);
+    for (int x : A) cout << x << " ";
+    return 0;
+}`
+      },
+      merge: {
+        title: '二路归并排序（稳定 O(n log n) · 完整 C++）',
+        code: `#include <iostream>
+#include <vector>
+using namespace std;
+
+void Merge(vector<int>& A, vector<int>& tmp, int l, int mid, int r) {
+    int i = l, j = mid + 1, k = l;
+    while (i <= mid && j <= r) {
+        tmp[k++] = (A[i] <= A[j]) ? A[i++] : A[j++];
+    }
+    while (i <= mid) tmp[k++] = A[i++];
+    while (j <= r) tmp[k++] = A[j++];
+    for (int p = l; p <= r; ++p) A[p] = tmp[p];
+}
+
+void MergeSort(vector<int>& A, vector<int>& tmp, int l, int r) {
+    if (l >= r) return;
+    int mid = l + (r - l) / 2;
+    MergeSort(A, tmp, l, mid);
+    MergeSort(A, tmp, mid + 1, r);
+    Merge(A, tmp, l, mid, r);
+}
+
+int main() {
+    vector<int> A = {49, 38, 65, 97, 76, 13, 27, 49};
+    vector<int> tmp(A.size());
+    MergeSort(A, tmp, 0, (int)A.size() - 1);
+    for (int x : A) cout << x << " ";
+    return 0;
+}`
+      },
+      bubble: {
+        title: '冒泡排序（带提前终止优化 · 完整 C++）',
+        code: `#include <iostream>
+#include <vector>
+#include <utility>
+using namespace std;
+
+void BubbleSort(vector<int>& A) {
+    int n = (int)A.size();
+    for (int i = 0; i < n - 1; ++i) {
+        bool swapped = false;
+        for (int j = 0; j < n - 1 - i; ++j) {
+            if (A[j] > A[j + 1]) {
+                swap(A[j], A[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) break; // 本趟无交换说明已有序
+    }
+}
+
+int main() {
+    vector<int> A = {49, 38, 65, 97, 76, 13, 27, 49};
+    BubbleSort(A);
+    for (int x : A) cout << x << " ";
+    return 0;
+}`
+      }
+    },
+    kmp: {
+      title: 'KMP 模式匹配（含 next & nextval · 完整 C++）',
+      code: `#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+// 0-based 标准版（与本校真题 next[0] = -1 完全一致！）
+vector<int> buildNext(const string& T) {
+    int m = (int)T.size();
+    vector<int> nxt(m, -1);
+    int i = 0, j = -1;
+    while (i < m - 1) {
+        if (j == -1 || T[i] == T[j]) {
+            ++i; ++j;
+            nxt[i] = j;
+        } else {
+            j = nxt[j];
+        }
+    }
+    return nxt;
+}
+
+vector<int> buildNextVal(const string& T) {
+    vector<int> nxt = buildNext(T);
+    vector<int> nxtval(T.size(), -1);
+    for (size_t i = 1; i < T.size(); ++i) {
+        if (nxt[i] != -1 && T[i] == T[nxt[i]]) nxtval[i] = nxtval[nxt[i]];
+        else nxtval[i] = nxt[i];
+    }
+    return nxtval;
+}
+
+int KMP(const string& S, const string& T, bool useNextVal = true) {
+    vector<int> nxt = useNextVal ? buildNextVal(T) : buildNext(T);
+    int i = 0, j = 0, n = (int)S.size(), m = (int)T.size();
+    while (i < n && j < m) {
+        if (j == -1 || S[i] == T[j]) { ++i; ++j; }
+        else j = nxt[j];
+    }
+    return (j == m) ? (i - m) : -1;
+}
+
+int main() {
+    string S = "ababaababaabab", T = "ababaabab";
+    cout << "Match index (0-based): " << KMP(S, T) << endl;
+    return 0;
+}`
+    },
+    dijkstra: {
+      title: 'Dijkstra 单源最短路 + 路径还原（完整 C++）',
+      code: `#include <iostream>
+#include <vector>
+using namespace std;
+
+const int INF = 0x3f3f3f3f;
+
+void Dijkstra(int n, int start, const vector<vector<int>>& g,
+              vector<int>& dist, vector<int>& path) {
+    dist.assign(n, INF);
+    path.assign(n, -1);
+    vector<bool> S(n, false);
+    dist[start] = 0;
+
+    for (int round = 0; round < n; ++round) {
+        int u = -1;
+        for (int i = 0; i < n; ++i)
+            if (!S[i] && (u == -1 || dist[i] < dist[u])) u = i;
+        if (u == -1 || dist[u] == INF) break;
+        S[u] = true; // 加入已确定集合 S
+
+        for (int v = 0; v < n; ++v) {
+            if (!S[v] && g[u][v] < INF && dist[u] + g[u][v] < dist[v]) {
+                dist[v] = dist[u] + g[u][v];
+                path[v] = u; // 记录前驱顶点
+            }
+        }
+    }
+}
+
+void printPath(int v, const vector<int>& path) {
+    if (v == -1) return;
+    printPath(path[v], path);
+    cout << "V" << v << " ";
+}
+
+int main() {
+    int n = 6;
+    vector<vector<int>> g(n, vector<int>(n, INF));
+    g[0][1]=10; g[0][2]=5; g[1][3]=1; g[1][2]=2;
+    g[2][1]=3;  g[2][3]=9; g[2][4]=2; g[3][5]=4; g[4][3]=6; g[4][5]=7;
+
+    vector<int> dist, path;
+    Dijkstra(n, 0, g, dist, path);
+    for (int i = 0; i < n; ++i) {
+        cout << "V0 -> V" << i << " dist=" << dist[i] << " path: ";
+        printPath(i, path);
+        cout << endl;
+    }
+    return 0;
+}`
+    },
+    tree: {
+      preorder: {
+        title: '二叉树先序遍历（递归 + 栈非递归 · 完整 C++）',
+        code: `#include <iostream>
+#include <stack>
+using namespace std;
+
+struct BiNode {
+    char data;
+    BiNode *lchild, *rchild;
+    BiNode(char c) : data(c), lchild(nullptr), rchild(nullptr) {}
+};
+
+// 递归版：根 -> 左 -> 右
+void PreOrder(BiNode* T) {
+    if (!T) return;
+    cout << T->data << " ";
+    PreOrder(T->lchild);
+    PreOrder(T->rchild);
+}
+
+// 非递归版（利用栈）
+void PreOrderIter(BiNode* root) {
+    if (!root) return;
+    stack<BiNode*> st;
+    st.push(root);
+    while (!st.empty()) {
+        BiNode* p = st.top(); st.pop();
+        cout << p->data << " ";
+        if (p->rchild) st.push(p->rchild); // 先压右再压左，保证左先出栈
+        if (p->lchild) st.push(p->lchild);
+    }
+}`
+      },
+      inorder: {
+        title: '二叉树中序遍历（递归 + 栈非递归 · 完整 C++）',
+        code: `#include <iostream>
+#include <stack>
+using namespace std;
+
+struct BiNode {
+    char data;
+    BiNode *lchild, *rchild;
+};
+
+// 递归版：左 -> 根 -> 右
+void InOrder(BiNode* T) {
+    if (!T) return;
+    InOrder(T->lchild);
+    cout << T->data << " ";
+    InOrder(T->rchild);
+}
+
+// 非递归版（高频必考！）
+void InOrderIter(BiNode* root) {
+    stack<BiNode*> st;
+    BiNode* p = root;
+    while (p || !st.empty()) {
+        while (p) { st.push(p); p = p->lchild; } // 一路向左入栈
+        p = st.top(); st.pop();
+        cout << p->data << " ";                  // 出栈即访问
+        p = p->rchild;                           // 转向右子树
+    }
+}`
+      },
+      postorder: {
+        title: '二叉树后序遍历 & 后序销毁（完整 C++）',
+        code: `#include <iostream>
+#include <stack>
+using namespace std;
+
+struct BiNode {
+    char data;
+    BiNode *lchild, *rchild;
+};
+
+// 递归版：左 -> 右 -> 根
+void PostOrder(BiNode* T) {
+    if (!T) return;
+    PostOrder(T->lchild);
+    PostOrder(T->rchild);
+    cout << T->data << " ";
+}
+
+// 非递归版（记录最近访问结点 last）
+void PostOrderIter(BiNode* root) {
+    stack<BiNode*> st;
+    BiNode *p = root, *last = nullptr;
+    while (p || !st.empty()) {
+        while (p) { st.push(p); p = p->lchild; }
+        BiNode* topNode = st.top();
+        if (topNode->rchild && topNode->rchild != last) {
+            p = topNode->rchild;
+        } else {
+            cout << topNode->data << " ";
+            last = topNode;
+            st.pop();
+        }
+    }
+}`
+      },
+      levelorder: {
+        title: '二叉树层次遍历 BFS（队列实现 · 完整 C++）',
+        code: `#include <iostream>
+#include <queue>
+using namespace std;
+
+struct BiNode {
+    char data;
+    BiNode *lchild, *rchild;
+};
+
+void LevelOrder(BiNode* root) {
+    if (!root) return;
+    queue<BiNode*> q;
+    q.push(root);
+    while (!q.empty()) {
+        BiNode* p = q.front(); q.pop();
+        cout << p->data << " ";
+        if (p->lchild) q.push(p->lchild);
+        if (p->rchild) q.push(p->rchild);
+    }
+}`
+      }
+    }
+  };
+
+  function getCurrentCppCard() {
+    if (state.tab === 'sort') return FULL_CPP_CODE.sort[state.sortType] || FULL_CPP_CODE.sort.quick;
+    if (state.tab === 'kmp') return FULL_CPP_CODE.kmp;
+    if (state.tab === 'dijkstra') return FULL_CPP_CODE.dijkstra;
+    return FULL_CPP_CODE.tree[state.treeOrder] || FULL_CPP_CODE.tree.preorder;
+  }
+
   /* ========================= 渲染逻辑 ========================= */
   function rebuildSteps() {
     stopTimer();
@@ -981,6 +1403,8 @@ window.AlgoViz = (function () {
         </div>`;
     }
 
+    const cppCard = getCurrentCppCard();
+
     container.innerHTML = `
       <div class="algo-tabs">
         <button class="btn ${state.tab === 'sort' ? 'active' : ''}" data-algo-tab="sort" type="button">📊 经典排序对比</button>
@@ -1005,27 +1429,39 @@ window.AlgoViz = (function () {
           <div class="algo-explain">💡 ${esc(step.msg)}</div>
         </div>
 
-        <div class="algo-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <strong>核心算法伪代码（同步高亮）</strong>
-            <select id="selAlgoSpeed" class="select-input" style="padding:4px 8px;font-size:12px;">
-              <option value="1100" ${state.speed === 1100 ? 'selected' : ''}>慢速 (1.1s)</option>
-              <option value="650" ${state.speed === 650 ? 'selected' : ''}>标准 (0.65s)</option>
-              <option value="320" ${state.speed === 320 ? 'selected' : ''}>快速 (0.32s)</option>
-            </select>
+        <div class="algo-side-stack">
+          <div class="algo-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <strong>核心算法伪代码（同步高亮）</strong>
+              <select id="selAlgoSpeed" class="select-input" style="padding:4px 8px;font-size:12px;">
+                <option value="1100" ${state.speed === 1100 ? 'selected' : ''}>慢速 (1.1s)</option>
+                <option value="650" ${state.speed === 650 ? 'selected' : ''}>标准 (0.65s)</option>
+                <option value="320" ${state.speed === 320 ? 'selected' : ''}>快速 (0.32s)</option>
+              </select>
+            </div>
+            ${renderCode(codeLines, step.line)}
+            <div style="margin-top:12px;font-size:12.5px;color:var(--text-muted);line-height:1.6;">
+              <strong>📌 考场手算提醒：</strong>
+              ${
+                state.tab === 'sort'
+                  ? '快排注意每次划分的“挖坑”顺序（严蔚敏版先动 high 再动 low）；堆排建堆从 ⌊n/2⌋ 处自底向上筛选；希尔与快排、堆排均<strong>不稳定</strong>，直插、冒泡、归并<strong>稳定</strong>。'
+                  : state.tab === 'kmp'
+                  ? '严蔚敏教材 1-indexed 口径下 <code>next[1]=0, next[2]=1</code>，其余位置看前一位最大相等前后缀长度 +1；求 <code>nextval[j]</code> 时若 <code>T[j]==T[next[j]]</code> 则直接抄 <code>nextval[next[j]]</code>。'
+                  : state.tab === 'dijkstra'
+                  ? 'Dijkstra <strong>不支持负权边</strong>！每轮从 V−S 中选 <code>dist</code> 最小点加入 S，仅对新加入点 u 的出边做松弛，时间复杂度 O(n²)（邻接矩阵）或 O((V+E)logV)。'
+                  : '<strong>先序+中序</strong> 或 <strong>后序+中序</strong> 可唯一确定一棵二叉树；<strong>先序+后序</strong>不能唯一确定！层次遍历必须借助队列，非递归中序借助栈。'
+              }
+            </div>
           </div>
-          ${renderCode(codeLines, step.line)}
-          <div style="margin-top:12px;font-size:12.5px;color:var(--text-muted);line-height:1.6;">
-            <strong>📌 考场手算提醒：</strong>
-            ${
-              state.tab === 'sort'
-                ? '快排注意每次划分的“挖坑”顺序（严蔚敏版先动 high 再动 low）；堆排建堆从 ⌊n/2⌋ 处自底向上筛选；希尔与快排、堆排均<strong>不稳定</strong>，直插、冒泡、归并<strong>稳定</strong>。'
-                : state.tab === 'kmp'
-                ? '严蔚敏教材 1-indexed 口径下 <code>next[1]=0, next[2]=1</code>，其余位置看前一位最大相等前后缀长度 +1；求 <code>nextval[j]</code> 时若 <code>T[j]==T[next[j]]</code> 则直接抄 <code>nextval[next[j]]</code>。'
-                : state.tab === 'dijkstra'
-                ? 'Dijkstra <strong>不支持负权边</strong>！每轮从 V−S 中选 <code>dist</code> 最小点加入 S，仅对新加入点 u 的出边做松弛，时间复杂度 O(n²)（邻接矩阵）或 O((V+E)logV)。'
-                : '<strong>先序+中序</strong> 或 <strong>后序+中序</strong> 可唯一确定一棵二叉树；<strong>先序+后序</strong>不能唯一确定！层次遍历必须借助队列，非递归中序借助栈。'
-            }
+
+          <div class="algo-panel">
+            <div class="cpp-box">
+              <div class="cpp-box-head">
+                <span>💻 ${esc(cppCard.title)}</span>
+                <button class="cpp-copy-btn" id="btnAlgoCopyCpp" type="button">📋 复制 C++</button>
+              </div>
+              <pre class="cpp-pre" id="algoCppPre">${esc(cppCard.code)}</pre>
+            </div>
           </div>
         </div>
       </div>
@@ -1082,6 +1518,19 @@ window.AlgoViz = (function () {
         container.querySelector('#btnAlgoPlay').click();
       }
     });
+
+    const copyBtn = container.querySelector('#btnAlgoCopyCpp');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const pre = container.querySelector('#algoCppPre');
+        if (pre && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pre.textContent).then(() => {
+            copyBtn.textContent = '✅ 已复制';
+            setTimeout(() => (copyBtn.textContent = '📋 复制 C++'), 1400);
+          });
+        }
+      });
+    }
 
     // 各算法专属输入
     if (state.tab === 'sort') {

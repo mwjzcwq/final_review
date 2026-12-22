@@ -817,8 +817,9 @@ window.REVIEW_DATA = {
               title: '关联/非关联功率判别 & 储能元件 VCR',
               badge: '★★★★★ 选填必考',
               source: '模拟一T1/T3 · 真题A T1/T2 · 真题B T1',
-              formula: String.raw`$$P_{\text{吸}} = UI\ (\text{关联}), \quad P_{\text{发}} = UI\ (\text{非关联})$$
-$$i_C = C\frac{du_C}{dt},\quad u_L = L\frac{di_L}{dt},\quad W_C = \frac{1}{2}Cu_C^2,\quad W_L = \frac{1}{2}Li_L^2$$`,
+              formula: String.raw`$$P_{\text{吸}} = UI\ (\text{关联参考方向}), \qquad P_{\text{发}} = UI\ (\text{非关联参考方向})$$
+$$i_C = C\frac{du_C}{dt}, \qquad u_L = L\frac{di_L}{dt}$$
+$$W_C = \frac{1}{2}Cu_C^2, \qquad W_L = \frac{1}{2}Li_L^2$$`,
               points: [
                 'KCL/KVL 适用于任意集中参数电路（与元件是否线性无关）。',
                 '连通图 $n$ 节点 $b$ 支路：独立 KCL 方程数 $= n-1$，独立 KVL 方程数 $= b-n+1$。',
@@ -889,7 +890,8 @@ $$i_C = C\frac{du_C}{dt},\quad u_L = L\frac{di_L}{dt},\quad W_C = \frac{1}{2}Cu_
               title: '线性黑盒网络叠加定理（含/不含独立源辨析）',
               badge: '★★★★☆ 真题高频大题',
               source: '真题B T10(8分) · 模拟五T20',
-              formula: String.raw`$$\text{含独立源：} y = K_1 x_1 + K_2 x_2 + y_0 \qquad \text{不含独立源：} y = K_1 x_1 + K_2 x_2$$`,
+              formula: String.raw`$$\text{含独立源：}\quad y = K_1 x_1 + K_2 x_2 + y_0$$
+$$\text{不含独立源：}\quad y = K_1 x_1 + K_2 x_2$$`,
               pitfalls: [
                 '审题必圈关键词！若写明“含独立源线性网络”，必须加内部独立源产生的常数项 $y_0$（用 3 组实验数据解 3 个未知数），漏掉 $y_0$ 方程无解！',
                 '不同频率多电源叠加（如直流 + $\\cos t$ + $\\cos 2t$）：必须分开建相量模型算完后转回时域再相加，严禁不同频相量相加！'
@@ -907,8 +909,9 @@ $$i_C = C\frac{du_C}{dt},\quad u_L = L\frac{di_L}{dt},\quad W_C = \frac{1}{2}Cu_
               title: '复阻抗共轭匹配 vs 纯电阻模匹配',
               badge: '★★★★★ 8/8卷全覆盖',
               source: '真题A T12 · 真题B T12(12分) · 模拟一~六',
-              formula: String.raw`$$\text{共轭匹配(任意 }Z_L\text{)}:\; Z_L = Z_0^* = R_0 - jX_0,\quad P_{L\max} = \frac{U_{oc}^2}{4R_0}$$
-$$\text{模匹配(仅纯电阻 }R_L\text{)}:\; R_L = |Z_0| = \sqrt{R_0^2+X_0^2},\quad P_{L\max} = \frac{U_{oc}^2}{2(R_0 + |Z_0|)}$$`,
+              formula: String.raw`$$\text{共轭匹配(任意 }Z_L\text{)：}\quad Z_L = Z_0^* = R_0 - jX_0,\qquad P_{L\max} = \frac{U_{oc}^2}{4R_0}$$
+$$\text{模匹配(纯电阻 }R_L\text{)：}\quad R_L = |Z_0| = \sqrt{R_0^2+X_0^2}$$
+$$P_{L\max} = \frac{U_{oc}^2}{2(R_0 + |Z_0|)}$$`,
               steps: [
                 '断开负载 $Z_L$，求开路电压有效值相量 $\\dot{U}_{oc}$。',
                 '独立源置零求等效阻抗 $Z_0 = R_0 + jX_0$（含受控源必须用外加电源法或 $Z_0 = \\dot{U}_{oc}/\\dot{I}_{sc}$）。',
@@ -941,7 +944,8 @@ $$\text{模匹配(仅纯电阻 }R_L\text{)}:\; R_L = |Z_0| = \sqrt{R_0^2+X_0^2},
               badge: '★★★★★ 8/8卷必考大题',
               source: '真题A T11(二次换路) · 真题B T11 · 模拟一~六',
               formula: String.raw`$$f(t) = f(\infty) + \left[f(t_{0+}) - f(\infty)\right]e^{-\frac{t - t_0}{\tau}}\quad (t \ge t_0)$$
-$$\tau_{RC} = R_0 C,\qquad \tau_{RL} = \frac{L}{R_0},\qquad u_C(t_{0+})=u_C(t_{0-}),\quad i_L(t_{0+})=i_L(t_{0-})$$`,
+$$\tau_{RC} = R_0 C, \qquad \tau_{RL} = \frac{L}{R_0}$$
+$$u_C(t_{0+}) = u_C(t_{0-}), \qquad i_L(t_{0+}) = i_L(t_{0-})$$`,
               steps: [
                 '画 $t = 0_-$ 稳态电路（直流下电容开路、电感短路；若为交流源则用相量法算 $t=0_-$ 瞬时值！），求状态变量 $u_C(0_-)$ 或 $i_L(0_-)$。',
                 '由换路定则得 $0_+$ 状态值；若求非状态变量（如 $i_C, u_L$ 或支路电流），画 $0_+$ 替代电路（电容用电压源 $u_C(0_+)$、电感用电流源 $i_L(0_+)$ 替代）求解！',
@@ -974,8 +978,10 @@ $$\tau_{RC} = R_0 C,\qquad \tau_{RL} = \frac{L}{R_0},\qquad u_C(t_{0+})=u_C(t_{0
               title: '正弦稳态功率、正交有效值与超前/滞后判别',
               badge: '★★★★★ 必考',
               source: '模拟一T9/T19 · 真题A T3 · 真题B T7',
-              formula: String.raw`$$Z_L = j\omega L,\quad Z_C = \frac{1}{j\omega C} = -j\frac{1}{\omega C},\quad \tilde{S} = \dot{U}\dot{I}^* = P + jQ$$
-$$P = UI\cos\varphi = I^2 R,\quad Q = UI\sin\varphi = I^2 X,\quad U_{\text{串}} = \sqrt{U_R^2 + (U_L - U_C)^2}$$`,
+              formula: String.raw`$$Z_L = j\omega L, \qquad Z_C = \frac{1}{j\omega C} = -j\frac{1}{\omega C}$$
+$$\tilde{S} = \dot{U}\dot{I}^* = P + jQ$$
+$$P = UI\cos\varphi = I^2 R, \qquad Q = UI\sin\varphi = I^2 X$$
+$$U_{\text{串}} = \sqrt{U_R^2 + (U_L - U_C)^2}$$`,
               pitfalls: [
                 '审清“谁超前谁”！串联 $R$ 与 $Z$ 分压 $\\dot{U}_{ab} = \\frac{Z}{R+Z}\\dot{U}_s$：要 $\\dot{U}_{ab}$ 超前 $\\dot{U}_s$ 需 $Z$ 呈感性（模拟一T9）；要 $\\dot{U}_s$ 超前 $\\dot{U}_{ab}$ 需 $Z$ 呈容性（真题A T3）！',
                 '感性电路 $\\varphi = \\varphi_u - \\varphi_i > 0$（电压超前电流）；功率因数校正 $\\cos\\varphi=1 \\iff \\operatorname{Im}(Z_{ab})=0$（模拟一T19 判别式得 $R \\ge 2\\omega L = 8\\,\\Omega$）。'
@@ -986,9 +992,11 @@ $$P = UI\cos\varphi = I^2 R,\quad Q = UI\sin\varphi = I^2 X,\quad U_{\text{串}}
               title: '高 Q 并联谐振与外并电阻扩宽通频带（西电王牌压轴！）',
               badge: '★★★★★ 连续真题15分压轴',
               source: '真题A T5/T13 · 真题B T13(15分) · 模拟六T14',
-              formula: String.raw`$$\omega_0 \approx \frac{1}{\sqrt{LC}},\quad f_0 = \frac{1}{2\pi\sqrt{LC}},\quad \rho = \sqrt{\frac{L}{C}} = \omega_0 L = \frac{1}{\omega_0 C}$$
-$$\text{高 }Q\text{ 线圈并联谐振 }(L\text{串}r)//C:\; R_p = \frac{L}{Cr} = Q^2 r,\quad Q = \frac{\rho}{r} = \frac{R_p}{\rho}$$
-$$\text{带宽：} B_f = \frac{f_0}{Q}\ (\text{Hz}),\quad B_\omega = \frac{\omega_0}{Q}\ (\text{rad/s});\quad \text{外并 }R'\text{ 扩带宽：} Q' = \frac{R_p // R'}{\rho}$$`,
+              formula: String.raw`$$\omega_0 \approx \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+$$\rho = \sqrt{\frac{L}{C}} = \omega_0 L = \frac{1}{\omega_0 C}$$
+$$\text{高 }Q\text{ 线圈并联谐振 }(L\text{串}r)//C:\quad R_p = \frac{L}{Cr} = Q^2 r, \qquad Q = \frac{\rho}{r} = \frac{R_p}{\rho}$$
+$$\text{带宽：}\quad B_f = \frac{f_0}{Q}\ (\text{Hz}), \qquad B_\omega = \frac{\omega_0}{Q}\ (\text{rad/s})$$
+$$\text{外并 }R'\text{ 扩带宽：}\quad Q' = \frac{R_p // R'}{\rho}$$`,
               steps: [
                 '由 $L, C$ 算出 $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$ 与特性阻抗 $\\rho = \\sqrt{L/C}$。',
                 '将线圈串联损耗 $r$ 转化为谐振等效并联电阻 $R_p = \\frac{L}{Cr}$（验证 $Q = \\rho/r \\gg 1$ 满足高 $Q$ 近似）。',
@@ -1021,9 +1029,10 @@ $$\text{带宽：} B_f = \frac{f_0}{Q}\ (\text{Hz}),\quad B_\omega = \frac{\omeg
               title: '互感串/并联去耦 & 理想变压器折合阻抗',
               badge: '★★★★☆ 选填必考',
               source: '真题A T8 · 真题B T4 · 模拟一T8/模拟六T8',
-              formula: String.raw`$$L_{\text{顺串}} = L_1 + L_2 + 2M,\qquad L_{\text{反串}} = L_1 + L_2 - 2M$$
-$$L_{\text{同侧并}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M},\qquad L_{\text{异侧并}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 + 2M}$$
-$$\text{理想变压器 }(n:1):\; \dot{U}_1 = \pm n\dot{U}_2,\quad \dot{I}_1 = \mp \frac{1}{n}\dot{I}_2,\quad Z_{\text{in}} = n^2 Z_L$$`,
+              formula: String.raw`$$L_{\text{顺串}} = L_1 + L_2 + 2M, \qquad L_{\text{反串}} = L_1 + L_2 - 2M$$
+$$L_{\text{同侧并}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}, \qquad L_{\text{异侧并}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 + 2M}$$
+$$\text{理想变压器 }(n:1):\quad \dot{U}_1 = \pm n\dot{U}_2, \qquad \dot{I}_1 = \mp \frac{1}{n}\dot{I}_2$$
+$$Z_{\text{in}} = n^2 Z_L$$`,
               pitfalls: [
                 '互感并联分母记清：同侧并联分母是 $-2M$，异侧并联分母是 $+2M$！',
                 '理想变压器同名端反置（一上一下）时 $\\dot{U}_2 = -\\dot{U}_1/n$，相位差 $180^\\circ$（模拟一 T8 选 $9\\angle 180^\\circ\\,\\text{V}$）。',
@@ -1045,7 +1054,9 @@ $$\text{理想变压器 }(n:1):\; \dot{U}_1 = \pm n\dot{U}_2,\quad \dot{I}_1 = \
               title: '二端口网络 $Z / Y / A$ 参数与非互易陷阱',
               badge: '★★★★☆ 8/8卷高频',
               source: '真题A T6 · 真题B T8 · 模拟一~六T15/T20',
-              formula: String.raw`$$\mathbf{Z}:\;\begin{cases}U_1=z_{11}I_1+z_{12}I_2\\U_2=z_{21}I_1+z_{22}I_2\end{cases},\quad \mathbf{Y}:\;\begin{cases}I_1=y_{11}U_1+y_{12}U_2\\I_2=y_{21}U_1+y_{22}U_2\end{cases},\quad \mathbf{A}:\;\begin{cases}U_1=a_{11}U_2+a_{12}(-I_{2\text{入}})\\I_1=a_{21}U_2+a_{22}(-I_{2\text{入}})\end{cases}$$`,
+              formula: String.raw`$$\mathbf{Z}\text{ 参数：}\quad \begin{cases} U_1 = z_{11}I_1 + z_{12}I_2 \\ U_2 = z_{21}I_1 + z_{22}I_2 \end{cases}$$
+$$\mathbf{Y}\text{ 参数：}\quad \begin{cases} I_1 = y_{11}U_1 + y_{12}U_2 \\ I_2 = y_{21}U_1 + y_{22}U_2 \end{cases}$$
+$$\mathbf{A}\text{ 参数：}\quad \begin{cases} U_1 = a_{11}U_2 + a_{12}(-I_{2\text{入}}) \\ I_1 = a_{21}U_2 + a_{22}(-I_{2\text{入}}) \end{cases}$$`,
               points: [
                 '复合二端口：串联 $\\mathbf{Z}=\\mathbf{Z}_a+\\mathbf{Z}_b$；并联 $\\mathbf{Y}=\\mathbf{Y}_a+\\mathbf{Y}_b$；级联 $\\mathbf{A}=\\mathbf{A}_1\\mathbf{A}_2$。',
                 '理想变压器（$n:1$，同名端同在上）：$\\mathbf{A}=\\begin{bmatrix}n & 0 \\\\ 0 & 1/n\\end{bmatrix}$。'
@@ -1074,9 +1085,11 @@ $$\text{理想变压器 }(n:1):\; \dot{U}_1 = \pm n\dot{U}_2,\quad \dot{I}_1 = \
               title: '高斯定理、典型带电体场强与电势叠加',
               badge: '★★★★★ 必考大题',
               source: '2021计算1 · 2022秋计算1 · 模拟三计算1',
-              formula: String.raw`$$\oint_S \vec{E}\cdot d\vec{S} = \frac{1}{\varepsilon_0}\sum q_{\text{in}},\qquad \oint_S \vec{D}\cdot d\vec{S} = \sum q_{0\text{in}},\qquad \vec{D} = \varepsilon_0\varepsilon_r \vec{E}$$
-$$E_{\text{无限直}} = \frac{\lambda}{2\pi\varepsilon_0 r},\quad E_{\text{无限面}} = \frac{\sigma}{2\varepsilon_0},\quad E_{\text{圆盘轴}} = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{R^2+x^2}}\right)$$
-$$U_a - U_b = \int_a^b \vec{E}\cdot d\vec{l},\qquad A_{ab} = q(U_a - U_b) = -\Delta W_p$$`,
+              formula: String.raw`$$\oint_S \vec{E}\cdot d\vec{S} = \frac{1}{\varepsilon_0}\sum q_{\text{in}}, \qquad \oint_S \vec{D}\cdot d\vec{S} = \sum q_{0\text{in}}$$
+$$\vec{D} = \varepsilon_0\varepsilon_r \vec{E}$$
+$$E_{\text{无限直}} = \frac{\lambda}{2\pi\varepsilon_0 r}, \qquad E_{\text{无限面}} = \frac{\sigma}{2\varepsilon_0}$$
+$$E_{\text{圆盘轴}} = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{R^2+x^2}}\right)$$
+$$U_a - U_b = \int_a^b \vec{E}\cdot d\vec{l}, \qquad A_{ab} = q(U_a - U_b) = -\Delta W_p$$`,
               steps: [
                 '【对称带电体（球/柱/板，含非均匀 $\\rho(r)$）】：写明对称性 → 选同心高斯面 → 积分求 $q_{\\text{in}} = \\int \\rho\\, dV$（球壳微元 $dV=4\\pi r\'^2 dr\'$）→ 分区写出 $r<R$ 与 $r>R$ 的场强。',
                 '【圆环/圆盘微元积分】：取宽 $dr$ 细环 $dq = \\sigma\\cdot 2\\pi r dr$，先积分求标量电势 $V(x)$ 再求负导数 $E = -dV/dx$ 比矢量分解更快且不易错！'
@@ -1101,8 +1114,9 @@ $$U_a - U_b = \int_a^b \vec{E}\cdot d\vec{l},\qquad A_{ab} = q(U_a - U_b) = -\De
               title: '导体球壳接地、电介质插板与静电能',
               badge: '★★★★★ 选填超高频',
               source: '2022秋选择 · 模拟一~三高频',
-              formula: String.raw`$$C = \frac{\varepsilon_0\varepsilon_r S}{d},\quad W = \frac{1}{2}QU = \frac{1}{2}CU^2 = \frac{Q^2}{2C},\quad w_e = \frac{1}{2}\vec{D}\cdot\vec{E} = \frac{1}{2}\varepsilon_0\varepsilon_r E^2$$
-$$E'_{\text{极化}} = \frac{\sigma'}{\varepsilon_0}\ (\text{无 }\varepsilon_r!),\qquad F_{\text{平行板}} = \frac{1}{2}QE = \frac{Q^2}{2\varepsilon_0 S}$$`,
+              formula: String.raw`$$C = \frac{\varepsilon_0\varepsilon_r S}{d}, \qquad W = \frac{1}{2}QU = \frac{1}{2}CU^2 = \frac{Q^2}{2C}$$
+$$w_e = \frac{1}{2}\vec{D}\cdot\vec{E} = \frac{1}{2}\varepsilon_0\varepsilon_r E^2$$
+$$E'_{\text{极化}} = \frac{\sigma'}{\varepsilon_0}\ (\text{注意无 }\varepsilon_r!), \qquad F_{\text{平行板}} = \frac{1}{2}QE = \frac{Q^2}{2\varepsilon_0 S}$$`,
               pitfalls: [
                 '同心导体球壳“内球接地”意味着内球电势 $U_1=0$，绝不是内球带电量为 0！需设内球新电量 $q\'$ 列电势叠加方程求解；若用导线连接内外球，电荷则全部移至最外表面。',
                 '电容器插介质先判条件：“断开电源 $Q$ 不变”（用 $W=Q^2/2C$ 判能量减小）；“接通电源 $U$ 不变”（用 $W=\\frac{1}{2}CU^2$ 判能量增大）；串联接电源向 $C_1$ 插介质，$C_{\\text{总}}$ 增大 $\\Rightarrow Q$ 增大 $\\Rightarrow C_2$ 电压增大、$C_1$ 电压减小！'
@@ -1119,9 +1133,10 @@ $$E'_{\text{极化}} = \frac{\sigma'}{\varepsilon_0}\ (\text{无 }\varepsilon_r!
               title: '毕奥-萨伐尔定律、安培环路定理与磁场能量',
               badge: '★★★★★ 必考大题',
               source: '2022秋计算2 · 模拟三/真题二计算2原题复用',
-              formula: String.raw`$$B_{\text{有限直}} = \frac{\mu_0 I}{4\pi a}(\cos\theta_1 - \cos\theta_2),\qquad B_{\text{圆弧心}} = \frac{\mu_0 I}{2R}\cdot\frac{\theta}{2\pi}$$
-$$\oint_L \vec{B}\cdot d\vec{l} = \mu_0\sum I_{\text{in}},\qquad \oint_L \vec{H}\cdot d\vec{l} = \sum I_{0\text{in}},\qquad \vec{B}=\mu_0\mu_r \vec{H}$$
-$$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{1}{2}\mu H^2 = \frac{B^2}{2\mu},\qquad \vec{M} = NI\vec{S}\times\vec{B}$$`,
+              formula: String.raw`$$B_{\text{有限直}} = \frac{\mu_0 I}{4\pi a}(\cos\theta_1 - \cos\theta_2), \qquad B_{\text{圆弧心}} = \frac{\mu_0 I}{2R}\cdot\frac{\theta}{2\pi}$$
+$$\oint_L \vec{B}\cdot d\vec{l} = \mu_0\sum I_{\text{in}}, \qquad \oint_L \vec{H}\cdot d\vec{l} = \sum I_{0\text{in}}$$
+$$\vec{B} = \mu_0\mu_r \vec{H}, \qquad \vec{M} = NI\vec{S}\times\vec{B}$$
+$$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{1}{2}\mu H^2 = \frac{B^2}{2\mu}$$`,
               pitfalls: [
                 '安培环路外电流 $I_{\\text{外}}$ 不改变环流 $\\oint \\vec{B}\\cdot d\\vec{l}$，但会改变环路上某一点的 $B_P$！',
                 '【原题池必背】无限长圆柱直导线单位长度“内部”磁能为 $\\frac{\\mu_0 I^2}{16\\pi}$（2022秋选择5，注意是 $16\\pi$ 不是 $8\\pi$！）。',
@@ -1149,8 +1164,10 @@ $$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{1}{2}\mu H^2 = \frac{B^2}{2\mu},\
               title: '动生/感生电动势、三角形面积秒杀法与互感对称性',
               badge: '★★★★★ 必考大题',
               source: '2022秋计算3/填空4 · 模拟一~三高频',
-              formula: String.raw`$$\varepsilon_i = -\frac{d\Phi_m}{dt},\quad \varepsilon_{\text{转棒}} = \frac{1}{2}B\omega L^2,\quad E_{v\text{内}} = \frac{r}{2}\left|\frac{dB}{dt}\right|,\quad E_{v\text{外}} = \frac{R^2}{2r}\left|\frac{dB}{dt}\right|$$
-$$M_{12} = M_{21} = M = \frac{\Psi_{21}}{I_1},\quad L_{\text{串}} = L_1 + L_2 \pm 2M,\quad I_d = \varepsilon_0\varepsilon_r S \frac{dE}{dt} = C\frac{dU}{dt}$$`,
+              formula: String.raw`$$\varepsilon_i = -\frac{d\Phi_m}{dt}, \qquad \varepsilon_{\text{转棒}} = \frac{1}{2}B\omega L^2$$
+$$E_{v\text{内}} = \frac{r}{2}\left|\frac{dB}{dt}\right|, \qquad E_{v\text{外}} = \frac{R^2}{2r}\left|\frac{dB}{dt}\right|$$
+$$M_{12} = M_{21} = M = \frac{\Psi_{21}}{I_1}, \qquad L_{\text{串}} = L_1 + L_2 \pm 2M$$
+$$I_d = \varepsilon_0\varepsilon_r S \frac{dE}{dt} = C\frac{dU}{dt}$$`,
               steps: [
                 '【动生+感生混合大题】：先在卷面写明“规定回路正方向为顺/逆时针” → 写出任意时刻 $t$ 的瞬时总磁通 $\\Phi(t)$ → 求全导数 $\\varepsilon_i = -\\frac{d\\Phi(t)}{dt}$ → 讨论 $\\varepsilon_i$ 正负号对应的电流方向！',
                 '【圆柱形变化磁场中求直导线感生电动势绝杀】：将导线两端 $A,B$ 与圆柱中心 $O$ 连成闭合三角形 $OAB$，因径向线 $\\vec{E}_v \\perp d\\vec{l}$ 积分为 0，直接得 $|\\varepsilon_{AB}| = S_{\\triangle OAB}|\\frac{dB}{dt}|$！'
@@ -1186,9 +1203,10 @@ $$M_{12} = M_{21} = M = \frac{\Psi_{21}}{I_1},\quad L_{\text{串}} = L_1 + L_2 \
               title: '洛伦兹时空变换、钟慢尺缩与相对论动力学',
               badge: '★★★★★ 必考大题',
               source: '2021计算3 · 2022秋计算4 · 模拟一~二',
-              formula: String.raw`$$\gamma = \frac{1}{\sqrt{1-\beta^2}}\ (\beta=\frac{u}{c}),\quad \Delta x = \gamma(\Delta x' + u\Delta t'),\quad \Delta t = \gamma\left(\Delta t' + \frac{u}{c^2}\Delta x'\right)$$
-$$\Delta t = \gamma\Delta t_0,\quad L = \frac{L_0}{\gamma},\quad \tan\theta = \gamma\tan\theta',\quad \rho = \gamma^2\rho_0$$
-$$m = \gamma m_0,\quad E_k = (\gamma - 1)m_0 c^2,\quad E^2 = (pc)^2 + (m_0 c^2)^2$$`,
+              formula: String.raw`$$\gamma = \frac{1}{\sqrt{1-\beta^2}}\quad \left(\beta = \frac{u}{c}\right)$$
+$$\Delta x = \gamma(\Delta x' + u\Delta t'), \qquad \Delta t = \gamma\left(\Delta t' + \frac{u}{c^2}\Delta x'\right)$$
+$$\Delta t = \gamma\Delta t_0, \qquad L = \frac{L_0}{\gamma}, \qquad \tan\theta = \gamma\tan\theta', \qquad \rho = \gamma^2\rho_0$$
+$$m = \gamma m_0, \qquad E_k = (\gamma - 1)m_0 c^2, \qquad E^2 = (pc)^2 + (m_0 c^2)^2$$`,
               pitfalls: [
                 '最大陷阱：区分“测飞船长度”与“测两事件空间间隔”！测飞船长度是 $S$ 系同时测（$\\Delta t=0$），用 $L=L_0/\\gamma$；测光脉冲从船尾发到船头两事件的空间间隔（$\\Delta t \\ne 0$），必须用洛伦兹逆变换 $\\Delta x = \\gamma(\\Delta x\' + u\\Delta t\')$！',
                 '高速运动立方体密度 $\\rho = \\gamma^2 \\rho_0$（质量变大 $\\gamma$ 倍且沿运动方向体积缩为 $1/\\gamma$，2022秋选择10）。',
@@ -1222,8 +1240,10 @@ $$m = \gamma m_0,\quad E_k = (\gamma - 1)m_0 c^2,\quad E^2 = (pc)^2 + (m_0 c^2)^
               title: '光电效应、康普顿散射、德布罗意波与玻尔氢原子',
               badge: '★★★★★ 选填4~6题+大题',
               source: '2021计算4/填空9 · 2022秋选择6 · 模拟二计算4',
-              formula: String.raw`$$h\nu = E_{km} + A,\qquad \Delta\lambda = \lambda_C(1 - \cos\theta)\ (\lambda_C = \frac{h}{m_0 c} \approx 2.43\times 10^{-12}\,\text{m})$$
-$$\lambda = \frac{h}{p} = \frac{h}{qBR},\qquad r_n = n^2 r_1,\quad v_n \propto \frac{1}{n},\quad E_n = -\frac{13.6}{n^2}\,\text{eV}$$`,
+              formula: String.raw`$$h\nu = E_{km} + A$$
+$$\Delta\lambda = \lambda_C(1 - \cos\theta) \qquad \left(\lambda_C = \frac{h}{m_0 c} \approx 2.43\times 10^{-12}\,\text{m}\right)$$
+$$\lambda = \frac{h}{p} = \frac{h}{qBR}$$
+$$r_n = n^2 r_1, \qquad v_n \propto \frac{1}{n}, \qquad E_n = -\frac{13.6}{n^2}\,\text{eV}$$`,
               pitfalls: [
                 '【光电效应连考陷阱】入射光频率从 $\\nu$ 翻倍到 $2\\nu$，最大初动能变为 $E_{km}\' = 2h\\nu - A = h\\nu + E_{km}$，绝不是 $2E_{km}$！（2021填空9 & 2022秋选择6）。',
                 '康普顿反冲电子获最大动能对应背散射 $\\theta=180^\\circ$（$\\Delta\\lambda_{\\max}=2\\lambda_C$）。',
@@ -1236,8 +1256,10 @@ $$\lambda = \frac{h}{p} = \frac{h}{qBR},\qquad r_n = n^2 r_1,\quad v_n \propto \
               title: '一维无限深势阱与四个量子数（连考 4 次原题！）',
               badge: '★★★★★ 原题池头号王炸',
               source: '2021/2022秋/真题二填空 · 模拟三计算4',
-              formula: String.raw`$$\text{势阱 }[0,L]:\; \psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right),\quad E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2} = \frac{n^2 h^2}{8mL^2},\quad P = \int_{x_1}^{x_2}|\psi(x)|^2 dx$$
-$$\text{四个量子数：} n=1,2,\dots;\; l=0\sim n-1;\; m_l=0,\pm 1,\dots,\pm l;\; m_s=\pm\frac{1}{2};\quad \text{壳层最大容量 } 2n^2$$`,
+              formula: String.raw`$$\text{势阱 }[0,L]:\quad \psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)$$
+$$E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2} = \frac{n^2 h^2}{8mL^2}, \qquad P = \int_{x_1}^{x_2}|\psi(x)|^2 dx$$
+$$\text{四个量子数：}\quad n=1,2,\dots,\quad l=0\sim n-1,\quad m_l=0,\pm 1,\dots,\pm l,\quad m_s=\pm\frac{1}{2}$$
+$$\text{壳层最大容量：}\quad 2n^2$$`,
               pitfalls: [
                 '波函数整体乘以放大倍数 $D$ 时，经归一化后粒子空间分布概率不变！（模拟二选择15原题坑）。',
                 '三角降幂必背：$\\sin^2\\theta = \\frac{1-\cos 2\\theta}{2}$，$\\cos^2\\theta = \\frac{1+\cos 2\\theta}{2}$。'
@@ -1277,9 +1299,10 @@ $$\text{四个量子数：} n=1,2,\dots;\; l=0\sim n-1;\; m_l=0,\pm 1,\dots,\pm 
               title: '数制/BCD/余3码转换、反演对偶与补码减法',
               badge: '★★★★☆ 选填/ALU基础',
               source: '模拟一~二填空 · 2019/2021 ALU大题',
-              formula: String.raw`$$\text{余3码} = \text{8421 BCD} + (0011)_2\ (\text{按十进制逐位加3})$$
-$$\text{编码位数：} n = \lceil \log_2 N \rceil,\qquad n\text{位补码减法：} A-B \equiv A + \overline{B} + 1,\quad A-B-1 \equiv A + \overline{B}$$
-$$\overline{A\cdot B} = \overline{A}+\overline{B},\quad A+\overline{A}B = A+B,\quad AB+\overline{A}C+BC = AB+\overline{A}C$$`,
+              formula: String.raw`$$\text{余3码} = \text{8421 BCD} + (0011)_2\quad (\text{按十进制逐位加 3})$$
+$$\text{编码位数：}\quad n = \lceil \log_2 N \rceil$$
+$$n\text{位补码减法：}\quad A - B \equiv A + \overline{B} + 1, \qquad A - B - 1 \equiv A + \overline{B}$$
+$$\overline{A\cdot B} = \overline{A}+\overline{B}, \qquad A+\overline{A}B = A+B, \qquad AB+\overline{A}C+BC = AB+\overline{A}C$$`,
               pitfalls: [
                 '小数转 8421 BCD：必须先转十进制小数（如 $0.110_2 = 0.75_{10}$），再按十进制各位逐位写 4 位 BCD（`0111 0101`），绝不能直接把二进制小数当 BCD！',
                 '求反函数 $\\overline{F}$ 时变量取反且 $\\cdot\\leftrightarrow +$、$0\\leftrightarrow 1$、$\\oplus\\leftrightarrow\\odot$；求对偶式 $F_d$ 时变量不取反！保持原运算优先级加括号。',
@@ -1323,9 +1346,11 @@ $$\text{圈 0 得 } \overline{F} = Q_1 + Q_2 + \dots \implies F_{\text{与或非
               title: '74LS138 (3-8译码器) & 数据选择器 (MUX) 组合设计',
               badge: '★★★★★ 必考大题',
               source: '2018/2019真题第一二大题 · 模拟一~二',
-              formula: String.raw`$$\text{74LS138 使能：} E_1 = 1,\ \overline{E_2} = 0,\ \overline{E_3} = 0,\quad \overline{Y_i} = \overline{m_i} \implies F = \sum m(i) = \overline{\prod \overline{Y_i}}$$
-$$\text{1位全加器：} S = A\oplus B\oplus C_{\text{in}},\quad C_{\text{out}} = AB + (A\oplus B)C_{\text{in}}$$
-$$\text{1位比较器：} F_{A>B}=S_{A>B}+S_{A=B}A\overline{B},\quad F_{A=B}=S_{A=B}(A\odot B),\quad F_{A<B}=S_{A<B}+S_{A=B}\overline{A}B$$`,
+              formula: String.raw`$$\text{74LS138 使能：}\quad E_1 = 1,\quad \overline{E_2} = 0,\quad \overline{E_3} = 0$$
+$$\overline{Y_i} = \overline{m_i} \implies F = \sum m(i) = \overline{\prod \overline{Y_i}}$$
+$$\text{1位全加器：}\quad S = A\oplus B\oplus C_{\text{in}}, \qquad C_{\text{out}} = AB + (A\oplus B)C_{\text{in}}$$
+$$\text{1位比较器：}\quad F_{A>B}=S_{A>B}+S_{A=B}A\overline{B}, \qquad F_{A=B}=S_{A=B}(A\odot B)$$
+$$F_{A<B} = S_{A<B} + S_{A=B}\overline{A}B$$`,
               steps: [
                 '【3输入1输出波形判别题（2018/2019第1大题）】：沿跳变沿切片，利用组合逻辑“单值性”（相同输入必对应唯一输出）排除矛盾变量，定出输出后再列真值表用 74LS138 或 8选1 MUX 实现。',
                 '【74LS138 多输出实现】：将每个输出为 1 的最小项对应的低有效输出 $\\overline{Y_i}$ 接入一个与非门即可（若 0 更少，把为 0 的项接与门）。',
@@ -1373,8 +1398,10 @@ $$\text{1位比较器：} F_{A>B}=S_{A>B}+S_{A=B}A\overline{B},\quad F_{A=B}=S_{
               title: '触发器特性方程、JK激励卡诺图速求 & Mealy/Moore 序列检测',
               badge: '★★★★★ 20分必考大题',
               source: '模拟一四五 · 2019/2021二.2(20分)',
-              formula: String.raw`$$\text{JK: } Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n,\qquad \text{D: } Q^{n+1} = D,\qquad \text{T: } Q^{n+1} = T \oplus Q^n$$
-$$\text{Mealy型: } Z = f(Q^n, X)\ (\text{同拍输出, }k\text{位常需}k\text{态});\quad \text{Moore型: } Z = f(Q^n)\ (\text{晚一拍, 常需}k+1\text{态})$$`,
+              formula: String.raw`$$\text{JK：}\quad Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$$
+$$\text{D：}\quad Q^{n+1} = D, \qquad \text{T：}\quad Q^{n+1} = T \oplus Q^n$$
+$$\text{Mealy型：}\quad Z = f(Q^n, X)\ (\text{同拍输出})$$
+$$\text{Moore型：}\quad Z = f(Q^n)\ (\text{晚一拍输出})$$`,
               steps: [
                 '【同步时序分析 4 步】：写驱动方程($J,K/D$)与输出方程($Z$) → 代入特性方程得次态方程 $Q^{n+1}$ → 列完整 $2^n$ 状态转移表（必查无效态能否自启动！）→ 画状态图并总结逻辑功能。',
                 '【JK 激励函数防错秒杀法】：画次态 $Q_i^{n+1}$ 卡诺图并按 $Q_i=0$ 与 $Q_i=1$ 分两半区——在 $Q_i=0$ 区圈 `1` 直接得 $J_i$；在 $Q_i=1$ 区圈 `0` 直接得 $K_i$！',
@@ -1410,9 +1437,10 @@ $$\text{Mealy型: } Z = f(Q^n, X)\ (\text{同拍输出, }k\text{位常需}k\text
               title: '74LS160/161 清零法 vs 置数法模值计算 & 74LS194 序列发生器',
               badge: '★★★★★ 最高频易错芯片大题',
               source: '模拟一大题六 · 模拟二填空7/分析2/设计2',
-              formula: String.raw`$$\text{异步清零法 }(\overline{C_r}=0\text{ 立即生效, 有过渡态}):\; M = S_f$$
-$$\text{同步置数法 }(\overline{LD}=0\text{ 下一拍生效, 无过渡态}):\; M = S_f - S_0 + 1$$
-$$\text{74LS160 进位: } O_C = Q_D Q_A T,\qquad \text{74LS161 进位: } O_C = Q_D Q_C Q_B Q_A T,\qquad f_{\text{out}} = \frac{f_{\text{in}}}{M}$$`,
+              formula: String.raw`$$\text{异步清零法 }(\overline{C_r}=0\text{ 立即生效, 有过渡态}):\quad M = S_f$$
+$$\text{同步置数法 }(\overline{LD}=0\text{ 下一拍生效, 无过渡态}):\quad M = S_f - S_0 + 1$$
+$$\text{74LS160 进位：}\quad O_C = Q_D Q_A T$$
+$$\text{74LS161 进位：}\quad O_C = Q_D Q_C Q_B Q_A T, \qquad f_{\text{out}} = \frac{f_{\text{in}}}{M}$$`,
               points: [
                 '74LS160/161 引脚顺序铁律：$A / Q_A$ 是最低位（LSB），$D / Q_D$ 是最高位（MSB），读二进制数务必从 $D \\to A$ 倒着读！',
                 '74LS194（$\\overline{C_r}=1$）：$S_1S_0 = 00$ 保持、$01$ 右移、$10$ 左移、$11$ 并行送数（常在全 0 态令 $S_1S_0=11$ 强行置数打破死锁实现自启动）。',
@@ -1462,8 +1490,10 @@ $$\text{74LS160 进位: } O_C = Q_D Q_A T,\qquad \text{74LS161 进位: } O_C = Q
               title: '事件运算、全概率公式与贝叶斯公式',
               badge: '★★★★★ 大题三.1 必考',
               source: '三套A卷选择/填空 + 解答1',
-              formula: String.raw`$$P(A-B)=P(A\bar{B})=P(A)-P(AB),\qquad \overline{A\cup B}=\bar{A}\bar{B},\qquad \overline{AB}=\bar{A}\cup\bar{B}$$
-$$\text{全概率: } P(A) = \sum_{i=1}^n P(B_i)P(A|B_i),\qquad \text{贝叶斯: } P(B_k|A) = \frac{P(B_k)P(A|B_k)}{\sum_{i=1}^n P(B_i)P(A|B_i)}$$`,
+              formula: String.raw`$$P(A-B) = P(A\bar{B}) = P(A) - P(AB)$$
+$$\overline{A\cup B} = \bar{A}\bar{B}, \qquad \overline{AB} = \bar{A}\cup\bar{B}$$
+$$\text{全概率公式：}\quad P(A) = \sum_{i=1}^n P(B_i)P(A|B_i)$$
+$$\text{贝叶斯公式：}\quad P(B_k|A) = \frac{P(B_k)P(A|B_k)}{\sum_{i=1}^n P(B_i)P(A|B_i)}$$`,
               steps: [
                 '设出第一阶段完备划分事件组 $B_1, \\dots, B_k$（检查 $\\sum P(B_i)=1$）与第二阶段结果事件 $A$。',
                 '逐项写出先验概率 $P(B_i)$ 与条件概率 $P(A|B_i)$，代入全概率求 $P(A)$。',
@@ -1501,9 +1531,12 @@ $$\text{全概率: } P(A) = \sum_{i=1}^n P(B_i)P(A|B_i),\qquad \text{贝叶斯: 
               title: '常见分布期望方差 & 一维函数分布',
               badge: '★★★★★ 选填+大题基石',
               source: '三套A卷高频',
-              formula: String.raw`$$B(n,p):\ EX=np,\ DX=np(1-p);\qquad P(\lambda):\ EX=\lambda,\ DX=\lambda$$
-$$U(a,b):\ EX=\frac{a+b}{2},\ DX=\frac{(b-a)^2}{12};\qquad E(\lambda):\ EX=\frac{1}{\lambda},\ DX=\frac{1}{\lambda^2},\ P(X>t)=e^{-\lambda t}$$
-$$X\sim N(\mu,\sigma^2) \implies aX+b \sim N(a\mu+b,\ a^2\sigma^2),\quad P(X=x_0)=F(x_0)-F(x_0-0)$$`,
+              formula: String.raw`$$B(n,p):\quad EX = np, \qquad DX = np(1-p)$$
+$$P(\lambda):\quad EX = \lambda, \qquad DX = \lambda$$
+$$U(a,b):\quad EX = \frac{a+b}{2}, \qquad DX = \frac{(b-a)^2}{12}$$
+$$E(\lambda):\quad EX = \frac{1}{\lambda}, \qquad DX = \frac{1}{\lambda^2}, \qquad P(X>t) = e^{-\lambda t}$$
+$$X\sim N(\mu,\sigma^2) \implies aX+b \sim N(a\mu+b,\ a^2\sigma^2)$$
+$$P(X=x_0) = F(x_0) - F(x_0-0)$$`,
               pitfalls: [
                 '【超高频坑】正态记号 $N(2, 3)$ 第 2 个数是方差 $\\sigma^2=3$，不是标准差！故 $Y=5-2X \\sim N(1, 12)$，标准化分母是 $\\sqrt{12}=2\\sqrt{3}$！',
                 '指数分布 $E(2)$ 中参数 $\\lambda=2$，则 $P(Y>2)=e^{-2\\times 2}=e^{-4}$，别把 $\\lambda$ 当期望！',
@@ -1524,8 +1557,10 @@ $$X\sim N(\mu,\sigma^2) \implies aX+b \sim N(a\mu+b,\ a^2\sigma^2),\quad P(X=x_0
               title: '二维联合/边缘/条件密度 & 卷积公式 $Z = X - aY$',
               badge: '★★★★★ 占大题 20~30 分！',
               source: '2024解答2/3 · 试卷一解答3 · 试卷三解答4',
-              formula: String.raw`$$f_X(x)=\int_{-\infty}^{+\infty} f(x,y)\,dy,\qquad f_{X|Y}(x|y)=\frac{f(x,y)}{f_Y(y)},\qquad f(x,y)=f_X(x)f_{Y|X}(y|x)$$
-$$Z=X-aY:\; f_Z(z)=\int_{-\infty}^{+\infty} f(z+ay, y)\,dy\quad (\text{离散+连续独立之和：} f_Z(z)=\sum_i P(X=x_i)f_Y(z-x_i))$$`,
+              formula: String.raw`$$f_X(x) = \int_{-\infty}^{+\infty} f(x,y)\,dy, \qquad f_{X|Y}(x|y) = \frac{f(x,y)}{f_Y(y)}$$
+$$f(x,y) = f_X(x)f_{Y|X}(y|x)$$
+$$\text{卷积公式 }(Z=X-aY):\quad f_Z(z) = \int_{-\infty}^{+\infty} f(z+ay, y)\,dy$$
+$$\text{离散+连续独立之和：}\quad f_Z(z) = \sum_i P(X=x_i)f_Y(z-x_i)$$`,
               steps: [
                 '【卷积公式定限 3 步】：写出被积函数 $f(z+ay, y)$ 非零的全部不等式 → 把积分变量 $y$ 单独夹在中间 $\\max(\\text{下界}) < y < \\min(\\text{上界})$ → 画数轴按上下界交点对 $z$ 分段积分！',
                 '【由 $f_X$ 与 $f_{Y|X}$ 反求 $f_{X|Y}$】：先乘得联合 $f(x,y)=f_X f_{Y|X}$ → 换序积分求 $f_Y(y)$ → 相除得 $f_{X|Y}$ 并务必写明条件 $y$ 和变量 $x$ 的取值范围！'
@@ -1541,8 +1576,10 @@ $$Z=X-aY:\; f_Z(z)=\int_{-\infty}^{+\infty} f(z+ay, y)\,dy\quad (\text{离散+�
               title: '协方差、相关系数、对称性秒杀 & 大数/中心极限定理',
               badge: '★★★★☆ 选填+大题高频',
               source: '试卷三解答4 · 2024选填',
-              formula: String.raw`$$DX = E(X^2)-(EX)^2,\qquad \text{Cov}(X,Y) = E(XY) - EX\cdot EY,\qquad \rho_{XY} = \frac{\text{Cov}(X,Y)}{\sqrt{DX\cdot DY}}$$
-$$D(aX+bY) = a^2DX + b^2DY + 2ab\text{Cov}(X,Y),\qquad \frac{\sum_{i=1}^n X_i - n\mu}{\sqrt{n}\sigma} \xrightarrow{d} N(0,1)$$`,
+              formula: String.raw`$$DX = E(X^2) - (EX)^2$$
+$$\text{Cov}(X,Y) = E(XY) - EX\cdot EY, \qquad \rho_{XY} = \frac{\text{Cov}(X,Y)}{\sqrt{DX\cdot DY}}$$
+$$D(aX+bY) = a^2DX + b^2DY + 2ab\,\text{Cov}(X,Y)$$
+$$\text{中心极限定理：}\quad \frac{\sum_{i=1}^n X_i - n\mu}{\sqrt{n}\sigma} \xrightarrow{d} N(0,1)$$`,
               pitfalls: [
                 '独立 $\\Rightarrow$ 不相关（$\\rho=0$），反之不成立！唯独二维正态分布才满足“不相关 $\\iff$ 独立”。',
                 '对称区域 $|x|<y<1$ 上均匀分布：由偶对称秒得 $EX=0, EXY=0 \\Rightarrow \\text{Cov}(X,Y)=0$；但加上绝对值 $\\text{Cov}(|X|,|Y|)=\\frac{1}{4}-\\frac{1}{3}\\cdot\\frac{2}{3}=\\frac{1}{36} \\ne 0$（试卷三解答4）！',
@@ -1560,8 +1597,9 @@ $$D(aX+bY) = a^2DX + b^2DY + 2ab\text{Cov}(X,Y),\qquad \frac{\sum_{i=1}^n X_i - 
               title: '三大抽样分布拼装（$\\chi^2, t, F$）与估计量评价',
               badge: '★★★★★ 选填必考12~16分',
               source: '2024填空4 · 试卷三单选5',
-              formula: String.raw`$$\frac{n(\bar{X}-\mu)^2}{\sigma^2}\sim\chi^2(1),\quad \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\ (\bar{X}\text{与}S^2\text{独立!})$$
-$$\frac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1),\qquad \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1),\qquad F_{1-\alpha}(m,n)=\frac{1}{F_\alpha(n,m)}$$`,
+              formula: String.raw`$$\frac{n(\bar{X}-\mu)^2}{\sigma^2} \sim \chi^2(1), \qquad \frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)\quad (\bar{X}\text{ 与 }S^2\text{ 独立!})$$
+$$\frac{\bar{X}-\mu}{S/\sqrt{n}} \sim t(n-1)$$
+$$\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} \sim F(n_1-1,n_2-1), \qquad F_{1-\alpha}(m,n) = \frac{1}{F_\alpha(n,m)}$$`,
               pitfalls: [
                 '卡方拼装原题（2024填空4）：$X\\sim N(0,\\sigma^2)$，$a\\bar{X}^2 + bS^2 \\sim \\chi^2(k) \\implies a=\\frac{n}{\\sigma^2}, b=\\frac{n-1}{\\sigma^2}, k=n$！',
                 '$S^2$ 是 $\\sigma^2$ 的无偏估计，但 $S$ 不是 $\\sigma$ 的无偏估计！'
@@ -1586,7 +1624,8 @@ $$\frac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1),\qquad \frac{S_1^2/\sigma_1^2}{S_2^2
               title: '离散总体双参数矩估计 & 最大似然估计 MLE（槽位三.5 连续3套必考！）',
               badge: '★★★★★ 100%必考10分大题',
               source: '2024解答5 · 试卷一/三解答5',
-              formula: String.raw`$$\text{双参数矩估计：}\begin{cases} \mu_1(\alpha,\beta)=EX = \bar{x} \\ \mu_2(\alpha,\beta)=E(X^2) = A_2 = \frac{1}{n}\sum x_i^2 \end{cases},\qquad \text{MLE：}\frac{\partial\ln L}{\partial\alpha}=0,\ \frac{\partial\ln L}{\partial\beta}=0$$`,
+              formula: String.raw`$$\text{双参数矩估计：}\quad \begin{cases} \mu_1(\alpha,\beta) = EX = \bar{x} \\ \mu_2(\alpha,\beta) = E(X^2) = A_2 = \dfrac{1}{n}\sum x_i^2 \end{cases}$$
+$$\text{最大似然估计 MLE：}\quad \frac{\partial\ln L}{\partial\alpha} = 0, \qquad \frac{\partial\ln L}{\partial\beta} = 0$$`,
               steps: [
                 '【矩估计】：由分布律算出总体一阶矩 $EX$ 与二阶矩 $E(X^2)$（双参数必须列 2 个方程！），算出样本均值 $\\bar{x}$ 与二阶样本矩 $a_2$，联立解出参数。',
                 '【最大似然估计】：先统计具体样本值中各取值出现的频数 $n_k$ → 写出对数似然 $\\ln L = \\sum n_k \\ln p_k(\\alpha,\\beta)$ → 对两参数求偏导令 0 联立解方程。',
@@ -1599,8 +1638,9 @@ $$\frac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1),\qquad \frac{S_1^2/\sigma_1^2}{S_2^2
               title: '正态总体置信区间与假设检验五步法（槽位三.6 必考10分！）',
               badge: '★★★★★ 100%必考10分大题',
               source: '2024解答6(F检验) · 试卷一解答6(t检验)',
-              formula: String.raw`$$\text{单均值}(\sigma\text{未知}):\ \bar{X}\pm \frac{S}{\sqrt{n}}t_{\alpha/2}(n-1),\quad T=\frac{\bar{X}-\mu_0}{S/\sqrt{n}}$$
-$$\text{两方差比置信区间}:\ \left(\frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{\alpha/2}(n_1-1,n_2-1)},\; \frac{S_1^2}{S_2^2}\cdot F_{\alpha/2}(n_2-1,n_1-1)\right),\quad F=\frac{S_1^2}{S_2^2}$$`,
+              formula: String.raw`$$\text{单均值}(\sigma\text{未知}):\quad \bar{X} \pm \frac{S}{\sqrt{n}}t_{\alpha/2}(n-1), \qquad T = \frac{\bar{X}-\mu_0}{S/\sqrt{n}}$$
+$$\text{两方差比置信区间：}\quad \left(\frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{\alpha/2}(n_1-1,n_2-1)},\; \frac{S_1^2}{S_2^2}\cdot F_{\alpha/2}(n_2-1,n_1-1)\right)$$
+$$\text{方差比检验统计量：}\quad F = \frac{S_1^2}{S_2^2}$$`,
               steps: [
                 '写满假设检验 5 大采分步：① 提假设 $H_0, H_1$（带等号的放 $H_0$，单侧看 $H_1$ 开口方向）；② 写检验统计量及分布；③ 写拒绝域（双侧用 $\\alpha/2$，单侧用 $\\alpha$！）；④ 代入样本观测值计算比较；⑤ 明确下结论（拒绝/接受 $H_0$ + 业务回答）。'
               ],
