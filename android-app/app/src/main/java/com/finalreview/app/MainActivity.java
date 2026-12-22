@@ -176,9 +176,11 @@ public class MainActivity extends Activity {
     private String fetchFromMirrors(String repo, String branch, String relPath) {
         long ts = System.currentTimeMillis();
         String[] urls = new String[] {
-            "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath + "?t=" + ts,
+            // 优先走国内校园网/运营商直连更稳的 jsDelivr 与国内镜像，最后兜底 GitHub Raw
             "https://cdn.jsdelivr.net/gh/" + repo + "@" + branch + "/" + relPath + "?t=" + ts,
-            "https://ghproxy.net/https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath
+            "https://fastly.jsdelivr.net/gh/" + repo + "@" + branch + "/" + relPath + "?t=" + ts,
+            "https://ghproxy.net/https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath,
+            "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath + "?t=" + ts
         };
         for (String urlStr : urls) {
             String content = httpGet(urlStr);
@@ -195,8 +197,8 @@ public class MainActivity extends Activity {
             URL url = new URL(urlStr);
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(4000);
-            conn.setReadTimeout(6000);
+            conn.setConnectTimeout(3000);
+            conn.setReadTimeout(5000);
             conn.setUseCaches(false);
             conn.setRequestProperty("User-Agent", "FinalReviewApp/1.0");
             if (conn.getResponseCode() != 200) {
