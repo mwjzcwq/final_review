@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ★ 热更新仓库配置：默认自动读取 GitHub Actions 环境变量 GITHUB_REPOSITORY（零手动修改！）
+// 若本地构建也可直接把下面默认值改成 "你的GitHub用户名/仓库名"
+def ghRepo = System.getenv("GITHUB_REPOSITORY") ?: "YOUR_GITHUB_USER/YOUR_REPO_NAME"
+def ghBranch = System.getenv("GITHUB_REF_NAME") ?: "main"
+
+android {
+    namespace 'com.finalreview.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.finalreview.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        buildConfigField "String", "GITHUB_REPO", "\"${ghRepo}\""
+        buildConfigField "String", "GITHUB_BRANCH", "\"${ghBranch}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            applicationIdSuffix ""
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // 零第三方依赖：纯原生 Android Framework Activity + WebView，构建飞快、APK 仅 ~1.2 MB
+}

@@ -1,0 +1,18 @@
+# 保护个人隐私与原始试卷图片，绝不上传到 GitHub！
+materials/
+01_Inbox/
+02_Notes/
+03_Practice/
+04_Cheatsheet/
+final_review_share.zip
+
+# Android / Gradle 构建产物与本地缓存
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/app/src/main/assets/site/
+android-app/local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db

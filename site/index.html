@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>2027 期末复习冲刺站 · 离线共享版</title>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div>
+          <h1 class="brand-title" id="siteTitle">2027 期末复习冲刺站</h1>
+          <p class="brand-sub" id="siteSub">完全离线 · 双击即用 · 进度本地独立保存</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnOverview" type="button" title="查看全部考试倒计时与总览">
+          📅 考试总览
+        </button>
+        <button class="btn btn-ghost" id="btnTheme" type="button" aria-label="切换浅色或深色主题">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">深色模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 实时倒计时横幅 + 7科导航条 -->
+  <section class="hero-strip">
+    <div class="container">
+      <div class="countdown-banner" id="countdownBanner">
+        <div class="countdown-left">
+          <span class="pill pill-urgent" id="nextExamBadge">最近一场考试</span>
+          <h2 class="next-exam-title" id="nextExamTitle">正在加载日程…</h2>
+          <p class="next-exam-date" id="nextExamDate"></p>
+        </div>
+        <div class="countdown-digits" id="countdownDigits" aria-live="polite">
+          <div class="digit-box"><span id="cdDays">--</span><small>天</small></div>
+          <div class="digit-sep">:</div>
+          <div class="digit-box"><span id="cdHours">--</span><small>时</small></div>
+          <div class="digit-sep">:</div>
+          <div class="digit-box"><span id="cdMins">--</span><small>分</small></div>
+          <div class="digit-sep">:</div>
+          <div class="digit-box"><span id="cdSecs">--</span><small>秒</small></div>
+        </div>
+      </div>
+
+      <nav class="subject-nav" id="subjectNav" aria-label="考试科目导航"></nav>
+    </div>
+  </section>
+
+  <!-- 主内容区 -->
+  <main class="container main-content" id="mainContent">
+    <!-- 科目头部概览 -->
+    <section class="subject-header" id="subjectHeader"></section>
+
+    <!-- 视图容器：总览 / 闪卡 / 速查表 / 算法可视化 -->
+    <section id="viewContainer"></section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>完全离线运行 · 所有公式由本地 KaTeX 渲染 · 学习进度仅保存在当前浏览器 <code>localStorage</code>（室友互不干扰）</p>
+      <p>想更新题库或补充资料？直接用记事本编辑 <code>site/data.js</code> 即可生效。</p>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button class="back-to-top" id="btnTop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <!-- Toast 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 全部使用本地脚本，禁止任何外网 CDN 与 fetch -->
+  <script src="./vendor/katex/katex.min.js"></script>
+  <script src="./vendor/katex/auto-render.min.js"></script>
+  <script src="./data.js"></script>
+  <script src="./algo.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
