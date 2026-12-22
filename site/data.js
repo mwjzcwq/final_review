@@ -15,6 +15,398 @@ window.REVIEW_DATA = {
     updatedAt: '2026-12-22'
   },
 
+  /* ========================= 学科交互式知识导图（7科全覆盖） ========================= */
+  mindmaps: {
+    'data-structures': {
+      root: '数据结构期末知识树（7大章节 · 闭卷100分）',
+      branches: [
+        {
+          title: '1. 绪论与复杂度',
+          weight: '选填必考',
+          targetChapter: 'ds_ch1',
+          nodes: [
+            { label: '算法五大特性', targetItem: 'ds_01' },
+            { label: 'O(√n) vs O(log n)', targetItem: 'ds_01' },
+            { label: '四种存储结构', targetItem: 'ds_01' }
+          ]
+        },
+        {
+          title: '2. 线性表与链表',
+          weight: '算法大题高频',
+          targetChapter: 'ds_ch2',
+          nodes: [
+            { label: '顺序表移动次数', targetItem: 'ds_02' },
+            { label: '尾指针循环链表', targetItem: 'ds_02' },
+            { label: '单链表插删/判等', targetItem: 'ds_02' },
+            { label: '双链表 O(1) 删前驱', targetItem: 'ds_02' }
+          ]
+        },
+        {
+          title: '3. 栈、队列与矩阵',
+          weight: '必考细节坑',
+          targetChapter: 'ds_ch3',
+          nodes: [
+            { label: '卡特兰数出栈', targetItem: 'ds_03' },
+            { label: '西电循环队列约定', targetItem: 'ds_03' },
+            { label: '行/列主序下三角压缩', targetItem: 'ds_04' }
+          ]
+        },
+        {
+          title: '4. 串与 KMP',
+          weight: '0/1-based双口径',
+          targetChapter: 'ds_ch4',
+          nodes: [
+            { label: 'next / nextval 手算', targetItem: 'ds_05' },
+            { label: 'C++ KMP 模板', targetItem: 'ds_05' }
+          ]
+        },
+        {
+          title: '5. 树、森林与哈夫曼',
+          weight: '主观大题大户',
+          targetChapter: 'ds_ch5',
+          nodes: [
+            { label: 'n0=n2+1 与线索数', targetItem: 'ds_06' },
+            { label: '非递归遍历与销毁', targetItem: 'ds_06' },
+            { label: '树/森林互转', targetItem: 'ds_07' },
+            { label: '哈夫曼左小右大与WPL', targetItem: 'ds_07' }
+          ]
+        },
+        {
+          title: '6. 图与最小生成树',
+          weight: '压轴多解MST',
+          targetChapter: 'ds_ch6',
+          nodes: [
+            { label: '邻接矩阵/邻接表', targetItem: 'ds_08' },
+            { label: 'BFS/DFS与Dijkstra', targetItem: 'ds_08' },
+            { label: '所有形态最小生成树', targetItem: 'ds_08' }
+          ]
+        },
+        {
+          title: '7. 查找与内部排序',
+          weight: '必考3道大题',
+          targetChapter: 'ds_ch7',
+          nodes: [
+            { label: '折半判定树', targetItem: 'ds_09' },
+            { label: 'BST删除与逆中序', targetItem: 'ds_09' },
+            { label: '散列表与ASL', targetItem: 'ds_09' },
+            { label: '排序稳定性与每趟手算', targetItem: 'ds_10' }
+          ]
+        }
+      ]
+    },
+    'circuit-analysis': {
+      root: '电路分析基础导图（吴大正体系 · 聚焦6大必考模块）',
+      branches: [
+        {
+          title: '1. 定律、功率与等效',
+          weight: '选填2~4题',
+          targetChapter: 'ca_ch1',
+          nodes: [
+            { label: '关联/非关联功率', targetItem: 'ca_01' },
+            { label: '电容/电感VCR', targetItem: 'ca_01' },
+            { label: '含受控源外加电源法', targetItem: 'ca_02' }
+          ]
+        },
+        {
+          title: '2. 节点法与叠加黑盒',
+          weight: '必考1~2大题',
+          targetChapter: 'ca_ch2',
+          nodes: [
+            { label: '无伴电压源接地消元', targetItem: 'ca_03' },
+            { label: '受控源辅助方程', targetItem: 'ca_03' },
+            { label: '含独立源黑盒+y0', targetItem: 'ca_04' }
+          ]
+        },
+        {
+          title: '3. 戴维南与最大功率',
+          weight: '8/8卷全覆盖',
+          targetChapter: 'ca_ch3',
+          nodes: [
+            { label: '复阻抗共轭匹配', targetItem: 'ca_05' },
+            { label: '纯电阻模匹配', targetItem: 'ca_05' },
+            { label: '有效值 vs 振幅坑', targetItem: 'ca_05' }
+          ]
+        },
+        {
+          title: '4. 一阶动态电路',
+          weight: '必考大题',
+          targetChapter: 'ca_ch4',
+          nodes: [
+            { label: '三要素公式', targetItem: 'ca_06' },
+            { label: '二次换路时间平移', targetItem: 'ca_06' },
+            { label: '零输入/零状态分离', targetItem: 'ca_06' }
+          ]
+        },
+        {
+          title: '5. 正弦稳态与高Q谐振',
+          weight: '连续15分压轴',
+          targetChapter: 'ca_ch5',
+          nodes: [
+            { label: '超前滞后与功率因数', targetItem: 'ca_07' },
+            { label: '高Q并联谐振Rp', targetItem: 'ca_08' },
+            { label: '外并电阻扩宽通频带', targetItem: 'ca_08' }
+          ]
+        },
+        {
+          title: '6. 互感、变压器与二端口',
+          weight: '选填必考',
+          targetChapter: 'ca_ch6',
+          nodes: [
+            { label: '互感串并联去耦', targetItem: 'ca_09' },
+            { label: '理想变压器折合阻抗', targetItem: 'ca_09' },
+            { label: '非互易二端口Z/Y/A', targetItem: 'ca_10' }
+          ]
+        }
+      ]
+    },
+    'college-physics-2': {
+      root: '大学物理(II)导图（仅考电磁学 + 相对论 + 量子物理）',
+      branches: [
+        {
+          title: '1. 静电场与导体电介质',
+          weight: '约25分',
+          targetChapter: 'ph_ch1',
+          nodes: [
+            { label: '高斯定理与立方体通量', targetItem: 'ph_01' },
+            { label: '圆环/圆盘微元积分', targetItem: 'ph_01' },
+            { label: '球壳接地与电容插介质', targetItem: 'ph_02' }
+          ]
+        },
+        {
+          title: '2. 恒定磁场与磁能',
+          weight: '约20分',
+          targetChapter: 'ph_ch2',
+          nodes: [
+            { label: '毕奥-萨伐尔叠加', targetItem: 'ph_03' },
+            { label: '安培环路与同轴电缆', targetItem: 'ph_03' },
+            { label: '导线内部磁能 μ0I²/16π', targetItem: 'ph_03' }
+          ]
+        },
+        {
+          title: '3. 电磁感应与位移电流',
+          weight: '约20分',
+          targetChapter: 'ph_ch3',
+          nodes: [
+            { label: '动生+感生全导数法', targetItem: 'ph_04' },
+            { label: '三角形面积法秒杀感生', targetItem: 'ph_04' },
+            { label: '互感对称性与位移电流', targetItem: 'ph_04' }
+          ]
+        },
+        {
+          title: '4. 狭义相对论',
+          weight: '必考10分大题',
+          targetChapter: 'ph_ch4',
+          nodes: [
+            { label: '洛伦兹时空逆变换', targetItem: 'ph_05' },
+            { label: '钟慢尺缩与密度γ²ρ0', targetItem: 'ph_05' },
+            { label: '质能与能量动量关系', targetItem: 'ph_05' }
+          ]
+        },
+        {
+          title: '5. 量子物理基础',
+          weight: '约20~25分',
+          targetChapter: 'ph_ch5',
+          nodes: [
+            { label: '光电2ν陷阱与康普顿', targetItem: 'ph_06' },
+            { label: '玻尔氢原子推导', targetItem: 'ph_06' },
+            { label: '对称势阱与四个量子数', targetItem: 'ph_07' }
+          ]
+        }
+      ]
+    },
+    'digital-logic': {
+      root: '数字电路与逻辑设计导图（通院MSI芯片 + 时序 + ALU）',
+      branches: [
+        {
+          title: '1. 数制、逻辑代数与卡诺图',
+          weight: '基础必拿',
+          targetChapter: 'dl_ch1',
+          nodes: [
+            { label: '8421 BCD / 余3 / 补码', targetItem: 'dl_01' },
+            { label: '反演对偶与摩根律', targetItem: 'dl_01' },
+            { label: '无关项与最简或与式', targetItem: 'dl_02' }
+          ]
+        },
+        {
+          title: '2. 组合MSI与8位ALU',
+          weight: '压轴25~30分',
+          targetChapter: 'dl_ch2',
+          nodes: [
+            { label: '74LS138 使能与实现', targetItem: 'dl_03' },
+            { label: 'MUX 降维实现', targetItem: 'dl_03' },
+            { label: '单全加器复用8位ALU', targetItem: 'dl_04' }
+          ]
+        },
+        {
+          title: '3. 触发器与同步时序',
+          weight: '20分大题',
+          targetChapter: 'dl_ch3',
+          nodes: [
+            { label: 'JK/D/T特性方程与波形', targetItem: 'dl_05' },
+            { label: 'JK卡诺图分区求激励', targetItem: 'dl_05' },
+            { label: 'Mealy可重叠1101检测', targetItem: 'dl_05' }
+          ]
+        },
+        {
+          title: '4. 集成计数器与Verilog',
+          weight: '高频芯片大题',
+          targetChapter: 'dl_ch4',
+          nodes: [
+            { label: '74LS160/161清零vs置数', targetItem: 'dl_06' },
+            { label: '74LS194序列与自启动', targetItem: 'dl_06' },
+            { label: 'Verilog模N/PWM/FSM', targetItem: 'dl_07' }
+          ]
+        }
+      ]
+    },
+    'probability-statistics': {
+      root: '概率论与数理统计导图（6大固定解答槽位 · 60分大题）',
+      branches: [
+        {
+          title: '1. 随机事件与贝叶斯',
+          weight: '槽位三.1(10分)',
+          targetChapter: 'ps_ch1',
+          nodes: [
+            { label: '互不相容 vs 独立', targetItem: 'ps_01' },
+            { label: '全概率 + 贝叶斯两步走', targetItem: 'ps_01' }
+          ]
+        },
+        {
+          title: '2~4. 一维/二维与数字特征',
+          weight: '槽位三.2~4(30分)',
+          targetChapter: 'ps_ch2',
+          nodes: [
+            { label: '六大分布期望方差', targetItem: 'ps_02' },
+            { label: '卷积公式 Z=X-aY 定限', targetItem: 'ps_03' },
+            { label: '条件密度反求与范围', targetItem: 'ps_03' },
+            { label: '协方差对称性与CLT', targetItem: 'ps_04' }
+          ]
+        },
+        {
+          title: '6~8. 抽样、点估计与检验',
+          weight: '槽位三.5~6(20分)',
+          targetChapter: 'ps_ch3',
+          nodes: [
+            { label: 'χ² / t / F 分布拼装', targetItem: 'ps_05' },
+            { label: '离散双参数矩估计+MLE', targetItem: 'ps_06' },
+            { label: '正态区间估计与五步检验', targetItem: 'ps_07' }
+          ]
+        }
+      ]
+    },
+    marxism: {
+      root: '马克思主义基本原理导图（点击分支直接切到对应闪卡）',
+      branches: [
+        {
+          title: '必背简答（原题库27题）',
+          weight: '8分/题核心',
+          targetFcChapter: '必背简答（27题）',
+          nodes: [
+            { label: '2023变动：鲜明特征' },
+            { label: '2023新增：AI与人类智能' },
+            { label: '2023新增：交往与群众领袖' },
+            { label: '商品二因素与价值规律' }
+          ]
+        },
+        {
+          title: '导论与唯物论',
+          weight: '含特异答案坑',
+          targetFcChapter: '导论与唯物论',
+          nodes: [
+            { label: '三大来源与三部著作' },
+            { label: '物质特性 vs 根本属性' },
+            { label: '⚠️单选43高危预警' }
+          ]
+        },
+        {
+          title: '辩证法与认识论',
+          weight: '高频单多选',
+          targetFcChapter: '辩证法与认识论',
+          nodes: [
+            { label: '三大规律与联系四特点' },
+            { label: '实践四决定与两次飞跃' },
+            { label: '真理客观性与谬误转化' }
+          ]
+        },
+        {
+          title: '唯物史观',
+          weight: '题量最大',
+          targetFcChapter: '唯物史观',
+          nodes: [
+            { label: '社会存在与相对独立性' },
+            { label: '两对基本矛盾单向决定' },
+            { label: '群众史观与文化四作用' }
+          ]
+        },
+        {
+          title: '政治经济学与科社',
+          weight: '含计算原题',
+          targetFcChapter: '政治经济学',
+          nodes: [
+            { label: '劳动二重性与剩余价值率' },
+            { label: '绝对 vs 相对剩余价值' },
+            { label: '经济危机与全球化' }
+          ]
+        },
+        {
+          title: '第4~7章缺口补全',
+          weight: '防考纲盲区',
+          targetFcChapter: '核心考点补全（防考纲缺口）',
+          nodes: [
+            { label: '不变/可变资本划分意义' },
+            { label: '垄断与国家垄断实质' },
+            { label: '两个必然与两个决不会' }
+          ]
+        }
+      ]
+    },
+    'college-english': {
+      root: '大学英语四六级冲刺导图（点击分支直接切到对应闪卡）',
+      branches: [
+        {
+          title: '写作万能模板',
+          weight: '15%稳拿高分',
+          targetFcChapter: '写作万能模板',
+          nodes: [
+            { label: '热点引出与辩证开头' },
+            { label: '倒装/强调主体论证' },
+            { label: '虚拟语气结尾与高频平替' }
+          ]
+        },
+        {
+          title: '段落翻译高频词句',
+          weight: '15%热点词库',
+          targetFcChapter: '翻译高频词句',
+          nodes: [
+            { label: '中国传统文化表达' },
+            { label: 'AI/高铁/新能源科技词' },
+            { label: '碳中和环保与无主句译法' }
+          ]
+        },
+        {
+          title: '高频词汇与辨析',
+          weight: '阅读/选词核心',
+          targetFcChapter: '高频词汇与辨析',
+          nodes: [
+            { label: '形近易混动词辨析' },
+            { label: '高频熟词僻义8词' },
+            { label: '10大固定搭配与态度词' }
+          ]
+        },
+        {
+          title: '阅读与听力提分策略',
+          weight: '70%客观大头',
+          targetFcChapter: '阅读与听力提分技巧',
+          nodes: [
+            { label: '仔细阅读信号词与同义改写' },
+            { label: '选词填空3步定词性' },
+            { label: '长篇匹配与听力抓点4律' }
+          ]
+        }
+      ]
+    }
+  },
+
   /* ========================= 一、考试日程（7科） ========================= */
   exams: [
     {
@@ -859,6 +1251,27 @@ $$W_C = \frac{1}{2}Cu_C^2, \qquad W_L = \frac{1}{2}Li_L^2$$`,
               ],
               pitfalls: [
                 '严禁直接把受控源当独立源置零，也不能套用串并联公式！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ca_02a',
+                  q: '【仿真精编】二端网络左端加电压 $U$（流入电流 $I$），内部仅含一个 $4\\,\\Omega$ 电阻与顺向串联的 CCVS $2I$（极性与 $U$ 同向），则端口等效电阻 $R_{ab}$ 为（）',
+                  options: ['A. $2\\,\\Omega$', 'B. $4\\,\\Omega$', 'C. $6\\,\\Omega$', 'D. $-2\\,\\Omega$'],
+                  answer: 2,
+                  explain: '列 KVL：$U = 4I + 2I = 6I$，故端口等效电阻 $R_{ab} = \\frac{U}{I} = 6\\,\\Omega$。'
+                },
+                {
+                  id: 'qz_ca_02b',
+                  q: '【仿真精编】关于含受控源无独立源线性二端网络的等效电阻 $R_{ab}$，下列说法正确的是（）',
+                  options: [
+                    'A. 必然大于 0',
+                    'B. 求 $R_{ab}$ 时应将受控源与独立源一起置零',
+                    'C. 可以出现负值（负电阻）',
+                    'D. 可以直接用串并联公式求得'
+                  ],
+                  answer: 2,
+                  explain: '受控源可以向外部电路提供能量，因此含受控源二端网络的端口等效电阻 $R_{ab}=U/I$ 完全可能为负值！求解时必须保留受控源并用外加电源法。'
+                }
               ]
             }
           ]
@@ -883,7 +1296,28 @@ $$W_C = \frac{1}{2}Cu_C^2, \qquad W_L = \frac{1}{2}Li_L^2$$`,
                 '与电流源串联的电阻绝不计入节点自电导和互电导（真题 A T9 专门考到 $3\\,\\Omega$ 与 $1\\,\\text{A}$ 串联，直接忽略！）。',
                 '评分标准对“辅助方程（如 $u = u_a$）”单独给 1 分，千万别心算跳过！'
               ],
-              example: String.raw`真题 B T9：底边接地得 $u_b=4\,\text{V}$，$u=u_a$。节点 $a$: $(\frac{1}{2}+\frac{1}{4})u_a-\frac{1}{2}u_b-\frac{1}{4}u_c=2$；节点 $c$: $-\frac{1}{4}u_a-u_b+(\frac{1}{4}+\frac{1}{2}+1)u_c=3u_a$。解得 $u_a=16\,\text{V}, u_c=32\,\text{V}$，受控源 $3u$ 与 $u_c$ 非关联，产生功率 $P_{\text{发}}=3\times 16\times 32=1536\,\text{W}$。`
+              example: String.raw`真题 B T9：底边接地得 $u_b=4\,\text{V}$，$u=u_a$。节点 $a$: $(\frac{1}{2}+\frac{1}{4})u_a-\frac{1}{2}u_b-\frac{1}{4}u_c=2$；节点 $c$: $-\frac{1}{4}u_a-u_b+(\frac{1}{4}+\frac{1}{2}+1)u_c=3u_a$。解得 $u_a=16\,\text{V}, u_c=32\,\text{V}$，受控源 $3u$ 与 $u_c$ 非关联，产生功率 $P_{\text{发}}=3\times 16\times 32=1536\,\text{W}$。`,
+              quiz: [
+                {
+                  id: 'qz_ca_03a',
+                  q: '【真题 A T9 核心考点】在列写节点电压方程时，若有一条支路为“$1\\,\\text{A}$ 独立电流源与 $3\\,\\Omega$ 电阻串联”接在节点 $a$ 与参考点之间，则该 $3\\,\\Omega$ 电阻应（）',
+                  options: [
+                    'A. 计入节点 $a$ 的自电导 $\\frac{1}{3}\\,\\text{S}$',
+                    'B. 不计入任何节点的自电导与互电导',
+                    'C. 等效转换为 $3\\,\\text{V}$ 电压源再计算',
+                    'D. 仅计入互电导'
+                  ],
+                  answer: 1,
+                  explain: '理想电流源串联任意电阻对外完全等效于该理想电流源本身，其串联电阻绝不计入节点自电导或互电导！'
+                },
+                {
+                  id: 'qz_ca_03b',
+                  q: '【仿真精编】某电路有 4 个节点（含参考节点），且含 1 条接在参考节点与节点 1 之间的无伴独立电压源，则用节点电压法最少只需列写几个独立节点方程？',
+                  options: ['A. 1 个', 'B. 2 个', 'C. 3 个', 'D. 4 个'],
+                  answer: 1,
+                  explain: '共 3 个非参考节点，但节点 1 电位已由无伴电压源直接确定，无需对节点 1 列 KCL，故只需对剩余 2 个节点列方程！'
+                }
+              ]
             },
             {
               id: 'ca_04',
@@ -896,7 +1330,23 @@ $$\text{不含独立源：}\quad y = K_1 x_1 + K_2 x_2$$`,
                 '审题必圈关键词！若写明“含独立源线性网络”，必须加内部独立源产生的常数项 $y_0$（用 3 组实验数据解 3 个未知数），漏掉 $y_0$ 方程无解！',
                 '不同频率多电源叠加（如直流 + $\\cos t$ + $\\cos 2t$）：必须分开建相量模型算完后转回时域再相加，严禁不同频相量相加！'
               ],
-              example: String.raw`真题 B T10：三组 $(u_s,i_s,u_0)$ 为 $(4,2,11),(3,1,8),(1,-2,0)$，代入 $u_0=K_1 u_s+K_2 i_s+u_0'''$ 解得 $K_1=1,K_2=2,u_0'''=3$，故 $(8,11)$ 时 $u_0=8+22+3=33\,\text{V}$。`
+              example: String.raw`真题 B T10：三组 $(u_s,i_s,u_0)$ 为 $(4,2,11),(3,1,8),(1,-2,0)$，代入 $u_0=K_1 u_s+K_2 i_s+u_0'''$ 解得 $K_1=1,K_2=2,u_0'''=3$，故 $(8,11)$ 时 $u_0=8+22+3=33\,\text{V}$。`,
+              quiz: [
+                {
+                  id: 'qz_ca_04a',
+                  q: '【仿真精编】一含独立源线性黑盒网络外接单激励 $u_s$，测得 $u_s=2\\,\\text{V}$ 时输出 $i=5\\,\\text{A}$，$u_s=4\\,\\text{V}$ 时输出 $i=9\\,\\text{A}$，则当 $u_s=0\\,\\text{V}$ 时输出 $i$ 为（）',
+                  options: ['A. $0\\,\\text{A}$', 'B. $1\\,\\text{A}$', 'C. $2\\,\\text{A}$', 'D. $4\\,\\text{A}$'],
+                  answer: 1,
+                  explain: '含内部独立源故满足 $i = K u_s + i_0$。代入两组数据：$2K+i_0=5$，$4K+i_0=9 \\Rightarrow K=2, i_0=1\\,\\text{A}$。当 $u_s=0$ 时 $i = i_0 = 1\\,\\text{A}$！'
+                },
+                {
+                  id: 'qz_ca_04b',
+                  q: '【叠加定理核心概念】在线性电路中，叠加定理可以直接用来叠加计算的是（）',
+                  options: ['A. 电阻吸收的功率', 'B. 各支路电压与电流', 'C. 非线性二极管的电流', 'D. 不同频率电源的相量直接相加'],
+                  answer: 1,
+                  explain: '叠加定理仅适用于线性电路的电压和电流（功率是二次函数不能直接叠加；不同频率相量必须各自变回时域后再相加）。'
+                }
+              ]
             }
           ]
         },
@@ -929,6 +1379,13 @@ $$P_{L\max} = \frac{U_{oc}^2}{2(R_0 + |Z_0|)}$$`,
                   options: ['A. $3\\,\\Omega$', 'B. $4\\,\\Omega$', 'C. $5\\,\\Omega$', 'D. $7\\,\\Omega$'],
                   answer: 2,
                   explain: '注意审题！本题负载是“纯电阻 $R_L$”，应采用模匹配 $R_L = |Z_0| = \\sqrt{3^2+4^2} = 5\\,\\Omega$（只有任意复阻抗负载 $Z_L$ 可调时才取共轭匹配 $3-j4\\,\\Omega$）。'
+                },
+                {
+                  id: 'qz_ca_05b',
+                  q: '【振幅/有效值高频坑】某正弦稳态含源网络开路电压为 $u_{oc}(t) = 10\\cos(\\omega t)\\,\\text{V}$，戴维南阻抗 $Z_0 = (5 + j5)\\,\\Omega$。接共轭匹配负载 $Z_L = 5-j5\\,\\Omega$ 时，最大平均功率 $P_{L\\max}$ 为（）',
+                  options: ['A. $5\\,\\text{W}$', 'B. $2.5\\,\\text{W}$', 'C. $10\\,\\text{W}$', 'D. $1.25\\,\\text{W}$'],
+                  answer: 1,
+                  explain: '题干给的是时域振幅 $U_{ocm} = 10\\,\\text{V}$，有效值 $U_{oc} = \\frac{10}{\\sqrt{2}}\\,\\text{V}$，故 $P_{L\\max} = \\frac{U_{oc}^2}{4 R_0} = \\frac{50}{4\\times 5} = 2.5\\,\\text{W}$！忘除 $\\sqrt{2}$ 会误选 A。'
                 }
               ]
             }
@@ -964,6 +1421,18 @@ $$u_C(t_{0+}) = u_C(t_{0-}), \qquad i_L(t_{0+}) = i_L(t_{0-})$$`,
                   options: ['A. 电容电流 $i_C$', 'B. 电容电压 $u_C$', 'C. 电阻电压 $u_R$', 'D. 电源电流 $i_s$'],
                   answer: 1,
                   explain: '由换路定则（能量不能突变），电容电压 $u_C(0_+)=u_C(0_-)$、电感电流 $i_L(0_+)=i_L(0_-)$ 不能跳变；其余非状态变量（$i_C, u_L, u_R$）均可跳变！'
+                },
+                {
+                  id: 'qz_ca_06b',
+                  q: '【真题 A T11 二次换路精简】一阶电路 $0 \\le t < 4\\,\\text{s}$ 时 $u_C(t) = 6e^{-t/2}\\,\\text{V}$；$t = 4\\,\\text{s}$ 时再次换路，新稳态值 $u_C(\\infty) = 0$、新时间常数 $\\tau_2 = 1\\,\\text{s}$，则 $t \\ge 4\\,\\text{s}$ 时 $u_C(t)$ 为（）',
+                  options: [
+                    'A. $6e^{-2} e^{-t}\\,\\text{V}$',
+                    'B. $6e^{-2} e^{-(t-4)}\\,\\text{V}$',
+                    'C. $6e^{-(t-4)}\\,\\text{V}$',
+                    'D. $6e^{-4} e^{-(t-4)}\\,\\text{V}$'
+                  ],
+                  answer: 1,
+                  explain: '先算 $t=4$ 瞬间初值 $u_C(4_+)=u_C(4_-)=6e^{-4/2}=6e^{-2}\\,\\text{V}$；第二阶段必须平移时间轴，指数写成 $e^{-(t-4)/\\tau_2} = e^{-(t-4)}$！'
                 }
               ]
             }
@@ -985,6 +1454,22 @@ $$U_{\text{串}} = \sqrt{U_R^2 + (U_L - U_C)^2}$$`,
               pitfalls: [
                 '审清“谁超前谁”！串联 $R$ 与 $Z$ 分压 $\\dot{U}_{ab} = \\frac{Z}{R+Z}\\dot{U}_s$：要 $\\dot{U}_{ab}$ 超前 $\\dot{U}_s$ 需 $Z$ 呈感性（模拟一T9）；要 $\\dot{U}_s$ 超前 $\\dot{U}_{ab}$ 需 $Z$ 呈容性（真题A T3）！',
                 '感性电路 $\\varphi = \\varphi_u - \\varphi_i > 0$（电压超前电流）；功率因数校正 $\\cos\\varphi=1 \\iff \\operatorname{Im}(Z_{ab})=0$（模拟一T19 判别式得 $R \\ge 2\\omega L = 8\\,\\Omega$）。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ca_07a',
+                  q: '【模拟一 T9 vs 真题 A T3】电阻 $R$ 与复阻抗 $Z$ 串联接正弦电源 $\\dot{U}_s$，欲使 $Z$ 两端电压 $\\dot{U}_Z$ 相位超前于总电压 $\\dot{U}_s$，则 $Z$ 必须呈（）',
+                  options: ['A. 感性', 'B. 容性', 'C. 纯阻性', 'D. 任意性质'],
+                  answer: 0,
+                  explain: '由分压 $\\dot{U}_Z = \\frac{Z}{R+Z}\\dot{U}_s$，因串联电路电流同相，若 $Z$ 呈感性（阻抗角 $>0$），则 $\\dot{U}_Z$ 相位超前 $\\dot{U}_s$；若要 $\\dot{U}_s$ 超前 $\\dot{U}_Z$ 则需 $Z$ 呈容性！'
+                },
+                {
+                  id: 'qz_ca_07b',
+                  q: '【模拟三 T13 改编】RLC 串联正弦稳态电路中，测得 $U_R = 30\\,\\text{V}$、$U_L = 80\\,\\text{V}$、$U_C = 40\\,\\text{V}$，则电路总电压有效值 $U$ 为（）',
+                  options: ['A. $150\\,\\text{V}$', 'B. $70\\,\\text{V}$', 'C. $50\\,\\text{V}$', 'D. $10\\,\\text{V}$'],
+                  answer: 2,
+                  explain: '串联电路电感电压与电容电压反相，总电压有效值由正交勾股合成：$U = \\sqrt{U_R^2 + (U_L - U_C)^2} = \\sqrt{30^2 + (80-40)^2} = 50\\,\\text{V}$！'
+                }
               ]
             },
             {
@@ -1015,6 +1500,13 @@ $$\text{外并 }R'\text{ 扩带宽：}\quad Q' = \frac{R_p // R'}{\rho}$$`,
                   options: ['A. $50\\,\\text{k}\\Omega$', 'B. $100\\,\\text{k}\\Omega$', 'C. $200\\,\\text{k}\\Omega$', 'D. $10\\,\\Omega$'],
                   answer: 1,
                   explain: '带宽加倍 $\\Rightarrow Q\' = Q/2 \\Rightarrow$ 总并联电阻 $R_p // R\' = R_p / 2 = 50\\,\\text{k}\\Omega$，解得 $R\' = R_p = 100\\,\\text{k}\\Omega$！（千万别拿 $R\'$ 去和线圈串联电阻 $r$ 并联！）。'
+                },
+                {
+                  id: 'qz_ca_08b',
+                  q: '【串联谐振性态判断】某 RLC 串联电路谐振频率为 $f_0 = 10\\,\\text{kHz}$。当外加电源频率升至 $f = 12\\,\\text{kHz}$ 时，整个电路对外呈（）',
+                  options: ['A. 纯阻性', 'B. 感性（电流滞后电压）', 'C. 容性（电流超前电压）', 'D. 开路状态'],
+                  answer: 1,
+                  explain: '当 $f > f_0$ 时，感抗 $\\omega L$ 增大、容抗 $\\frac{1}{\\omega C}$ 减小，故 $X_L > X_C$，电路呈感性，电流滞后于电压！'
                 }
               ]
             }
@@ -1046,6 +1538,13 @@ $$Z_{\text{in}} = n^2 Z_L$$`,
                   options: ['A. $9\\angle 0^\\circ\\,\\text{V}$', 'B. $9\\angle 180^\\circ\\,\\text{V}$', 'C. $2.25\\angle 0^\\circ\\,\\text{V}$', 'D. $2.25\\angle 180^\\circ\\,\\text{V}$'],
                   answer: 1,
                   explain: '变比 $1:2$ 升压 2 倍得幅值 $9\\,\\text{V}$；因同名端反置，极性相反，$\\dot{U}_2 = -2\\dot{U}_1 = 9\\angle 180^\\circ\\,\\text{V}$！'
+                },
+                {
+                  id: 'qz_ca_09b',
+                  q: '【模拟六 T8 改编】两个耦合电感顺向串联等效电感为 $10\\,\\text{H}$，反向串联等效电感为 $2\\,\\text{H}$，则两线圈间的互感 $M$ 等于（）',
+                  options: ['A. $1\\,\\text{H}$', 'B. $2\\,\\text{H}$', 'C. $4\\,\\text{H}$', 'D. $6\\,\\text{H}$'],
+                  answer: 1,
+                  explain: '由 $L_{\\text{顺}} = L_1+L_2+2M$ 与 $L_{\\text{反}} = L_1+L_2-2M$ 相减得 $M = \\frac{L_{\\text{顺}} - L_{\\text{反}}}{4} = \\frac{10-2}{4} = 2\\,\\text{H}$！'
                 }
               ]
             },
@@ -1065,7 +1564,23 @@ $$\mathbf{A}\text{ 参数：}\quad \begin{cases} U_1 = a_{11}U_2 + a_{12}(-I_{2\
                 '含受控源的二端口不满足互易性（$z_{12} \\ne z_{21}$），4 个参数必须逐个推导！',
                 '吴大正教材图中 $I_2$ 常画为“流入”，列 $A$ 参数方程时右边必须是 $-a_{12}I_2, -a_{22}I_2$，切防正负号颠倒！'
               ],
-              example: String.raw`真题 B T8（T 型含左正右负 VCVS $2U_1$）：$U_1=3I_1+4(I_1+I_2)=7I_1+4I_2$；$U_2=4(I_1+I_2)+2I_2-2U_1=-10I_1-2I_2$（明显非互易！）。`
+              example: String.raw`真题 B T8（T 型含左正右负 VCVS $2U_1$）：$U_1=3I_1+4(I_1+I_2)=7I_1+4I_2$；$U_2=4(I_1+I_2)+2I_2-2U_1=-10I_1-2I_2$（明显非互易！）。`,
+              quiz: [
+                {
+                  id: 'qz_ca_10a',
+                  q: '【二端口互易性高频】若一个线性无独立源二端口网络内部仅含电阻、电感、电容和理想变压器，不包含受控源，则其 $Z$ 参数矩阵一定满足（）',
+                  options: ['A. $z_{11} = z_{22}$', 'B. $z_{12} = z_{21}$', 'C. $z_{12} = -z_{21}$', 'D. $z_{11}z_{22} - z_{12}z_{21} = 1$'],
+                  answer: 1,
+                  explain: '无受控源的线性无源网络必满足互易定理，即 $z_{12} = z_{21}$（$y_{12}=y_{21}$，$\\Delta_A = 1$）；而 $z_{11}=z_{22}$ 是对称性条件，不一定满足。'
+                },
+                {
+                  id: 'qz_ca_10b',
+                  q: '【复合二端口连接】将两个二端口网络 $N_1, N_2$ 级联（前一个的输出端接后一个的输入端）时，总网络最便于直接相乘求得的参数矩阵是（）',
+                  options: ['A. $\\mathbf{Z} = \\mathbf{Z}_1 + \\mathbf{Z}_2$', 'B. $\\mathbf{Y} = \\mathbf{Y}_1 + \\mathbf{Y}_2$', 'C. $\\mathbf{A} = \\mathbf{A}_1 \\mathbf{A}_2$', 'D. $\\mathbf{H} = \\mathbf{H}_1 \\mathbf{H}_2$'],
+                  answer: 2,
+                  explain: '记忆口诀：串联加 $\\mathbf{Z}$、并联加 $\\mathbf{Y}$、级联乘 $\\mathbf{A}$（传输参数矩阵 $\\mathbf{A} = \\mathbf{A}_1 \\mathbf{A}_2$）！'
+                }
+              ]
             }
           ]
         }
@@ -1106,6 +1621,13 @@ $$U_a - U_b = \int_a^b \vec{E}\cdot d\vec{l}, \qquad A_{ab} = q(U_a - U_b) = -\D
                   options: ['A. $\\frac{q}{6\\varepsilon_0}$', 'B. $\\frac{q}{8\\varepsilon_0}$', 'C. $\\frac{q}{24\\varepsilon_0}$', 'D. $\\frac{q}{48\\varepsilon_0}$'],
                   answer: 2,
                   explain: '用 8 个相同立方体将点电荷 $q$ 包在 $2\\times 2\\times 2$ 大立方体中心：大立方体总通量 $\\frac{q}{\\varepsilon_0}$，平均分给 6 个大面（每个大面由 4 个小面组成），共 24 个等价小面，故每个不相邻小面通量为 $\\frac{q}{24\\varepsilon_0}$！'
+                },
+                {
+                  id: 'qz_ph_01b',
+                  q: '【静电场电势符号坑】在静电场中，将一个电子（电荷量 $-e$）从电势为 $10\\,\\text{V}$ 的 $A$ 点移到电势为 $25\\,\\text{V}$ 的 $B$ 点，电场力所做的功 $A_{AB}$ 为（）',
+                  options: ['A. $-15\\,\\text{eV}$', 'B. $+15\\,\\text{eV}$', 'C. $-35\\,\\text{eV}$', 'D. $+35\\,\\text{eV}$'],
+                  answer: 1,
+                  explain: '$A_{AB} = q(U_A - U_B) = (-e)(10 - 25)\\,\\text{V} = +15\\,\\text{eV}$！负电荷逆电场线向高电势移动，电场力做正功、电势能减小。'
                 }
               ]
             },
@@ -1120,6 +1642,22 @@ $$E'_{\text{极化}} = \frac{\sigma'}{\varepsilon_0}\ (\text{注意无 }\varepsi
               pitfalls: [
                 '同心导体球壳“内球接地”意味着内球电势 $U_1=0$，绝不是内球带电量为 0！需设内球新电量 $q\'$ 列电势叠加方程求解；若用导线连接内外球，电荷则全部移至最外表面。',
                 '电容器插介质先判条件：“断开电源 $Q$ 不变”（用 $W=Q^2/2C$ 判能量减小）；“接通电源 $U$ 不变”（用 $W=\\frac{1}{2}CU^2$ 判能量增大）；串联接电源向 $C_1$ 插介质，$C_{\\text{总}}$ 增大 $\\Rightarrow Q$ 增大 $\\Rightarrow C_2$ 电压增大、$C_1$ 电压减小！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ph_02a',
+                  q: '【模拟一/二高频】平行板电容器充电后与电源断开，保持电荷量 $Q$ 不变，向极板间充满相对介电常数为 $\\varepsilon_r > 1$ 的均匀电介质，则电容器储存的静电能 $W$ 将（）',
+                  options: ['A. 增大为 $\\varepsilon_r$ 倍', 'B. 减小为原来的 $\\frac{1}{\\varepsilon_r}$', 'C. 保持不变', 'D. 增大为 $\\varepsilon_r^2$ 倍'],
+                  answer: 1,
+                  explain: '断开电源 $Q$ 不变，插入介质后电容 $C\' = \\varepsilon_r C$ 增大，由 $W = \\frac{Q^2}{2C}$ 知静电能减小为原来的 $\\frac{1}{\\varepsilon_r}$（电介质被电场力吸入做正功，消耗了静电能）。'
+                },
+                {
+                  id: 'qz_ph_02b',
+                  q: '【导体球壳接地陷阱】一半径 $R_1$ 导体球壳套在半径 $R_2$ 外导体球壳内，外球壳带正电 $+Q$，现将内球用细导线接地（不碰外球），则内球达到静电平衡后（）',
+                  options: ['A. 内球带电量为 0', 'B. 内球电势为 0，且带负电', 'C. 内球电势为 0，且带正电', 'D. 外球电荷全部流入大地'],
+                  answer: 1,
+                  explain: '接地意味着电势 $U_1 = 0$，绝不是电荷为 0！外球 $+Q$ 在内球处产生正电势 $\\frac{Q}{4\\pi\\varepsilon_0 R_2}$，故内球必须从大地吸来负电荷 $q\' = -\\frac{R_1}{R_2}Q$ 才能抵消使 $U_1 = 0$！'
+                }
               ]
             }
           ]
@@ -1150,6 +1688,18 @@ $$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{1}{2}\mu H^2 = \frac{B^2}{2\mu}$$
                   options: ['A. $\\frac{\\mu_0 I^2}{4\\pi}$', 'B. $\\frac{\\mu_0 I^2}{8\\pi}$', 'C. $\\frac{\\mu_0 I^2}{16\\pi}$', 'D. $\\frac{\\mu_0 I^2}{32\\pi}$'],
                   answer: 2,
                   explain: '内部 $B = \\frac{\\mu_0 I r}{2\\pi R^2}$，单位长度内磁能 $\\frac{W_m}{l} = \\int_0^R \\frac{B^2}{2\\mu_0}\\cdot 2\\pi r\\,dr = \\frac{\\mu_0 I^2}{4\\pi R^4}\\int_0^R r^3 dr = \\frac{\\mu_0 I^2}{16\\pi}$（切记是 $16\\pi$ 不是 $8\\pi$！）。'
+                },
+                {
+                  id: 'qz_ph_03b',
+                  q: '【安培环路高频概念】如图闭合安培环路 $L$ 包围电流 $I_1, I_2$，环路外有一电流 $I_3$。若增大环路外电流 $I_3$，则（）',
+                  options: [
+                    'A. 环流 $\\oint_L \\vec{B}\\cdot d\\vec{l}$ 与环路上各点 $\\vec{B}$ 均不变',
+                    'B. 环流 $\\oint_L \\vec{B}\\cdot d\\vec{l}$ 不变，但环路上某点 $\\vec{B}$ 会改变',
+                    'C. 环流 $\\oint_L \\vec{B}\\cdot d\\vec{l}$ 改变，环路上某点 $\\vec{B}$ 不变',
+                    'D. 两者都会改变'
+                  ],
+                  answer: 1,
+                  explain: '由安培环路定理，$\\oint_L \\vec{B}\\cdot d\\vec{l} = \\mu_0(I_1+I_2)$ 仅取决于环路内电流；但环路上某一点的磁感应强度 $\\vec{B}$ 是空间所有电流（含外部 $I_3$）共同叠加产生的！'
                 }
               ]
             }
@@ -1189,6 +1739,18 @@ $$I_d = \varepsilon_0\varepsilon_r S \frac{dE}{dt} = C\frac{dU}{dt}$$`,
                   ],
                   answer: 1,
                   explain: '感生电动势由变化磁场激发的感生电场决定，只与磁通变化率有关，与环的材质无关！故木环与铜环感生电动势完全相等，只是木环电阻无穷大没有感应电流。'
+                },
+                {
+                  id: 'qz_ph_04b',
+                  q: '【2022秋填空4 改编】半径为 $R$ 的无限长圆柱形均匀磁场以恒定变化率 $\\frac{dB}{dt} = k > 0$ 增强。圆柱内有一根弦长导线 $AB$，弦心距为 $d$，则导线 $AB$ 中感生电动势大小为（）',
+                  options: [
+                    'A. $0$',
+                    'B. $\\frac{1}{2}k R^2$',
+                    'C. $k d \\sqrt{R^2 - d^2}$',
+                    'D. $2k d \\sqrt{R^2 - d^2}$'
+                  ],
+                  answer: 2,
+                  explain: '用三角形面积秒杀法！连圆心 $O$ 与 $A,B$ 成闭合三角形 $OAB$，底边 $AB = 2\\sqrt{R^2-d^2}$、高 $d$，面积 $S_{\\triangle OAB} = d\\sqrt{R^2-d^2}$，径向边电动势为 0，故 $|\\varepsilon_{AB}| = S_{\\triangle OAB}\\cdot k = kd\\sqrt{R^2-d^2}$！'
                 }
               ]
             }
@@ -1226,6 +1788,13 @@ $$m = \gamma m_0, \qquad E_k = (\gamma - 1)m_0 c^2, \qquad E^2 = (pc)^2 + (m_0 c
                   ],
                   answer: 2,
                   explain: '运动质量 $m = \\gamma m_0$，沿运动方向长度收缩导致体积 $V = V_0 / \\gamma$，故密度 $\\rho = \\frac{m}{V} = \\gamma^2 \\frac{m_0}{V_0} = \\frac{m_0}{V_0(1-v^2/c^2)}$！'
+                },
+                {
+                  id: 'qz_ph_05b',
+                  q: '【模拟二填空6 改编】两个静止质量均为 $m_0$ 的粒子，分别以速率 $0.6c$ 相向运动并完全非弹性碰撞合二为一，则合成后的复合粒子静止质量 $M_0$ 为（）',
+                  options: ['A. $2m_0$', 'B. $2.5m_0$', 'C. $1.6m_0$', 'D. $3.33m_0$'],
+                  answer: 1,
+                  explain: '总动量为 0，故合成粒子静止；由总能量守恒 $M_0 c^2 = 2\\gamma m_0 c^2$。因为 $v=0.6c \\Rightarrow \\gamma = 1/0.8 = 1.25$，得 $M_0 = 2\\times 1.25 m_0 = 2.5 m_0$（动能转化为静质量！）。'
                 }
               ]
             }
@@ -1249,6 +1818,22 @@ $$r_n = n^2 r_1, \qquad v_n \propto \frac{1}{n}, \qquad E_n = -\frac{13.6}{n^2}\
                 '康普顿反冲电子获最大动能对应背散射 $\\theta=180^\\circ$（$\\Delta\\lambda_{\\max}=2\\lambda_C$）。',
                 '磁场中圆周运动的 $\\alpha$ 粒子德布罗意波长：$\\alpha$ 粒子带电量为 $2e$，故 $\\lambda = \\frac{h}{2eRB}$（连考多次！）。',
                 '巴耳末系（跃迁至 $n=2$）最短与最长波长之比 $\\lambda_{\\min}/\\lambda_{\\max} = 5/9$；赖曼系最长波长（$2\\to 1$）需 $10.2\\,\\text{eV}$。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ph_06a',
+                  q: '【连考高频】一 $\\alpha$ 粒子（电荷量 $2e$）在磁感应强度为 $B$ 的均匀磁场中作半径为 $R$ 的匀速圆周运动，则其德布罗意波长 $\\lambda$ 为（）',
+                  options: ['A. $\\frac{h}{eBR}$', 'B. $\\frac{h}{2eBR}$', 'C. $\\frac{2h}{eBR}$', 'D. $\\frac{h}{4eBR}$'],
+                  answer: 1,
+                  explain: '洛伦兹力提供向心力 $qvB = \\frac{mv^2}{R} \\Rightarrow p = mv = qBR$。$\\alpha$ 粒子带电量 $q = 2e$，故德布罗意波长 $\\lambda = \\frac{h}{p} = \\frac{h}{2eBR}$！'
+                },
+                {
+                  id: 'qz_ph_06b',
+                  q: '【康普顿散射高频】在康普顿散射中，反冲电子获得最大动能时，散射光子的散射角 $\\theta$ 应为（）',
+                  options: ['A. $0^\\circ$', 'B. $45^\\circ$', 'C. $90^\\circ$', 'D. $180^\\circ$'],
+                  answer: 3,
+                  explain: '由 $\\Delta\\lambda = \\lambda_C(1-\\cos\\theta)$，当 $\\theta = 180^\\circ$（背散射）时，波长改变量最大（$2\\lambda_C$），光子损失能量最多，故反冲电子获得最大动能！'
+                }
               ]
             },
             {
@@ -1307,6 +1892,22 @@ $$\overline{A\cdot B} = \overline{A}+\overline{B}, \qquad A+\overline{A}B = A+B,
                 '小数转 8421 BCD：必须先转十进制小数（如 $0.110_2 = 0.75_{10}$），再按十进制各位逐位写 4 位 BCD（`0111 0101`），绝不能直接把二进制小数当 BCD！',
                 '求反函数 $\\overline{F}$ 时变量取反且 $\\cdot\\leftrightarrow +$、$0\\leftrightarrow 1$、$\\oplus\\leftrightarrow\\odot$；求对偶式 $F_d$ 时变量不取反！保持原运算优先级加括号。',
                 '注意两变量同时取反不改变同或/异或值：$\\overline{A}\\odot\\overline{B} = A\\odot B$。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_dl_01a',
+                  q: '【模拟题高频坑】二进制小数 $(0.11)_2$ 转换为 8421 BCD 码的结果是（）',
+                  options: ['A. $(0.1100)_{\\text{8421BCD}}$', 'B. $(0.0111\\ 0101)_{\\text{8421BCD}}$', 'C. $(0.0011)_{\\text{8421BCD}}$', 'D. $(0.1001\\ 0101)_{\\text{8421BCD}}$'],
+                  answer: 1,
+                  explain: '必须先转十进制小数：$(0.11)_2 = 0.5 + 0.25 = 0.75_{10}$，再把十进制各位 7 和 5 分别转 4 位 BCD：7→`0111`，5→`0101`，故为 `0.0111 0101`！'
+                },
+                {
+                  id: 'qz_dl_01b',
+                  q: '【仿真精编】逻辑函数 $F = A + \\overline{B}C$ 的对偶函数 $F_d$ 为（）',
+                  options: ['A. $A(\\overline{B}+C)$', 'B. $\\overline{A}(B+\\overline{C})$', 'C. $A + B\\overline{C}$', 'D. $\\overline{A} + BC$'],
+                  answer: 0,
+                  explain: '求对偶函数 $F_d$ 只需互换 $\\cdot \\leftrightarrow +$ 和 $0 \\leftrightarrow 1$，**原变量与反变量保持不变**，且注意保持原运算优先级加括号，得 $F_d = A(\\overline{B}+C)$！'
+                }
               ]
             },
             {
@@ -1332,6 +1933,18 @@ $$\text{圈 0 得 } \overline{F} = Q_1 + Q_2 + \dots \implies F_{\text{与或非
                   options: ['A. $\\sum m(1,3,6)$', 'B. $\\sum m(1,3,7)$', 'C. $\\sum m(0,2,4,5,6)$', 'D. $\\sum m(1,2,7)$'],
                   answer: 1,
                   explain: '三变量全部编号为 $0\\sim 7$，最小项集合与最大项集合严格互补：$\\{0..7\\} \\setminus \\{0,2,4,5,6\\} = \\{1,3,7\\}$！'
+                },
+                {
+                  id: 'qz_dl_02b',
+                  q: '【卡诺图化简策略】用卡诺图求逻辑函数 $F$ 的“最简或与式”时，最快捷不易出错的方法是（）',
+                  options: [
+                    'A. 直接圈 1 写出与或式再硬套分配律',
+                    'B. 圈 0（可借用无关项）写出 $\\overline{F}$ 最简与或式，再用摩根定律取反',
+                    'C. 把无关项全部当 0 处理',
+                    'D. 只能用真值表逐项相乘'
+                  ],
+                  answer: 1,
+                  explain: '圈 0 直接得 $\\overline{F}$ 的最简与或式，整体取反一次用摩根定律展开就是 $F$ 的最简或与式（2021 真题一.2 10 分标答套路）！'
                 }
               ]
             }
@@ -1359,6 +1972,22 @@ $$F_{A<B} = S_{A<B} + S_{A=B}\overline{A}B$$`,
               pitfalls: [
                 '74LS138 使能端切记是 $E_1=1, \\overline{E_2}=0, \\overline{E_3}=0$（2019 网传答案里误标成 1,1,0，千万别被误导！）。',
                 '数值比较器级联时，最高位前级输入置 $S_{A>B}=0, S_{A=B}=1, S_{A<B}=0$。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_dl_03a',
+                  q: '【2019 真题纠错高频】74LS138（3-8 译码器）正常工作使能端 $(E_1, \\overline{E_2}, \\overline{E_3})$ 必须接为（）',
+                  options: ['A. `(1, 1, 0)`', 'B. `(1, 0, 0)`', 'C. `(0, 1, 1)`', 'D. `(1, 1, 1)`'],
+                  answer: 1,
+                  explain: '74LS138 有 1 个高有效使能端 $E_1=1$ 和 2 个低有效使能端 $\\overline{E_2}=0, \\overline{E_3}=0$，切勿被网传错误答案误导！'
+                },
+                {
+                  id: 'qz_dl_03b',
+                  q: '【MUX 降维设计】用一片 4 选 1 数据选择器（地址端 $A_1 A_0$）不加额外门电路（仅可用反相器），最多可实现几变量的任意组合逻辑函数？',
+                  options: ['A. 2 变量', 'B. 3 变量', 'C. 4 变量', 'D. 5 变量'],
+                  answer: 1,
+                  explain: '$2^{n-1}$ 选 1 MUX 可实现任意 $n$ 变量函数：4 选 1 MUX 两个地址端接 2 个变量，数据端 $D_0\\sim D_3$ 接第 3 个变量的 $\\{0, 1, C, \\overline{C}\\}$，最多实现 3 变量任意函数！'
+                }
               ]
             },
             {
@@ -1384,6 +2013,13 @@ $$F_{A<B} = S_{A<B} + S_{A=B}\overline{A}B$$`,
                   ],
                   answer: 1,
                   explain: '补码减法恒等式：$A - B \\equiv A + \\overline{B} + 1 \\pmod{2^8}$，因此加数端送 $\\overline{B}$、最低位进位输入 $C_{\\text{in}} = 1$；若算 $A-B-1$ 则置 $C_{\\text{in}}=0$！'
+                },
+                {
+                  id: 'qz_dl_04b',
+                  q: '【仿真精编】在 1 位全加器中，若输入 $A=1, B=1, C_{\\text{in}}=1$，则本位和 $S$ 与向高位进位 $C_{\\text{out}}$ 分别为（）',
+                  options: ['A. $S=0, C_{\\text{out}}=1$', 'B. $S=1, C_{\\text{out}}=1$', 'C. $S=1, C_{\\text{out}}=0$', 'D. $S=0, C_{\\text{out}}=0$'],
+                  answer: 1,
+                  explain: '$1+1+1 = (11)_2$，即本位和 $S = 1\\oplus 1\\oplus 1 = 1$，进位 $C_{\\text{out}} = 1$。'
                 }
               ]
             }
@@ -1423,6 +2059,13 @@ $$\text{Moore型：}\quad Z = f(Q^n)\ (\text{晚一拍输出})$$`,
                   ],
                   answer: 1,
                   explain: '收到第 4 位 `1` 立即凑成 `1101`，Mealy 型同拍输出 `1`；因为题目要求“可重叠”，这个末尾的 `1` 同时充当下一个序列的起始 `1`，故次态跳回 $S_1$！'
+                },
+                {
+                  id: 'qz_dl_05b',
+                  q: '【触发器特性高频】JK 触发器在时钟有效沿到来前输入 $J=1, K=1$，则触发器次态 $Q^{n+1}$ 将执行（）',
+                  options: ['A. 保持原态 $Q^n$', 'B. 置 0', 'C. 置 1', 'D. 翻转 $\\overline{Q^n}$'],
+                  answer: 3,
+                  explain: 'JK 触发器特性方程 $Q^{n+1} = J\\overline{Q^n} + \\overline{K}Q^n$：00 保持、01 置 0、10 置 1、11 翻转（此时等效于 $T=1$ 的 T 触发器，构成二分频）。'
                 }
               ]
             }
@@ -1457,6 +2100,13 @@ $$\text{74LS161 进位：}\quad O_C = Q_D Q_C Q_B Q_A T, \qquad f_{\text{out}} =
                   options: ['A. 模 5 计数器', 'B. 模 6 计数器', 'C. 模 7 计数器', 'D. 模 8 计数器'],
                   answer: 2,
                   explain: '同步置数 $\\overline{LD}=0$ 要等下一个时钟上升沿才置 `0000`，因此 `0110` 是稳定有效态，有效态为 `0000`~`0110` 共 $6 - 0 + 1 = 7$ 个状态（模 7）！若是异步清零 $\\overline{C_r}=0$ 才是模 6。'
+                },
+                {
+                  id: 'qz_dl_06b',
+                  q: '【模拟二填空 7 精简】欲用两片 74LS160 同步级联（计满 99 时产生进位同步置初值 $N_0$）构成模 60 计数器，则预置初值 $N_0$ 应设为（）',
+                  options: ['A. 39', 'B. 40', 'C. 59', 'D. 60'],
+                  answer: 1,
+                  explain: '同步置数模值 $M = 99 - N_0 + 1 = 100 - N_0$，令 $100 - N_0 = 60 \\Rightarrow N_0 = 40$（高位 `0100`，低位 `0000`）！'
                 }
               ]
             },
@@ -1470,6 +2120,27 @@ $$\text{74LS161 进位：}\quad O_C = Q_D Q_C Q_B Q_A T, \qquad f_{\text{out}} =
                 '时序逻辑：`always @(posedge clk or negedge rst_n)` + 非阻塞赋值 `<=`。',
                 '模 $N$ 计数器位宽需满足 $2^w \\ge N$（如 1 kHz 产生 2 s 周期 PWM：$M = 2000$，需 11 位 `reg [10:0] cnt;` 计数 `0..1999`，脉宽 0.2s 对应 `assign FA = (cnt < 200);`）。',
                 '状态机推荐二/三段式：时序块 `c_state <= n_state`，组合块计算 `n_state` 与输出。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_dl_07a',
+                  q: '【2018 真题四.3 精简】在 Verilog HDL 中，用 1 kHz 时钟设计周期为 2 s 的模 2000 计数器 `cnt`，寄存器 `cnt` 至少需要定义几位位宽？',
+                  options: ['A. 10 位 (`[9:0]`)', 'B. 11 位 (`[10:0]`)', 'C. 12 位 (`[11:0]`)', 'D. 8 位 (`[7:0]`)'],
+                  answer: 1,
+                  explain: '需满足 $2^w \\ge 2000$：因为 $2^{10}=1024 < 2000 < 2^{11}=2048$，故至少需要 11 位 `reg [10:0] cnt;`（计数范围 0~1999）。'
+                },
+                {
+                  id: 'qz_dl_07b',
+                  q: '【Verilog 避坑规范】在 `always @(posedge clk)` 时序逻辑块与 `always @(*)` 组合逻辑块中，推荐使用的赋值符号分别是（）',
+                  options: [
+                    'A. 时序用 `=`，组合用 `<=`',
+                    'B. 时序用 `<=`（非阻塞），组合用 `=`（阻塞）',
+                    'C. 两者全用 `=`',
+                    'D. 两者全用 `<=`'
+                  ],
+                  answer: 1,
+                  explain: 'Verilog 黄金铁律：时序逻辑一律用非阻塞赋值 `<=`，组合逻辑一律用阻塞赋值 `=`，且组合 `case` 必加 `default` 防生成锁存器！'
+                }
               ]
             }
           ]
@@ -1517,6 +2188,13 @@ $$\text{贝叶斯公式：}\quad P(B_k|A) = \frac{P(B_k)P(A|B_k)}{\sum_{i=1}^n P
                   ],
                   answer: 1,
                   explain: '若 $A,B$ 独立则 $P(AB)=P(A)P(B)>0$，故 $AB \\ne \\varnothing$（一定不互不相容）！相反，若互不相容则 $P(AB)=0 \\ne P(A)P(B)$，必不独立。'
+                },
+                {
+                  id: 'qz_ps_01b',
+                  q: '【全概率/贝叶斯实战】甲乙两车间产量各占 60% 和 40%，次品率分别为 2% 和 5%。现任取一件恰好是次品，则它来自甲车间的概率为（）',
+                  options: ['A. $\\frac{3}{8}$', 'B. $\\frac{5}{8}$', 'C. $\\frac{1}{2}$', 'D. $\\frac{2}{7}$'],
+                  answer: 0,
+                  explain: '全概率 $P(\\text{次}) = 0.6\\times 0.02 + 0.4\\times 0.05 = 0.012 + 0.020 = 0.032$；贝叶斯 $P(\\text{甲}|\\text{次}) = \\frac{0.012}{0.032} = \\frac{3}{8}$！'
                 }
               ]
             }
@@ -1549,6 +2227,18 @@ $$P(X=x_0) = F(x_0) - F(x_0-0)$$`,
                   options: ['A. $N(1, 6)$', 'B. $N(1, 12)$', 'C. $N(1, 36)$', 'D. $N(9, 12)$'],
                   answer: 1,
                   explain: '$E(Y) = 5 - 2\\times 2 = 1$；$D(Y) = (-2)^2 D(X) = 4 \\times 3 = 12$！切记 $N(2,3)$ 中第 2 个数 3 本身就是方差 $\\sigma^2$，别再平方成 9！'
+                },
+                {
+                  id: 'qz_ps_02b',
+                  q: '【指数分布参数陷阱】设随机变量 $X$ 服从参数 $\\lambda = 2$ 的指数分布 $E(2)$，则 $P(X > 2)$ 与 $E(X)$ 分别为（）',
+                  options: [
+                    'A. $e^{-4},\\ \\frac{1}{2}$',
+                    'B. $e^{-1},\\ 2$',
+                    'C. $1 - e^{-4},\\ \\frac{1}{2}$',
+                    'D. $e^{-4},\\ 2$'
+                  ],
+                  answer: 0,
+                  explain: '指数分布 $E(\\lambda)$ 满足 $P(X>t)=e^{-\\lambda t}$ 且 $E(X)=\\frac{1}{\\lambda}$；代入 $\\lambda=2, t=2$ 得 $P(X>2)=e^{-4}$、$E(X)=\\frac{1}{2}$！'
                 }
               ]
             },
@@ -1569,7 +2259,28 @@ $$\text{离散+连续独立之和：}\quad f_Z(z) = \sum_i P(X=x_i)f_Y(z-x_i)$$`
                 '非矩形支撑区域（如 $|x|<y<1$）即使 $f(x,y)$ 是常数，也一定不独立！',
                 '条件密度 $f_{X|Y}(x|y)$ 漏写范围（如 $-1<y<1$ 且 $|y|<x<1$）会被扣步骤分！'
               ],
-              example: String.raw`2024 解答 2：$f(x,y)=e^{-2y}\,(0<x<2, y>0)$ 求 $Z=X-3Y$ 密度。非零条件 $y>0$ 且 $-\frac{z}{3}<y<\frac{2-z}{3}$：分 $z\ge 2$（为 0）、$0\le z<2$（积分限 $0\to\frac{2-z}{3}$ 得 $\frac{1}{2}(1-e^{-\frac{2}{3}(2-z)})$）、$z<0$（积分限 $-\frac{z}{3}\to\frac{2-z}{3}$ 得 $\frac{1}{2}e^{\frac{2}{3}z}(1-e^{-\frac{4}{3}})$）。`
+              example: String.raw`2024 解答 2：$f(x,y)=e^{-2y}\,(0<x<2, y>0)$ 求 $Z=X-3Y$ 密度。非零条件 $y>0$ 且 $-\frac{z}{3}<y<\frac{2-z}{3}$：分 $z\ge 2$（为 0）、$0\le z<2$（积分限 $0\to\frac{2-z}{3}$ 得 $\frac{1}{2}(1-e^{-\frac{2}{3}(2-z)})$）、$z<0$（积分限 $-\frac{z}{3}\to\frac{2-z}{3}$ 得 $\frac{1}{2}e^{\frac{2}{3}z}(1-e^{-\frac{4}{3}})$）。`,
+              quiz: [
+                {
+                  id: 'qz_ps_03a',
+                  q: '【二维独立性高频坑】设 $(X,Y)$ 在三角形区域 $G = \\{(x,y) : |x| < y < 1\\}$ 上服从均匀分布，则 $X$ 与 $Y$（）',
+                  options: [
+                    'A. 相互独立，因为联合密度 $f(x,y)=1$ 是常数',
+                    'B. 不相互独立，因为支撑区域不是矩形笛卡尔积',
+                    'C. 相互独立且均服从均匀分布',
+                    'D. 无法判断是否独立'
+                  ],
+                  answer: 1,
+                  explain: '支撑区域 $|x|<y<1$ 中 $x$ 的范围依赖 $y$（非矩形区域），因此即使 $f(x,y)$ 是常数，$X$ 与 $Y$ 也绝不独立！'
+                },
+                {
+                  id: 'qz_ps_03b',
+                  q: '【2024 解答 3 精简】已知 $f_X(x)=2x\\,(0<x<1)$，给定 $X=x$ 时 $Y\\sim U(-x, x)$，则联合密度 $f(x,y)$ 在区域 $-x<y<x, 0<x<1$ 上的表达式为（）',
+                  options: ['A. $f(x,y) = 1$', 'B. $f(x,y) = 2x$', 'C. $f(x,y) = \\frac{1}{2x}$', 'D. $f(x,y) = 4x^2$'],
+                  answer: 0,
+                  explain: '条件密度 $f_{Y|X}(y|x) = \\frac{1}{2x}$，由乘法公式 $f(x,y) = f_X(x) f_{Y|X}(y|x) = 2x \\cdot \\frac{1}{2x} = 1$！'
+                }
+              ]
             },
             {
               id: 'ps_04',
@@ -1584,6 +2295,27 @@ $$\text{中心极限定理：}\quad \frac{\sum_{i=1}^n X_i - n\mu}{\sqrt{n}\sigm
                 '独立 $\\Rightarrow$ 不相关（$\\rho=0$），反之不成立！唯独二维正态分布才满足“不相关 $\\iff$ 独立”。',
                 '对称区域 $|x|<y<1$ 上均匀分布：由偶对称秒得 $EX=0, EXY=0 \\Rightarrow \\text{Cov}(X,Y)=0$；但加上绝对值 $\\text{Cov}(|X|,|Y|)=\\frac{1}{4}-\\frac{1}{3}\\cdot\\frac{2}{3}=\\frac{1}{36} \\ne 0$（试卷三解答4）！',
                 '中心极限定理分母是 $\\sqrt{n}\\sigma = \\sqrt{n\\sigma^2}$，如 $X_i\\sim P(2)$，分母为 $\\sqrt{2n}$ 别丢根号！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ps_04a',
+                  q: '【方差与协方差高频】设 $D(X)=4, D(Y)=9$，相关系数 $\\rho_{XY} = -0.5$，则 $D(X - Y)$ 等于（）',
+                  options: ['A. 7', 'B. 13', 'C. 19', 'D. 25'],
+                  answer: 2,
+                  explain: '$\\text{Cov}(X,Y) = \\rho\\sqrt{DX\\cdot DY} = -0.5\\times 6 = -3$，故 $D(X-Y) = DX + DY - 2\\text{Cov}(X,Y) = 4 + 9 - 2(-3) = 19$！（别漏掉负负得正！）。'
+                },
+                {
+                  id: 'qz_ps_04b',
+                  q: '【独立与不相关辨析】关于随机变量 $X, Y$ 的“相互独立”与“不相关（$\\rho_{XY}=0$）”，下列说法正确的是（）',
+                  options: [
+                    'A. 不相关一定推出相互独立',
+                    'B. 相互独立一定推出不相关，且二维正态分布下两者等价',
+                    'C. 若 $D(X+Y)=DX+DY$，则 $X,Y$ 一定相互独立',
+                    'D. 两者没有任何逻辑关系'
+                  ],
+                  answer: 1,
+                  explain: '独立 $\\Rightarrow$ 不相关（$\\rho=0$），但一般分布下不相关推不出独立；唯独二维正态分布才有“不相关 $\\iff$ 独立”！'
+                }
               ]
             }
           ]
@@ -1616,6 +2348,18 @@ $$\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} \sim F(n_1-1,n_2-1), \qquad F_{1-\al
                   ],
                   answer: 0,
                   explain: '因为 $\\frac{n\\bar{X}^2}{\\sigma^2}\\sim\\chi^2(1)$ 与 $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$ 相互独立，由卡方分布可加性相加得 $\\chi^2(1+n-1)=\\chi^2(n)$！'
+                },
+                {
+                  id: 'qz_ps_05b',
+                  q: '【估计量评价经典坑】设 $X_1,\\dots,X_n$ 来自正态总体 $N(\\mu,\\sigma^2)$，$S^2 = \\frac{1}{n-1}\\sum (X_i-\\bar{X})^2$，则下列结论错误的是（）',
+                  options: [
+                    'A. $\\bar{X}$ 是 $\\mu$ 的无偏估计',
+                    'B. $S^2$ 是 $\\sigma^2$ 的无偏估计',
+                    'C. $S$ 是 $\\sigma$ 的无偏估计',
+                    'D. $\\bar{X}$ 与 $S^2$ 相互独立'
+                  ],
+                  answer: 2,
+                  explain: '必背高频坑：$E(S^2)=\\sigma^2$（无偏），但由 $D(S) = E(S^2)-[E(S)]^2 > 0$ 知 $E(S) < \\sqrt{E(S^2)} = \\sigma$，故样本标准差 $S$ 不是 $\\sigma$ 的无偏估计！'
                 }
               ]
             },
@@ -1631,7 +2375,33 @@ $$\text{最大似然估计 MLE：}\quad \frac{\partial\ln L}{\partial\alpha} = 0
                 '【最大似然估计】：先统计具体样本值中各取值出现的频数 $n_k$ → 写出对数似然 $\\ln L = \\sum n_k \\ln p_k(\\alpha,\\beta)$ → 对两参数求偏导令 0 联立解方程。',
                 '【最后关键一步——验定义域舍增根！】：解出多组根时，必须核对题干约束（如 $\\alpha > 2\\beta$），舍去越界增根！'
               ],
-              example: String.raw`2024 解答 5（样本 $(-1,0,1,0,-1,2,0,2)$）：频数 $(2,3,1,2)$，偏导化简得 $(3\alpha-4\beta)(\alpha-3\beta)=0$。因约束 $\alpha>2\beta$，舍去 $\alpha=\frac{4}{3}\beta$，取 $\alpha=3\beta$ 解得 $\hat{\alpha}=\frac{3}{8}, \hat{\beta}=\frac{1}{8}$（与矩估计完全一致）。`
+              example: String.raw`2024 解答 5（样本 $(-1,0,1,0,-1,2,0,2)$）：频数 $(2,3,1,2)$，偏导化简得 $(3\alpha-4\beta)(\alpha-3\beta)=0$。因约束 $\alpha>2\beta$，舍去 $\alpha=\frac{4}{3}\beta$，取 $\alpha=3\beta$ 解得 $\hat{\alpha}=\frac{3}{8}, \hat{\beta}=\frac{1}{8}$（与矩估计完全一致）。`,
+              quiz: [
+                {
+                  id: 'qz_ps_06a',
+                  q: '【2024 解答 5 核心步骤】双参数离散总体分布律约束为 $\\alpha > 2\\beta > 0$，求最大似然估计偏导方程化简得 $(3\\alpha - 4\\beta)(\\alpha - 3\\beta) = 0$，应保留的关系是（）',
+                  options: [
+                    'A. $\\alpha = \\frac{4}{3}\\beta$',
+                    'B. $\\alpha = 3\\beta$',
+                    'C. 两组解都保留',
+                    'D. 两组解都舍去'
+                  ],
+                  answer: 1,
+                  explain: '检查约束 $\\alpha > 2\\beta$：$\\frac{4}{3}\\beta < 2\\beta$ 违反约束，必须作为增根舍去；仅 $\\alpha = 3\\beta > 2\\beta$ 合法！'
+                },
+                {
+                  id: 'qz_ps_06b',
+                  q: '【矩估计方法】对含 2 个未知参数 $(\\alpha, \\beta)$ 的总体作矩估计时，通常需要联立（）',
+                  options: [
+                    'A. 仅一阶原点矩 $EX = \\bar{X}$',
+                    'B. 一阶原点矩 $EX = \\bar{X}$ 与二阶原点矩 $E(X^2) = \\frac{1}{n}\\sum X_i^2$',
+                    'C. 似然函数求偏导',
+                    'D. 样本方差等于 1'
+                  ],
+                  answer: 1,
+                  explain: '几个未知参数就列几阶原点矩方程！双参数必联立 $\\mu_1 = A_1(\\bar{X})$ 和 $\\mu_2 = A_2(\\frac{1}{n}\\sum X_i^2)$。'
+                }
+              ]
             },
             {
               id: 'ps_07',
@@ -1662,6 +2432,13 @@ $$\text{方差比检验统计量：}\quad F = \frac{S_1^2}{S_2^2}$$`,
                   ],
                   answer: 1,
                   explain: '显著性水平 $\\alpha$ 越小，拒绝域越小、接受域越大。既然样本观测值落在 $\\alpha=0.05$ 较小的接受域内，就必然落在 $\\alpha=0.01$ 更大的接受域内，故必接受 $H_0$！'
+                },
+                {
+                  id: 'qz_ps_07b',
+                  q: '【置信区间分位数坑】已知正态总体方差未知，抽样容量 $n = 9$，求均值 $\\mu$ 置信水平为 90% 的双侧置信区间时，应查的分位数是（）',
+                  options: ['A. $t_{0.10}(8)$', 'B. $t_{0.05}(8)$', 'C. $t_{0.05}(9)$', 'D. $z_{0.05}$'],
+                  answer: 1,
+                  explain: '方差未知用 $t$ 分布，自由度 $n-1 = 8$；90% 置信水平 $\\alpha = 0.10$，双侧区间查 $\\alpha/2 = 0.05$，故应查 $t_{0.05}(8)$！'
                 }
               ]
             }
@@ -1856,6 +2633,13 @@ bool GetFront(const CirQueue &sq, int &x) {
                   options: ['A. 12', 'B. 14', 'C. 16', 'D. 24'],
                   answer: 1,
                   explain: '直接套用卡特兰数公式 $C_4 = \\frac{1}{4+1}\\binom{8}{4} = \\frac{70}{5} = 14$ 种。'
+                },
+                {
+                  id: 'qz_ds_05b',
+                  q: '【真题卷一填4改编】西电循环队列 `Q[20]`（`front` 指队头前一位置、`rear` 指队尾元素），当前元素个数 13，`front = 19`，则队头元素下标与 `rear` 分别为（）',
+                  options: ['A. `0, 12`', 'B. `19, 12`', 'C. `0, 11`', 'D. `1, 13`'],
+                  answer: 0,
+                  explain: '因为 `front` 指向队头前一位置，故队头元素在 `(19 + 1) % 20 = 0`；尾指针 `rear = (19 + 13) % 20 = 12`！'
                 }
               ]
             },
@@ -1878,6 +2662,18 @@ $$\text{含非零常数 }c\text{ 的三角矩阵一维数组容量：} \frac{n(n
                   options: ['A. 636', 'B. 640', 'C. 628', 'D. 568'],
                   answer: 0,
                   explain: '数组共 8 行 10 列（下标从 0 起）。按行主序：`A[6][8]` 前面共有 $6 \\times 10 + 8 = 68$ 个元素，地址 $= 500 + 68 \\times 2 = 636$！（若按列主序则是 $500 + (8 \\times 8 + 6) \\times 2 = 640$）。'
+                },
+                {
+                  id: 'qz_ds_06b',
+                  q: '【真题卷一简2 & 卷二填11】将 $n$ 阶下三角矩阵（上三角全为非零常数 $c$）压缩存入一维数组，该一维数组至少需要多少个存储单元？',
+                  options: [
+                    'A. $\\frac{n(n+1)}{2}$',
+                    'B. $\\frac{n(n+1)}{2} + 1$',
+                    'C. $\\frac{n(n-1)}{2} + 1$',
+                    'D. $n^2$'
+                  ],
+                  answer: 1,
+                  explain: '下三角（含主对角线）有 $\\frac{n(n+1)}{2}$ 个元素，上三角所有元素均为同一非零常数 $c$，需额外 1 个单元存放 $c$，故共需 $\\frac{n(n+1)}{2} + 1$ 个单元！'
                 }
               ]
             }
@@ -1941,6 +2737,18 @@ int KMP(const string &S, const string &T) {
                   options: ['A. 3, 1', 'B. 2, 1', 'C. 3, 2', 'D. 4, 2'],
                   answer: 0,
                   explain: '下标 `0..4` 为 `"ababa"`，最大相等真前后缀为 `"aba"`（长 3），故 `next[5]=3`；下标 `0..5` 为 `"ababaa"`，最大相等真前后缀仅为 `"a"`（长 1），故 `next[6]=1`！可在上方【算法可视化 → KMP】单步验证。'
+                },
+                {
+                  id: 'qz_ds_07b',
+                  q: '【KMP 核心原理】与朴素 BF 模式匹配算法（最坏 $O(nm)$）相比，KMP 算法将时间复杂度降至 $O(n+m)$ 的根本原因是（）',
+                  options: [
+                    'A. 对主串进行了排序',
+                    'B. 失配时主串指针 $i$ 永不回溯，仅模式串指针 $j$ 按 `next[j]` 回退',
+                    'C. 每次失配主串指针 $i$ 跳过模式串长度 $m$',
+                    'D. 使用了哈希表存储字符'
+                  ],
+                  answer: 1,
+                  explain: 'KMP 预先计算模式串自身的最长相等真前后缀 `next[]`，失配时主串指针 $i$ 绝不回溯，仅移动模式串指针 $j$，从而保证线性时间 $O(n+m)$！'
                 }
               ]
             }
@@ -2042,6 +2850,18 @@ void DestroyTree(BiNode* &root) {
                   options: ['A. 54', 'B. 58', 'C. 60', 'D. 64'],
                   answer: 2,
                   explain: '合并过程：`(2,4)→6`，`(5,6)→11`，`(7,9)→16`，`(11,16)→27`。WPL 等于所有非叶新根权值之和：$6 + 11 + 16 + 27 = 60$！（速算验证：无需逐个数路径长度，直接加所有合并出的内部结点权值最不易错！）。'
+                },
+                {
+                  id: 'qz_ds_10b',
+                  q: '【树与森林互转】将一片包含 3 棵树的森林转换为一棵二叉树，则这棵二叉树根结点的右子树对应原森林中的（）',
+                  options: [
+                    'A. 第 1 棵树的右子树',
+                    'B. 第 2 棵树与第 3 棵树转换后连接而成的二叉树',
+                    'C. 空树',
+                    'D. 所有树的叶子结点'
+                  ],
+                  answer: 1,
+                  explain: '森林转二叉树采用“左孩子右兄弟”：第 1 棵树的根作总根，其左子树是第 1 棵树的孩子，其右子树则是把第 2、3 棵树依次挂在右链上形成的二叉树！'
                 }
               ]
             }
@@ -2115,6 +2935,18 @@ void Dijkstra(int n, int start, const vector<vector<int>>& g,
                   options: ['A. 无向图', 'B. 有向图', 'C. 连通图', 'D. 强连通图'],
                   answer: 1,
                   explain: '无向图的每条边在邻接表中要作为两条弧分别挂在两个顶点的边表上，故无向图边表结点数必为偶数 $2e$；现为奇数 7，必为有向图！'
+                },
+                {
+                  id: 'qz_ds_11b',
+                  q: '【图论算法适用范围】下列关于最小生成树（MST）与最短路径算法说法错误的是（）',
+                  options: [
+                    'A. 含 $n$ 个顶点的连通图，其任意生成树恰有 $n-1$ 条边',
+                    'B. 若图中存在权值相同的边，最小生成树的形态可能不唯一',
+                    'C. Dijkstra 算法可直接用于含负权边的有向图求最短路',
+                    'D. 无向图邻接矩阵一定是对称矩阵'
+                  ],
+                  answer: 2,
+                  explain: 'Dijkstra 贪心策略要求每次选出的最小 `dist[u]` 不可再被更短路径更新，若存在负权边该前提失效，故 Dijkstra 绝不支持负权边！'
                 }
               ]
             }
@@ -2182,6 +3014,13 @@ void OutputBSTDesc(BSTNode* t) {
                   ],
                   answer: 1,
                   explain: '链地址法各桶互不干扰可直接删除结点；开放定址法直接置空会中断探测链；减小（而非增大）装填因子 $\\alpha$ 才能减少冲突；折半查找必须支持随机存取（顺序表）。'
+                },
+                {
+                  id: 'qz_ds_12b',
+                  q: '【真题卷二填13】对 9 个元素的有序表进行折半查找，在等概率下查找成功的平均查找长度 $ASL_{\\text{成功}}$ 为（）',
+                  options: ['A. $\\frac{25}{9}$', 'B. $\\frac{27}{9}$', 'C. $\\frac{21}{9}$', 'D. $\\frac{17}{9}$'],
+                  answer: 0,
+                  explain: '9 结点折半判定树各层结点数：第 1 层 1 个、第 2 层 2 个、第 3 层 4 个、第 4 层 2 个。总比较次数 $= 1\\times 1 + 2\\times 2 + 3\\times 4 + 4\\times 2 = 25$，故 $ASL = \\frac{25}{9}$！'
                 }
               ]
             },

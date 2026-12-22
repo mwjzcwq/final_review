@@ -29,7 +29,8 @@
     // 速查表状态
     csSearch: '',
     csOnlyStarred: false,
-    csOpenChapters: {}
+    csOpenChapters: {},
+    mmOpen: {}
   };
 
   /* -------------------- 本地存储安全封装 -------------------- */
@@ -227,6 +228,112 @@
       else renderCheatsheetView(exam);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* -------------------- 交互式知识导图渲染与点击跳转 -------------------- */
+  function buildMindmapHtml(exam) {
+    const mm = DATA.mindmaps && DATA.mindmaps[exam.id];
+    if (!mm) return '';
+    if (appState.mmOpen[exam.id] === undefined) appState.mmOpen[exam.id] = true;
+    const isOpen = !!appState.mmOpen[exam.id];
+    const tones = ['primary', 'purple', 'success', 'warning', 'danger'];
+    const branchesHtml = mm.branches
+      .map((br, idx) => {
+        const tone = tones[idx % tones.length];
+        const nodesHtml = br.nodes
+          .map(
+            (nd) =>
+              `<button class="mm-node" type="button" data-mm-ch="${esc(br.targetChapter || '')}" data-mm-item="${esc(nd.targetItem || '')}" data-mm-fc="${esc(br.targetFcChapter || '')}">${esc(nd.label)}</button>`
+          )
+          .join('');
+        return `
+          <div class="mm-branch" data-tone="${tone}">
+            <button class="mm-branch-title" type="button" data-mm-ch="${esc(br.targetChapter || '')}" data-mm-fc="${esc(br.targetFcChapter || '')}">
+              <span>${esc(br.title)}</span>
+              ${br.weight ? `<span class="mm-weight">${esc(br.weight)}</span>` : ''}
+            </button>
+            <div class="mm-nodes">${nodesHtml}</div>
+          </div>`;
+      })
+      .join('');
+
+    return `
+      <section class="mindmap-box ${isOpen ? 'open' : ''}" id="mindmapBox">
+        <button class="mindmap-head" id="btnMindmapToggle" type="button">
+          <span>🗺️ 学科知识导图（点击任意节点直达对应考点 / 章节）</span>
+          <span class="mindmap-chev">▶</span>
+        </button>
+        <div class="mindmap-body">
+          <div class="mm-root">${exam.icon} ${esc(mm.root || exam.name)}</div>
+          <div class="mm-branches">${branchesHtml}</div>
+        </div>
+      </section>`;
+  }
+
+  function bindMindmapEvents(exam, container) {
+    const box = container.querySelector('#mindmapBox');
+    if (!box) return;
+    box.querySelector('#btnMindmapToggle').addEventListener('click', () => {
+      const willOpen = !box.classList.contains('open');
+      box.classList.toggle('open', willOpen);
+      appState.mmOpen[exam.id] = willOpen;
+    });
+
+    box.querySelectorAll('[data-mm-ch], [data-mm-item], [data-mm-fc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fcCh = btn.dataset.mmFc;
+        const chId = btn.dataset.mmCh;
+        const itemId = btn.dataset.mmItem;
+
+        // 闪卡科目：点击导图分支直接切换对应章节
+        if (exam.type === 'flashcard' && fcCh) {
+          appState.fcChapter = fcCh;
+          appState.fcStatus = 'ALL';
+          renderFlashcardView(exam, false);
+          showToast(`已切换至：${fcCh}`);
+          return;
+        }
+
+        // 数据结构：若当前在算法可视化标签页，自动切到速查表标签页并定位
+        if (exam.type === 'algo' && appState.dsSubTab !== 'cheatsheet') {
+          if (window.AlgoViz) window.AlgoViz.unmount();
+          appState.dsSubTab = 'cheatsheet';
+          if (chId) {
+            if (!appState.csOpenChapters[exam.id]) appState.csOpenChapters[exam.id] = {};
+            appState.csOpenChapters[exam.id][chId] = true;
+          }
+          renderDataStructuresView(exam);
+          scrollToTarget(chId, itemId);
+          return;
+        }
+
+        // 速查表科目：展开对应章节并平滑定位高亮
+        if (chId) {
+          if (!appState.csOpenChapters[exam.id]) appState.csOpenChapters[exam.id] = {};
+          appState.csOpenChapters[exam.id][chId] = true;
+          appState.csSearch = '';
+          appState.csOnlyStarred = false;
+          renderCheatsheetBody(exam, document.getElementById('viewContainer'));
+          scrollToTarget(chId, itemId);
+        }
+      });
+    });
+  }
+
+  function scrollToTarget(chId, itemId) {
+    setTimeout(() => {
+      const target =
+        (itemId && document.getElementById('item-' + itemId)) ||
+        (chId && document.querySelector(`[data-ch-id="${chId}"]`));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (target.classList.contains('item-card')) {
+          target.classList.remove('jump-hl');
+          void target.offsetWidth;
+          target.classList.add('jump-hl');
+        }
+      }
+    }, 60);
   }
 
   /* -------------------- 视图 0：全部考试总览 -------------------- */
@@ -436,6 +543,7 @@
     }
 
     container.innerHTML = `
+      ${buildMindmapHtml(exam)}
       <div class="fc-stats">
         <div class="stat-card"><div class="stat-num">${all.length}</div><div class="stat-label">本课总卡片</div></div>
         <div class="stat-card"><div class="stat-num" style="color:var(--success)">${masteredCnt}</div><div class="stat-label">已掌握</div></div>
@@ -467,6 +575,7 @@
     `;
 
     // 绑定事件
+    bindMindmapEvents(exam, container);
     container.querySelector('#selFcChapter').addEventListener('change', (e) => {
       appState.fcChapter = e.target.value;
       renderFlashcardView(exam, false);
@@ -608,7 +717,7 @@
           .map((it) => {
             const isStar = !!starredItems[it.id];
             return `
-              <article class="item-card">
+              <article class="item-card" id="item-${it.id}">
                 <div class="item-card-head">
                   <div>
                     <h4 class="item-title">${highlightText(it.title, kw)}</h4>
@@ -749,6 +858,7 @@
     );
 
     container.innerHTML = `
+      ${buildMindmapHtml(exam)}
       <div class="cs-toolbar">
         <div class="cs-search-wrap">
           <span class="cs-search-icon">🔍</span>
@@ -763,7 +873,8 @@
       ${matchCount ? chaptersHtml : '<div class="empty-state">没有找到匹配的考点，换个关键词或取消“仅看标星”试试。</div>'}
     `;
 
-    // 恢复搜索焦点
+    // 绑定导图跳转与恢复搜索焦点
+    bindMindmapEvents(exam, container);
     const searchEl = container.querySelector('#inpCsSearch');
     searchEl.addEventListener('input', (e) => {
       appState.csSearch = e.target.value;
@@ -899,7 +1010,9 @@
 
     const container = document.getElementById('viewContainer');
     if (appState.dsSubTab === 'algo') {
-      window.AlgoViz.mount(container);
+      container.innerHTML = `${buildMindmapHtml(exam)}<div id="algoMount"></div>`;
+      bindMindmapEvents(exam, container);
+      window.AlgoViz.mount(container.querySelector('#algoMount'));
     } else {
       renderCheatsheetBody(exam, container);
     }
