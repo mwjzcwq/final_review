@@ -25,7 +25,8 @@ window.AlgoViz = (function () {
     dijkstraStart: 0,
     // tree
     treePresetIdx: 0,
-    treeOrder: 'preorder'
+    treeOrder: 'preorder',
+    conceptOpen: true
   };
 
   function stopTimer() {
@@ -667,6 +668,160 @@ window.AlgoViz = (function () {
     dfs(preset.root);
     snap(null, 5, `遍历完成！最终输出序列：${visited.join(' ')}。`);
     return steps;
+  }
+
+  /* ========================= 算法原理与核心流程概念库（随算法联动） ========================= */
+  const ALGO_CONCEPTS = {
+    sort: {
+      quick: {
+        title: '快速排序（Quick Sort · 严蔚敏挖坑填数版）',
+        badges: ['平均 O(n log n)', '最坏 O(n²)', '空间 O(log n)', '不稳定'],
+        idea: '采用「分治 + 挖坑填数」思想：任选一个元素当枢轴（pivot），通过一趟划分把所有比它小的挪到左边、比它大的挪到右边，枢轴直接定死在最终有序位置，再对左右两个子区间递归重复。',
+        steps: [
+          '挖坑定枢轴：默认取区间首元素 A[low] 存入 pivot，此时 low 位置相当于腾出一个“空坑”。',
+          '右指针 high 从右向左扫描：跳过所有 ≥ pivot 的元素，找到第一个 < pivot 的元素，填入左坑 A[low]，此时 high 变成新坑。',
+          '左指针 low 从左向右扫描：跳过所有 ≤ pivot 的元素，找到第一个 > pivot 的元素，填入右坑 A[high]，此时 low 再次变成新坑。',
+          '交替重复第 2、3 步直到 low == high，将 pivot 填回 A[low] 完成归位；再递归排序 [l..low-1] 与 [low+1..r]。'
+        ],
+        tip: '每趟划分至少确定 1 个元素（枢轴）的最终位置；原序列基本有序/逆序时退化为 O(n²)，实际工程常用“三数取中”或随机选枢轴优化。'
+      },
+      insert: {
+        title: '直接插入排序（Straight Insertion Sort）',
+        badges: ['平均 O(n²)', '最好 O(n)', '空间 O(1)', '稳定'],
+        idea: '就像打扑克牌理牌：把数组分为左侧“有序区”和右侧“无序区”，每趟从无序区拿第一张牌 key，从后往前插进有序区的合适位置。',
+        steps: [
+          '初始默认 A[0] 自成有序区，从 i = 1 开始依次处理每个待插元素 key = A[i]。',
+          '从有序区末尾 j = i - 1 向前比较：只要 A[j] > key，就把 A[j] 整体后移一位（A[j+1] = A[j]），为 key 腾空位。',
+          '遇到 A[j] ≤ key 或 j < 0 时停止，把 key 放入 A[j+1]，有序区长度加 1。'
+        ],
+        tip: '序列越接近有序越快（完全有序时只需比较 n-1 次、移动 0 次，达到 O(n)）；前 k 趟结束后仅保证前 k+1 个元素局部有序，不保证任何元素处于最终位置。'
+      },
+      shell: {
+        title: '希尔排序（Shell Sort · 缩小增量排序）',
+        badges: ['平均 ~O(n^1.3)', '最坏 O(n²)', '空间 O(1)', '不稳定'],
+        idea: '直接插入排序的升级版：先用较大步长 dk 把序列分成若干交错子表分别做插入排序，让小元素大跨步往前跳，使整体“基本有序”，最后以 dk = 1 收尾。',
+        steps: [
+          '选定递减增量序列（本演示采用希尔原始增量 dk = ⌊n/2⌋, ⌊n/4⌋, …, 1）。',
+          '对当前增量 dk，将相隔 dk 的元素视为同一逻辑组，对各组分别执行直接插入排序。',
+          '每趟缩小 dk 重复分组插排，直到最后一趟 dk = 1 对全体做一次极快的直接插入排序完成。'
+        ],
+        tip: '由于相同元素可能被分到不同步长组而发生相对位置颠倒，希尔排序不稳定；最后一趟增量必须为 1。'
+      },
+      heap: {
+        title: '堆排序（Heap Sort · 大根堆升序）',
+        badges: ['时间 O(n log n)', '最坏 O(n log n)', '空间 O(1)', '不稳定'],
+        idea: '把数组看成一棵完全二叉树，先建成“大根堆”（每个父结点 ≥ 左右孩子），堆顶 A[0] 必为最大值；不断把堆顶换到末尾并缩小堆规模重新调整。',
+        steps: [
+          '初建大根堆：从最后一个非叶子结点 ⌊n/2⌋ - 1 开始，自底向上逐个向下筛选（HeapAdjust），使整棵树满足大根堆性质（建堆耗时仅 O(n)）。',
+          '堆顶归位：将堆顶最大值 A[0] 与当前堆尾 A[end] 交换，此时最大值已固定在最终位置。',
+          '重建堆：将剩余的 end 个元素从根结点 0 开始向下筛选恢复大根堆，重复交换与筛选 n-1 趟即可。'
+        ],
+        tip: '升序排用大根堆、降序排用小根堆！最坏情况依然严格 O(n log n)，非常适合求海量数据中“前 K 大/小（Top-K）”问题。'
+      },
+      merge: {
+        title: '二路归并排序（2-Way Merge Sort）',
+        badges: ['时间 O(n log n)', '最坏 O(n log n)', '空间 O(n)', '稳定'],
+        idea: '典型分治算法：先把序列一分为二递归拆到单个元素（天然有序），再自底向上把相邻两个有序子序列两两合并（Merge）成更大的有序序列。',
+        steps: [
+          '分解（Divide）：取中点 mid = (l + r) / 2，递归对左半部 [l..mid] 和右半部 [mid+1..r] 排序。',
+          '双指针合并（Merge）：用指针 i、j 分别指向两个有序子段开头，每次比较 A[i] 与 A[j]，把较小者放入辅助数组 B[] 并后移对应指针。',
+          '收尾拷回：将尚未走完的那一段剩余元素直接追加进 B[]，再整体复制回原数组 A[l..r]。'
+        ],
+        tip: '唯一同时满足“最坏 O(n log n) 且稳定”的经典内部排序，缺点是需要 O(n) 额外辅助数组；也是外部排序（磁盘大文件排序）的核心基础。'
+      },
+      bubble: {
+        title: '冒泡排序（Bubble Sort · 带提前终止优化）',
+        badges: ['平均 O(n²)', '最好 O(n)', '空间 O(1)', '稳定'],
+        idea: '通过相邻元素两两比较、逆序就交换，让较大的元素像气泡一样逐趟“浮”到数组末尾。',
+        steps: [
+          '第 i 趟从头到尾扫描未排序区间 [0..n-1-i]，依次比较相邻的 A[j] 和 A[j+1]。',
+          '若 A[j] > A[j+1] 则立即交换两者，并标记本趟发生过交换（swapped = true）。',
+          '每趟结束必有一个当前最大值归位到末尾；若整趟未发生任何交换，说明序列已完全有序，直接 break 提前结束。'
+        ],
+        tip: '只有严格大于（>）才交换，因此相等元素相对次序不变，属于稳定排序；每趟至少确定 1 个元素的最终位置。'
+      }
+    },
+    kmp: {
+      title: 'KMP 字符串模式匹配（Knuth-Morris-Pratt）',
+      badges: ['时间 O(n + m)', '空间 O(m)', '主串 i 永不回溯'],
+      idea: '朴素暴力匹配一旦失配就要把主串指针 i 退回去重头比；KMP 利用模式串自身的前后缀重复信息（next 数组），失配时主串指针 i 留在原地，只让模式串指针 j 智能滑到下一个对齐位置。',
+      steps: [
+        '预处理模式串 T：计算 next[j]，含义是“当 T[j] 失配时，j 应该回退到的位置”（严蔚敏 1-indexed 口径下 next[1]=0，其余等于 T[1..j-1] 的最长相等真前后缀长度 + 1）。',
+        '同步扫描匹配：若 j == 0 或当前字符 S[i] == T[j]，则 i、j 同时向右走一步（++i, ++j）。',
+        '失配智能回退：若 S[i] ≠ T[j]，主串 i 不动，模式串令 j = next[j]（启用 nextval 时可跳过注定再次失配的相同字符）。',
+        '结束判定：当 j > T.len 时匹配成功，起始位置为 i - T.len。'
+      ],
+      tip: '手算 nextval[j] 口诀：先算出 next[j]，从左到右看，如果 T[j] == T[next[j]] 就直接抄 nextval[next[j]]，否则照抄 next[j]。'
+    },
+    dijkstra: {
+      title: 'Dijkstra 单源最短路径算法',
+      badges: ['贪心策略', '邻接矩阵 O(V²)', '堆优化 O((V+E)logV)', '不支持负权边'],
+      idea: '按“离起点由近到远”的顺序逐个确定最短路径：维护已确定最短路的顶点集合 S，每轮从尚未确定的顶点中挑出当前距离起点最近的顶点 u 加入 S，并用 u 去尝试缩短它所有邻居的距离（松弛操作）。',
+      steps: [
+        '初始化：起点 dist[start] = 0，其余所有顶点 dist[v] = ∞，前驱 path[v] = -1，已确定集合 S = ∅。',
+        '贪心选点：在所有未加入 S 的顶点中，选出 dist[u] 最小的顶点 u，将其正式加入集合 S（此时 dist[u] 已是最终最短距离，永不再改）。',
+        '边松弛（Relax）：遍历 u 的每一条出边 u → v（权值 w），若 v ∉ S 且 dist[u] + w < dist[v]，则更新 dist[v] = dist[u] + w，并记录前驱 path[v] = u。',
+        '重复第 2、3 步共 n 轮（或剩余点均不可达），即得起点到所有顶点的最短距离与路径树。'
+      ],
+      tip: '因为一旦顶点加入 S 就假定以后不会再被绕路变短，所以图中一旦存在负权边，Dijkstra 的贪心前提就会失效（含负权边应改用 Bellman-Ford / SPFA）。'
+    },
+    tree: {
+      preorder: {
+        title: '二叉树先序遍历（Preorder · 根 → 左 → 右）',
+        badges: ['深度优先 DFS', '时间 O(n)', '空间 O(h)', '借助递归栈'],
+        idea: '每到达一棵子树，先把当前“根结点”立刻访问输出，再一头扎进左子树递归，左子树全走完后再去右子树。',
+        steps: [
+          '若当前结点为空（NULL），直接返回上一层递归。',
+          '① 先访问当前根结点（visit(T)），将其加入输出序列。',
+          '② 递归先序遍历左子树 PreOrder(T->lchild)。',
+          '③ 递归先序遍历右子树 PreOrder(T->rchild)。'
+        ],
+        tip: '先序序列的第一个元素永远是整棵树（或当前子树）的根结点；配合中序序列可唯一还原整棵二叉树。'
+      },
+      inorder: {
+        title: '二叉树中序遍历（Inorder · 左 → 根 → 右）',
+        badges: ['深度优先 DFS', '时间 O(n)', '空间 O(h)', 'BST 中序必有序'],
+        idea: '先把左子树一路走到底并全部输出后，回退时再访问当前根结点，最后才去遍历右子树。',
+        steps: [
+          '若当前结点为空（NULL），直接返回。',
+          '① 先一路向左递归遍历左子树 InOrder(T->lchild)。',
+          '② 左子树返回后，访问当前根结点（visit(T)）。',
+          '③ 最后递归遍历右子树 InOrder(T->rchild)。'
+        ],
+        tip: '二叉排序树（BST）的中序遍历结果一定是严格递增序列！中序序列中“根结点左侧全是左子树、右侧全是右子树”。'
+      },
+      postorder: {
+        title: '二叉树后序遍历（Postorder · 左 → 右 → 根）',
+        badges: ['深度优先 DFS', '时间 O(n)', '空间 O(h)', '自底向上汇总'],
+        idea: '必须把左子树、右子树全部处理完毕后，最后才访问根结点，非常适合需要先收集子树信息再汇总给父结点的场景（如求树高、释放树内存）。',
+        steps: [
+          '若当前结点为空（NULL），直接返回。',
+          '① 先递归遍历左子树 PostOrder(T->lchild)。',
+          '② 再递归遍历右子树 PostOrder(T->rchild)。',
+          '③ 左右子树都返回后，最后访问当前根结点（visit(T)）。'
+        ],
+        tip: '后序序列的最后一个元素永远是整棵树（或当前子树）的根结点；非递归后序遍历需记录上一个刚访问的结点 prev 以判断右子树是否已走完。'
+      },
+      levelorder: {
+        title: '二叉树层次遍历（Level Order · 队列 BFS）',
+        badges: ['广度优先 BFS', '时间 O(n)', '空间 O(w)', '借助先进先出队列'],
+        idea: '按“从上到下、从左到右”逐层扫描整棵树：利用队列“先进先出（FIFO）”的特性，每出队访问一个结点，就把它的左右孩子按顺序排到队尾。',
+        steps: [
+          '初始化一个空队列 Q，将根结点 root 入队。',
+          '当队列非空时循环：弹出队头结点 p 并立刻访问输出（visit(p)）。',
+          '若 p 有左孩子则左孩子入队，若 p 有右孩子则右孩子入队。',
+          '重复出队与入队直到队列为空，所有结点即按层次顺序输出完毕。'
+        ],
+        tip: '层次遍历必须用队列（不能用栈）；常用于求二叉树最大宽度、判断是否为完全二叉树、求最短根叶路径。'
+      }
+    }
+  };
+
+  function getCurrentConcept() {
+    if (state.tab === 'sort') return ALGO_CONCEPTS.sort[state.sortType] || ALGO_CONCEPTS.sort.quick;
+    if (state.tab === 'kmp') return ALGO_CONCEPTS.kmp;
+    if (state.tab === 'dijkstra') return ALGO_CONCEPTS.dijkstra;
+    return ALGO_CONCEPTS.tree[state.treeOrder] || ALGO_CONCEPTS.tree.preorder;
   }
 
   /* ========================= 完整 C++ 可运行代码库（随算法联动） ========================= */
@@ -1404,6 +1559,32 @@ void LevelOrder(BiNode* root) {
     }
 
     const cppCard = getCurrentCppCard();
+    const concept = getCurrentConcept();
+    const conceptHtml = `
+      <div class="algo-concept-card">
+        <div class="algo-concept-head" id="btnToggleConcept">
+          <div class="algo-concept-title-row">
+            <span class="algo-concept-title">📖 算法原理：${esc(concept.title)}</span>
+            <div class="algo-concept-badges">
+              ${concept.badges.map((b) => `<span class="algo-concept-badge">${esc(b)}</span>`).join('')}
+            </div>
+          </div>
+          <span class="algo-concept-toggle">${state.conceptOpen ? '收起原理 ▲' : '展开原理 ▼'}</span>
+        </div>
+        ${
+          state.conceptOpen
+            ? `<div class="algo-concept-body">
+                <div class="algo-concept-idea"><strong>💡 核心思想：</strong>${esc(concept.idea)}</div>
+                <div class="algo-concept-steps-title">⚙️ 它是如何一步步执行的：</div>
+                <ol class="algo-concept-steps">
+                  ${concept.steps.map((s) => `<li>${esc(s)}</li>`).join('')}
+                </ol>
+                <div class="algo-concept-tip"><strong>🎯 考场关键特征：</strong>${esc(concept.tip)}</div>
+              </div>`
+            : ''
+        }
+      </div>
+    `;
 
     container.innerHTML = `
       <div class="algo-tabs">
@@ -1412,6 +1593,8 @@ void LevelOrder(BiNode* root) {
         <button class="btn ${state.tab === 'dijkstra' ? 'active' : ''}" data-algo-tab="dijkstra" type="button">🗺️ Dijkstra 最短路</button>
         <button class="btn ${state.tab === 'tree' ? 'active' : ''}" data-algo-tab="tree" type="button">🌳 二叉树遍历</button>
       </div>
+
+      ${conceptHtml}
 
       <div class="algo-workspace">
         <div class="algo-panel">
@@ -1477,6 +1660,14 @@ void LevelOrder(BiNode* root) {
     });
 
     const rerender = () => renderInto(container);
+
+    const toggleConceptBtn = container.querySelector('#btnToggleConcept');
+    if (toggleConceptBtn) {
+      toggleConceptBtn.addEventListener('click', () => {
+        state.conceptOpen = !state.conceptOpen;
+        rerender();
+      });
+    }
 
     container.querySelector('#btnAlgoPrev').addEventListener('click', () => {
       stopTimer();

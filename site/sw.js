@@ -4,7 +4,7 @@
    - data.js / version.json / index.html：联网优先拉最新，断网无缝回退缓存
    ========================================================================== */
 
-const CACHE_NAME = 'final-review-2027-v2';
+const CACHE_NAME = 'final-review-2027-v3';
 
 const CORE_ASSETS = [
   './',
