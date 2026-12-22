@@ -30,7 +30,8 @@
     csSearch: '',
     csOnlyStarred: false,
     csOpenChapters: {},
-    mmOpen: {}
+    mmOpen: {},
+    openQuizCards: {}
   };
 
   /* -------------------- 本地存储安全封装 -------------------- */
@@ -230,7 +231,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* -------------------- 交互式知识导图渲染与点击跳转 -------------------- */
+  /* -------------------- XMind 风格横向思维导图渲染与点击跳转 -------------------- */
   function buildMindmapHtml(exam) {
     const mm = DATA.mindmaps && DATA.mindmaps[exam.id];
     if (!mm) return '';
@@ -240,19 +241,19 @@
     const branchesHtml = mm.branches
       .map((br, idx) => {
         const tone = tones[idx % tones.length];
-        const nodesHtml = br.nodes
+        const leavesHtml = br.nodes
           .map(
             (nd) =>
-              `<button class="mm-node" type="button" data-mm-ch="${esc(br.targetChapter || '')}" data-mm-item="${esc(nd.targetItem || '')}" data-mm-fc="${esc(br.targetFcChapter || '')}">${esc(nd.label)}</button>`
+              `<div class="xmind-leaf-wrap"><button class="xmind-leaf" type="button" data-mm-ch="${esc(br.targetChapter || '')}" data-mm-item="${esc(nd.targetItem || '')}" data-mm-fc="${esc(br.targetFcChapter || '')}">${esc(nd.label)}</button></div>`
           )
           .join('');
         return `
-          <div class="mm-branch" data-tone="${tone}">
-            <button class="mm-branch-title" type="button" data-mm-ch="${esc(br.targetChapter || '')}" data-mm-fc="${esc(br.targetFcChapter || '')}">
+          <div class="xmind-branch" data-tone="${tone}">
+            <button class="xmind-topic" type="button" data-mm-ch="${esc(br.targetChapter || '')}" data-mm-fc="${esc(br.targetFcChapter || '')}">
               <span>${esc(br.title)}</span>
-              ${br.weight ? `<span class="mm-weight">${esc(br.weight)}</span>` : ''}
+              ${br.weight ? `<span class="xmind-weight">${esc(br.weight)}</span>` : ''}
             </button>
-            <div class="mm-nodes">${nodesHtml}</div>
+            <div class="xmind-leaves">${leavesHtml}</div>
           </div>`;
       })
       .join('');
@@ -260,12 +261,15 @@
     return `
       <section class="mindmap-box ${isOpen ? 'open' : ''}" id="mindmapBox">
         <button class="mindmap-head" id="btnMindmapToggle" type="button">
-          <span>🗺️ 学科知识导图（点击任意节点直达对应考点 / 章节）</span>
+          <span>🗺️ XMind 风格学科思维导图（点击任意分支/节点直达对应考点）</span>
           <span class="mindmap-chev">▶</span>
         </button>
         <div class="mindmap-body">
-          <div class="mm-root">${exam.icon} ${esc(mm.root || exam.name)}</div>
-          <div class="mm-branches">${branchesHtml}</div>
+          <div class="xmind-canvas">
+            <div class="xmind-root">${exam.icon} ${esc(mm.root || exam.name)}</div>
+            <div class="xmind-branches">${branchesHtml}</div>
+          </div>
+          <div class="xmind-tip">💡 提示：左右滑动可查看完整思维导图，点击任意节点立即定位到对应知识点卡片。</div>
         </div>
       </section>`;
   }
@@ -783,49 +787,63 @@
 
                 ${
                   it.quiz && it.quiz.length
-                    ? `<div class="quiz-section">
-                        <div class="block-label" style="color:var(--purple);margin-bottom:0">📝 随堂交互选择题（点击即判对错 · 无需输入）</div>
-                        ${it.quiz
-                          .map((qz, qIdx) => {
-                            const chosen = quizAnswers[qz.id];
-                            const answered = chosen !== undefined;
-                            const isRight = answered && chosen === qz.answer;
-                            return `
-                              <div class="quiz-card">
-                                <div class="quiz-q">${qIdx + 1}. ${highlightText(qz.q, kw)}</div>
-                                <div class="quiz-options">
-                                  ${qz.options
-                                    .map((opt, optIdx) => {
-                                      let cls = '';
-                                      let mark = '';
-                                      if (answered) {
-                                        if (optIdx === qz.answer) {
-                                          cls = 'correct';
-                                          mark = '✅';
-                                        } else if (optIdx === chosen) {
-                                          cls = 'wrong';
-                                          mark = '❌';
+                    ? (() => {
+                        const isQOpen = kwLow ? true : !!appState.openQuizCards[it.id];
+                        const qDone = it.quiz.filter((qz) => quizAnswers[qz.id] !== undefined).length;
+                        const qRight = it.quiz.filter((qz) => quizAnswers[qz.id] === qz.answer).length;
+                        return `
+                      <div class="quiz-fold ${isQOpen ? 'open' : ''}" data-quiz-fold="${it.id}">
+                        <button class="quiz-fold-head" data-toggle-quiz="${it.id}" type="button">
+                          <span>📝 随堂刷题练习（共 ${it.quiz.length} 题 · 已做 ${qDone}/${it.quiz.length}${qDone ? ` · 对 ${qRight}` : ''}）</span>
+                          <span class="quiz-fold-right">
+                            <span>${isQOpen ? '收起' : '展开刷题'}</span>
+                            <span class="quiz-fold-chev">▶</span>
+                          </span>
+                        </button>
+                        <div class="quiz-section">
+                          ${it.quiz
+                            .map((qz, qIdx) => {
+                              const chosen = quizAnswers[qz.id];
+                              const answered = chosen !== undefined;
+                              const isRight = answered && chosen === qz.answer;
+                              return `
+                                <div class="quiz-card">
+                                  <div class="quiz-q">${qIdx + 1}. ${highlightText(qz.q, kw)}</div>
+                                  <div class="quiz-options">
+                                    ${qz.options
+                                      .map((opt, optIdx) => {
+                                        let cls = '';
+                                        let mark = '';
+                                        if (answered) {
+                                          if (optIdx === qz.answer) {
+                                            cls = 'correct';
+                                            mark = '✅';
+                                          } else if (optIdx === chosen) {
+                                            cls = 'wrong';
+                                            mark = '❌';
+                                          }
                                         }
-                                      }
-                                      return `<button class="quiz-opt ${cls}" data-quiz-id="${qz.id}" data-opt-idx="${optIdx}" type="button" ${answered ? 'disabled' : ''}><span>${highlightText(opt, kw)}</span><span>${mark}</span></button>`;
-                                    })
-                                    .join('')}
-                                </div>
-                                ${
-                                  answered
-                                    ? `<div class="quiz-explain">
-                                        <div class="quiz-explain-head">
-                                          <span style="color:${isRight ? 'var(--success)' : 'var(--danger)'}">${isRight ? '✅ 回答正确！' : '❌ 答错了，再看一眼解析：'}</span>
-                                          <button class="quiz-reset-btn" data-quiz-reset="${qz.id}" type="button">↺ 重做</button>
-                                        </div>
-                                        <div>${highlightText(qz.explain || '', kw)}</div>
-                                      </div>`
-                                    : ''
-                                }
-                              </div>`;
-                          })
-                          .join('')}
-                      </div>`
+                                        return `<button class="quiz-opt ${cls}" data-quiz-id="${qz.id}" data-opt-idx="${optIdx}" type="button" ${answered ? 'disabled' : ''}><span>${highlightText(opt, kw)}</span><span>${mark}</span></button>`;
+                                      })
+                                      .join('')}
+                                  </div>
+                                  ${
+                                    answered
+                                      ? `<div class="quiz-explain">
+                                          <div class="quiz-explain-head">
+                                            <span style="color:${isRight ? 'var(--success)' : 'var(--danger)'}">${isRight ? '✅ 回答正确！' : '❌ 答错了，再看一眼解析：'}</span>
+                                            <button class="quiz-reset-btn" data-quiz-reset="${qz.id}" type="button">↺ 重做</button>
+                                          </div>
+                                          <div>${highlightText(qz.explain || '', kw)}</div>
+                                        </div>`
+                                      : ''
+                                  }
+                                </div>`;
+                            })
+                            .join('')}
+                        </div>
+                      </div>`;
+                      })()
                     : ''
                 }
               </article>`;
@@ -932,6 +950,20 @@
         } else {
           showToast('请长按代码手动复制');
         }
+      });
+    });
+
+    // 折叠/展开某张卡片的例题区
+    container.querySelectorAll('[data-toggle-quiz]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.dataset.toggleQuiz;
+        const fold = btn.closest('.quiz-fold');
+        const willOpen = !fold.classList.contains('open');
+        fold.classList.toggle('open', willOpen);
+        appState.openQuizCards[itemId] = willOpen;
+        const label = btn.querySelector('.quiz-fold-right span');
+        if (label) label.textContent = willOpen ? '收起' : '展开刷题';
+        if (willOpen) renderMath(fold);
       });
     });
 
@@ -1062,25 +1094,18 @@
   const btnCheckUpdate = document.getElementById('btnCheckUpdate');
 
   function refreshVersionLabel() {
-    const dataVer = (DATA.meta && DATA.meta.dataVersion) || '2026.12.22.5';
-    if (window.AndroidUpdater && typeof window.AndroidUpdater.getVersionSummary === 'function') {
-      try {
-        settingVerInfo.textContent = window.AndroidUpdater.getVersionSummary();
-        return;
-      } catch {}
-    }
-    settingVerInfo.textContent = `当前题库版本：v${dataVer}（网页 / 离线版）`;
+    const dataVer = (DATA.meta && DATA.meta.dataVersion) || '2026.12.22.6';
+    settingVerInfo.textContent = `当前题库版本：v${dataVer}（纯网页 / PWA 版）`;
   }
 
-  // 供安卓原生端回调实时更新进度
-  window.__onUpdateStatus = function (msg, done) {
+  function setUpdateStatus(msg, done) {
     if (updateStatusBox) updateStatusBox.textContent = msg;
     if (btnCheckUpdate && done) {
       btnCheckUpdate.disabled = false;
       btnCheckUpdate.textContent = '立即检查更新';
     }
     refreshVersionLabel();
-  };
+  }
 
   function openSettings() {
     refreshVersionLabel();
@@ -1103,20 +1128,8 @@
     btnCheckUpdate.disabled = true;
     btnCheckUpdate.textContent = '检查中…';
 
-    // 1. 安卓 App 内：调用原生全量热更新引擎
-    if (window.AndroidUpdater && typeof window.AndroidUpdater.checkUpdateManual === 'function') {
-      updateStatusBox.textContent = '正在连接国内加速节点检查最新版本…';
-      try {
-        window.AndroidUpdater.checkUpdateManual();
-      } catch (err) {
-        window.__onUpdateStatus('调用原生更新失败：' + err, true);
-      }
-      return;
-    }
-
-    // 2. 网页 / Cloudflare PWA 内：主动请求最新 version.json 并刷新 Service Worker
     if (location.protocol === 'file:') {
-      window.__onUpdateStatus('当前为本地离线双击打开（file://），请下载最新压缩包或使用在线网页/安卓 App 获取自动更新。', true);
+      setUpdateStatus('当前为本地离线双击打开（file://），请访问在线网页版或下载最新压缩包获取更新。', true);
       return;
     }
 
@@ -1129,14 +1142,14 @@
           navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((rg) => rg.update()));
         }
         if (info.version && info.version !== cur) {
-          window.__onUpdateStatus(`发现新版本 v${info.version}！\n${info.notes || ''}\n正在刷新页面加载最新内容…`, true);
-          setTimeout(() => location.reload(true), 900);
+          setUpdateStatus(`发现新版本 v${info.version}！\n${info.notes || ''}\n正在刷新页面加载最新内容…`, true);
+          setTimeout(() => location.reload(true), 800);
         } else {
-          window.__onUpdateStatus(`✅ 当前已是最新版本 v${info.version || cur}！\n${info.notes || ''}`, true);
+          setUpdateStatus(`✅ 当前已是最新版本 v${info.version || cur}！\n${info.notes || ''}`, true);
         }
       })
       .catch(() => {
-        window.__onUpdateStatus('⚠️ 当前处于离线状态或网络不可达，已继续使用本地离线题库。', true);
+        setUpdateStatus('⚠️ 当前处于离线状态，已继续使用本地离线缓存题库。', true);
       });
   });
 

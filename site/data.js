@@ -13,7 +13,7 @@ window.REVIEW_DATA = {
     title: '2027 期末复习冲刺站',
     subtitle: '基于本校模拟题 · 往年真题 · 马原题库提炼 · 完全离线双击即用',
     updatedAt: '2026-12-22',
-    dataVersion: '2026.12.22.5'
+    dataVersion: '2026.12.22.6'
   },
 
   /* ========================= 学科交互式知识导图（7科全覆盖） ========================= */
@@ -1237,7 +1237,16 @@ $$W_C = \frac{1}{2}Cu_C^2, \qquad W_L = \frac{1}{2}Li_L^2$$`,
                   answer: 1,
                   explain: '电阻是耗能元件，吸收功率 $P_{\\text{吸}} = I^2 R = +1\\,\\text{W}$，因此其“产生（发出）”的功率为 $-1\\,\\text{W}$！审题务必看清“吸收”还是“产生”。'
                 }
-              ]
+              ,
+          {"id":"qz_ca_01_x1","q":"某二端元件端口电压 $u = -10\\text{ V}$，电流 $i = 2\\text{ A}$，且 $u$、$i$ 取非关联参考方向，则该元件的功率情况为（ ）。","options":["A. 发出 $20\\text{ W}$","B. 吸收 $20\\text{ W}$","C. 吸收 $5\\text{ W}$","D. 发出 $5\\text{ W}$"],"answer":1,"explain":"非关联参考方向下，$p_{\\text{发}} = ui = (-10)\\times 2 = -20\\text{ W} < 0$，表明元件实际吸收 $20\\text{ W}$ 功率。"},
+          {"id":"qz_ca_01_x2","q":"一个 $10\\text{ V}$ 理想电压源与一个 $2\\text{ A}$ 理想电流源并联，电压源正极与电流源电流流出端相连，则该电压源的功率为（ ）。","options":["A. 发出 $20\\text{ W}$","B. 发出 $5\\text{ W}$","C. 吸收 $20\\text{ W}$","D. 不发出也不吸收功率"],"answer":2,"explain":"电流源流出的 $2\\text{ A}$ 电流从电压源正极流入，对电压源为关联参考方向，故 $p_{\\text{吸}} = ui = 10\\times 2 = 20\\text{ W}$，电压源吸收 $20\\text{ W}$ 功率。"},
+          {"id":"qz_ca_01_x3","q":"已知 $C = 2\\text{ F}$ 电容两端电压 $u_C(t) = 4e^{-2t}\\text{ V}$（$t \\ge 0$），若电流 $i_C$ 与 $u_C$ 取非关联参考方向，则 $i_C(t)$ 为（ ）。","options":["A. $-16e^{-2t}\\text{ A}$","B. $-4e^{-2t}\\text{ A}$","C. $4e^{-2t}\\text{ A}$","D. $16e^{-2t}\\text{ A}$"],"answer":3,"explain":"非关联参考方向下，电容 VCR 为 $i_C = -C\\frac{du_C}{dt} = -2\\times (-8e^{-2t}) = 16e^{-2t}\\text{ A}$。"},
+          {"id":"qz_ca_01_x4","q":"某 $C = 10\\ \\mu\\text{F}$ 电容在直流稳态下两端电压为 $20\\text{ V}$，此时流过电容的电流 $i_C$ 及储存的电场能量 $W_C$ 分别为（ ）。","options":["A. $0\\text{ A}$，$2\\text{ mJ}$","B. $0\\text{ A}$，$4\\text{ mJ}$","C. $0.2\\text{ mA}$，$2\\text{ mJ}$","D. $0\\text{ A}$，$0.2\\text{ mJ}$"],"answer":0,"explain":"直流稳态下电容相当于开路，$i_C = 0$；储能 $W_C = \\frac{1}{2}Cu_C^2 = \\frac{1}{2}\\times 10\\times 10^{-6}\\times 20^2 = 2\\text{ mJ}$。"},
+          {"id":"qz_ca_01_x5","q":"某 $L = 0.5\\text{ H}$ 电感在关联参考方向下，电流 $i_L(t)$ 在 $t \\in [0, 2]\\text{ s}$ 内由 $0$ 线性上升到 $6\\text{ A}$，则在 $t = 1\\text{ s}$ 时电感电压 $u_L(1)$ 与储能 $W_L(1)$ 分别为（ ）。","options":["A. $3\\text{ V}$，$2.25\\text{ J}$","B. $1.5\\text{ V}$，$4.5\\text{ J}$","C. $1.5\\text{ V}$，$2.25\\text{ J}$","D. $3\\text{ V}$，$9\\text{ J}$"],"answer":2,"explain":"电流变化率 $\\frac{di_L}{dt} = \\frac{6-0}{2} = 3\\text{ A/s}$，故 $u_L(1) = L\\frac{di_L}{dt} = 1.5\\text{ V}$；$t=1\\text{ s}$ 时 $i_L(1) = 3\\text{ A}$，储能 $W_L(1) = \\frac{1}{2}Li_L^2 = \\frac{1}{2}\\times 0.5\\times 3^2 = 2.25\\text{ J}$。"},
+          {"id":"qz_ca_01_x6","q":"对于线性时不变电感 $L$ 与电容 $C$，在有限功率（非冲激激励）条件下，下列说法正确的是（ ）。","options":["A. 电容的电流和电压都不能跃变","B. 电感的电压不能跃变，电流可以跃变","C. 电容的电流和电感的电压均不能跃变","D. 电容的电压和电感的电流均不能跃变"],"answer":3,"explain":"有限能量变化率要求状态变量 $u_C$ 和 $i_L$ 连续（不能跃变），而 $i_C$ 和 $u_L$ 允许发生跃变。"},
+          {"id":"qz_ca_01_x7","q":"两个电容 $C_1 = 6\\ \\mu\\text{F}$、$C_2 = 3\\ \\mu\\text{F}$ 串联后，再与 $C_3 = 4\\ \\mu\\text{F}$ 并联，则总等效电容 $C_{\\text{eq}}$ 为（ ）。","options":["A. $13\\ \\mu\\text{F}$","B. $6\\ \\mu\\text{F}$","C. $2.4\\ \\mu\\text{F}$","D. $1.33\\ \\mu\\text{F}$"],"answer":1,"explain":"电容串联倒数相加：$C_{12} = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{6\\times 3}{6+3} = 2\\ \\mu\\text{F}$；并联直接相加：$C_{\\text{eq}} = C_{12} + C_3 = 6\\ \\mu\\text{F}$。"},
+          {"id":"qz_ca_01_x8","q":"电路中 $12\\text{ V}$ 直流电压源、$4\\ \\Omega$ 电阻与 $L = 2\\text{ H}$ 理想电感串联，达到直流稳态时，电感两端电压 $u_L$ 及磁场储能 $W_L$ 分别为（ ）。","options":["A. $0\\text{ V}$，$9\\text{ J}$","B. $0\\text{ V}$，$18\\text{ J}$","C. $12\\text{ V}$，$0\\text{ J}$","D. $6\\text{ V}$，$9\\text{ J}$"],"answer":0,"explain":"直流稳态下理想电感相当于短路，$u_L = 0$，$i_L = \\frac{12}{4} = 3\\text{ A}$，储能 $W_L = \\frac{1}{2}Li_L^2 = \\frac{1}{2}\\times 2\\times 3^2 = 9\\text{ J}$。"}
+        ]
             },
             {
               id: 'ca_02',
@@ -1273,7 +1282,16 @@ $$W_C = \frac{1}{2}Cu_C^2, \qquad W_L = \frac{1}{2}Li_L^2$$`,
                   answer: 2,
                   explain: '受控源可以向外部电路提供能量，因此含受控源二端网络的端口等效电阻 $R_{ab}=U/I$ 完全可能为负值！求解时必须保留受控源并用外加电源法。'
                 }
-              ]
+              ,
+          {"id":"qz_ca_02_x1","q":"使用外加电源法求含受控源一端口网络的等效输入电阻 $R_{ab}$ 时，对网络内部电源的正确处理是（ ）。","options":["A. 独立源和受控源全部置零","B. 独立源保留，受控源置零","C. 独立源置零，受控源保留","D. 仅将电压源短路，电流源和受控源保留"],"answer":2,"explain":"求输入电阻 $R_{ab}$ 时，内部独立源必须置零（电压源短路、电流源开路），受控源反映电路耦合关系必须保留。"},
+          {"id":"qz_ca_02_x2","q":"端口 $ab$ 间由一个 $4\\ \\Omega$ 电阻与一个 CCVS 串联组成，端口电流 $I$ 从 $a$ 端流入，CCVS 电压为 $2I$ 且其正极朝向 $a$ 端（与 $I$ 关联），则等效电阻 $R_{ab}$ 为（ ）。","options":["A. $2\\ \\Omega$","B. $4\\ \\Omega$","C. $-2\\ \\Omega$","D. $6\\ \\Omega$"],"answer":3,"explain":"沿端口列 KVL：$U_{ab} = 4I + 2I = 6I$，故 $R_{ab} = \\frac{U_{ab}}{I} = 6\\ \\Omega$。"},
+          {"id":"qz_ca_02_x3","q":"端口 $ab$ 间由一个 $5\\ \\Omega$ 电阻与一个 VCCS 并联，VCCS 电流为 $0.4U_{ab}$，其方向由 $b$ 指向 $a$（与 $U_{ab}$ 非关联），则端口等效电阻 $R_{ab}$ 为（ ）。","options":["A. $-5\\ \\Omega$","B. $5\\ \\Omega$","C. $1.67\\ \\Omega$","D. $-2.5\\ \\Omega$"],"answer":0,"explain":"端口 $a$ 处列 KCL：$I = \\frac{U_{ab}}{5} - 0.4U_{ab} = -0.2U_{ab}$，故 $R_{ab} = \\frac{U_{ab}}{I} = -5\\ \\Omega$。"},
+          {"id":"qz_ca_02_x4","q":"端口 $a$ 经 $R_1 = 2\\ \\Omega$ 接节点 $c$，节点 $c$ 经 $R_2 = 6\\ \\Omega$ 接公共端 $b$；另有一 CCCS 并联在 $R_2$ 两端，电流为 $2I_1$，方向由 $c$ 指向 $b$（$I_1$ 为从 $a$ 流入的端口电流）。则 $R_{ab}$ 为（ ）。","options":["A. $8\\ \\Omega$","B. $-4\\ \\Omega$","C. $4\\ \\Omega$","D. $-8\\ \\Omega$"],"answer":1,"explain":"节点 $c$ 处 KCL 得流过 $R_2$ 的电流 $I_{R2} = I_1 - 2I_1 = -I_1$，故 $U_{ab} = 2I_1 + 6(-I_1) = -4I_1$，$R_{ab} = -4\\ \\Omega$。"},
+          {"id":"qz_ca_02_x5","q":"端口 $ab$ 外加电压 $U$，串联电阻 $R = 3\\ \\Omega$ 后接一个 VCVS（电压为 $0.5U$，正极接 $R$ 右端、负极接 $b$ 端），则端口等效电阻 $R_{ab}$ 为（ ）。","options":["A. $1.5\\ \\Omega$","B. $3\\ \\Omega$","C. $6\\ \\Omega$","D. $9\\ \\Omega$"],"answer":2,"explain":"端口输入电流 $I = \\frac{U - 0.5U}{3} = \\frac{U}{6}$，故 $R_{ab} = \\frac{U}{I} = 6\\ \\Omega$。"},
+          {"id":"qz_ca_02_x6","q":"某无独立源含受控源二端网络的等效输入电阻 $R_{ab} = -10\\ \\Omega$，关于该网络的物理意义，下列说法正确的是（ ）。","options":["A. 该网络一定处于开路状态","B. 该网络内部一定含有独立电源","C. 含受控源网络不可能出现负等效电阻","D. 在任意非零端口电流下，该网络对外发出功率"],"answer":3,"explain":"关联参考方向下 $p_{\\text{吸}} = U I = R_{ab} I^2 = -10I^2 < 0$，表明该网络通过内部受控源对外发出功率。"},
+          {"id":"qz_ca_02_x7","q":"一端口网络由 $10\\text{ V}$ 独立电压源、$2\\ \\Omega$ 电阻与一 VCVS（$u_s = 3u_1$）串联构成，其中控制量 $u_1$ 为另一隔离支路上 $5\\ \\Omega$ 电阻（仅与一个 $2\\text{ A}$ 独立电流源并联）两端的电压。则端口等效电阻 $R_{ab}$ 为（ ）。","options":["A. $2\\ \\Omega$","B. $8\\ \\Omega$","C. $17\\ \\Omega$","D. $5\\ \\Omega$"],"answer":0,"explain":"独立源置零时，$2\\text{ A}$ 电流源开路导致控制量 $u_1 = 0$，受控电压源 $3u_1 = 0$（相当于短路），故 $R_{ab} = 2\\ \\Omega$。"},
+          {"id":"qz_ca_02_x8","q":"端口 $ab$ 并联两条支路：支路 1 为 $R_1 = 4\\ \\Omega$（向下流过电流 $I_1$）；支路 2 为 $R_2 = 4\\ \\Omega$ 与 CCVS（$u_s = 2I_1$，上正下负）串联。则端口等效电阻 $R_{ab}$ 为（ ）。","options":["A. $2\\ \\Omega$","B. $\\frac{8}{3}\\ \\Omega$","C. $4\\ \\Omega$","D. $\\frac{4}{3}\\ \\Omega$"],"answer":1,"explain":"端口电压 $U_{ab} = 4I_1$，支路 2 电流 $I_2 = \\frac{U_{ab} - 2I_1}{4} = 0.5I_1$，总电流 $I = I_1 + I_2 = 1.5I_1$，故 $R_{ab} = \\frac{4I_1}{1.5I_1} = \\frac{8}{3}\\ \\Omega$。"}
+        ]
             }
           ]
         },
@@ -1318,7 +1336,16 @@ $$W_C = \frac{1}{2}Cu_C^2, \qquad W_L = \frac{1}{2}Li_L^2$$`,
                   answer: 1,
                   explain: '共 3 个非参考节点，但节点 1 电位已由无伴电压源直接确定，无需对节点 1 列 KCL，故只需对剩余 2 个节点列方程！'
                 }
-              ]
+              ,
+          {"id":"qz_ca_03_x1","q":"在不含受控源的纯电阻电路中，列写标准节点电压方程 $G_{11}U_{n1} + G_{12}U_{n2} = I_{S11}$ 时，关于自电导 $G_{11}$ 和互电导 $G_{12}$ 的正确说法是（ ）。","options":["A. $G_{11}$ 和 $G_{12}$ 均恒为正","B. $G_{11}$ 恒为负，$G_{12}$ 恒为正","C. $G_{11}$ 恒为正，$G_{12}$ 恒为负（或零）","D. $G_{12}$ 的正负取决于参考节点的选取"],"answer":2,"explain":"无受控源时，自电导为连于该节点所有电阻支路电导之和（恒正），互电导为两节点间直连电阻支路电导之和的负值（恒负或零）。"},
+          {"id":"qz_ca_03_x2","q":"某支路由 $3\\text{ A}$ 理想电流源与 $10\\ \\Omega$ 电阻串联后接在节点 $1$ 与参考节点之间，在列写节点 $1$ 的节点电压方程时，该 $10\\ \\Omega$ 电阻对自电导 $G_{11}$ 的贡献为（ ）。","options":["A. $0.1\\text{ S}$","B. $-0.1\\text{ S}$","C. $10\\text{ S}$","D. $0\\text{ S}$"],"answer":3,"explain":"与理想电流源串联的电阻不改变该支路电流（恒为 $3\\text{ A}$），因此不计入节点自电导，贡献为 $0\\text{ S}$。"},
+          {"id":"qz_ca_03_x3","q":"电路有 $3$ 个非参考节点（节点 1、2、3），其中节点 1 与参考节点之间直接跨接一 $12\\text{ V}$ 理想电压源（正极接节点 1），则节点 1 的电压 $U_{n1}$ 及尚需列写的独立 KCL 方程数为（ ）。","options":["A. $U_{n1} = 12\\text{ V}$，需列 $2$ 个方程","B. $U_{n1} = 12\\text{ V}$，需列 $3$ 个方程","C. $U_{n1} = -12\\text{ V}$，需列 $2$ 个方程","D. 需增设电流变量并列 $4$ 个方程"],"answer":0,"explain":"接地无伴电压源直接确定了 $U_{n1} = 12\\text{ V}$，只需对剩余的节点 2 和节点 3 列写 $2$ 个节点电压方程。"},
+          {"id":"qz_ca_03_x4","q":"用节点电压法分析含非接地无伴电压源电路时，若节点 1 与节点 2 之间跨接一个 $6\\text{ V}$ 理想电压源（正极接节点 1、负极接节点 2），则必须补充的电压约束方程为（ ）。","options":["A. $U_{n1} + U_{n2} = 6\\text{ V}$","B. $U_{n1} - U_{n2} = 6\\text{ V}$","C. $U_{n2} - U_{n1} = 6\\text{ V}$","D. $U_{n1} = 6\\text{ V}$"],"answer":1,"explain":"节点电压为各节点相对参考节点的电位，故两节点间电位差满足 $U_{n1} - U_{n2} = 6\\text{ V}$。"},
+          {"id":"qz_ca_03_x5","q":"三条支路并联在节点 $a$ 与参考节点之间：支路 1 为 $10\\text{ V}$ 电压源（上正下负）串联 $2\\ \\Omega$ 电阻；支路 2 为 $4\\text{ V}$ 电压源（上负下正）串联 $2\\ \\Omega$ 电阻；支路 3 为 $2\\ \\Omega$ 电阻。则节点电压 $U_a$ 为（ ）。","options":["A. $4.67\\text{ V}$","B. $3\\text{ V}$","C. $2\\text{ V}$","D. $1\\text{ V}$"],"answer":2,"explain":"由弥尔曼定理：$U_a = \\frac{\\frac{10}{2} + \\frac{-4}{2}}{\\frac{1}{2} + \\frac{1}{2} + \\frac{1}{2}} = \\frac{3}{1.5} = 2\\text{ V}$。"},
+          {"id":"qz_ca_03_x6","q":"某线性电路含有压控电流源（VCCS），用节点电压法列写标准方程（将控制量用节点电压表示并移至等式左侧）后，其节点电导矩阵 $\\mathbf{G}$ 的特点是（ ）。","options":["A. 一定仍是对称矩阵","B. 主对角线元素一定全为正","C. 无法使用节点电压法求解","D. 一般不再是对称矩阵"],"answer":3,"explain":"受控源单向耦合特性会破坏互电导的对称性，导致移项后的节点电导矩阵一般不再对称（$G_{ij} \\neq G_{ji}$）。"},
+          {"id":"qz_ca_03_x7","q":"电路仅有一个独立节点 1（对地），节点 1 对地并联一个 $2\\ \\Omega$ 电阻、一个 $6\\text{ A}$ 独立电流源（流入节点 1）和一个 VCCS（电流 $0.25U_{n1}$，流出节点 1）。则 $U_{n1}$ 为（ ）。","options":["A. $8\\text{ V}$","B. $4\\text{ V}$","C. $12\\text{ V}$","D. $24\\text{ V}$"],"answer":0,"explain":"节点 1 列 KCL：$\\frac{U_{n1}}{2} + 0.25U_{n1} = 6 \\implies 0.75U_{n1} = 6 \\implies U_{n1} = 8\\text{ V}$。"},
+          {"id":"qz_ca_03_x8","q":"节点 1 与节点 2 之间并联了两条 $4\\ \\Omega$ 电阻支路，节点 1 对参考节点接有一个 $2\\ \\Omega$ 电阻，则节点 1 方程中的自电导 $G_{11}$ 和互电导 $G_{12}$ 分别为（ ）。","options":["A. $1\\text{ S}$，$0.5\\text{ S}$","B. $1\\text{ S}$，$-0.5\\text{ S}$","C. $0.75\\text{ S}$，$-0.25\\text{ S}$","D. $0.5\\text{ S}$，$-0.5\\text{ S}$"],"answer":1,"explain":"节点 1、2 间总电导为 $\\frac{1}{4} + \\frac{1}{4} = 0.5\\text{ S}$，故 $G_{12} = -0.5\\text{ S}$；节点 1 自电导 $G_{11} = \\frac{1}{2} + 0.5 = 1\\text{ S}$。"}
+        ]
             },
             {
               id: 'ca_04',
@@ -1347,7 +1374,16 @@ $$\text{不含独立源：}\quad y = K_1 x_1 + K_2 x_2$$`,
                   answer: 1,
                   explain: '叠加定理仅适用于线性电路的电压和电流（功率是二次函数不能直接叠加；不同频率相量必须各自变回时域后再相加）。'
                 }
-              ]
+              ,
+          {"id":"qz_ca_04_x1","q":"某线性电阻电路由两个直流独立电源共同作用，已知电源 1 单独作用时某电阻 $R$ 消耗功率 $P_1 = 4\\text{ W}$，电源 2 单独作用时该电阻消耗功率 $P_2 = 9\\text{ W}$，则两电源共同作用时该电阻消耗的功率 $P$ 可能为（ ）。","options":["A. 一定等于 $13\\text{ W}$","B. 一定等于 $25\\text{ W}$","C. 可能为 $25\\text{ W}$ 或 $1\\text{ W}$","D. 可能为 $13\\text{ W}$ 或 $5\\text{ W}$"],"answer":2,"explain":"功率不满足叠加定理，但电流满足叠加：$P = R(I_1 \\pm I_2)^2 = (\\sqrt{P_1} \\pm \\sqrt{P_2})^2 = (2 \\pm 3)^2$，即 $25\\text{ W}$ 或 $1\\text{ W}$。"},
+          {"id":"qz_ca_04_x2","q":"应用叠加定理分析含受控源的线性电路时，每次让一个独立源单独作用、其余独立源置零，此时电路中的受控源应当（ ）。","options":["A. 与独立源一样轮流单独作用","B. 全部置零","C. 电压受控源短路，电流受控源开路","D. 始终保留在电路中不置零"],"answer":3,"explain":"受控源不是独立激励源，在叠加定理的每一步分电路中都必须保留在原位。"},
+          {"id":"qz_ca_04_x3","q":"某不含内部独立源的线性电阻网络有两个输入激励 $u_{S1}$、$i_{S2}$ 和一个输出电压 $u_o$。当 $u_{S1} = 2\\text{ V}, i_{S2} = 0$ 时，$u_o = 6\\text{ V}$；当 $u_{S1} = 0, i_{S2} = 1\\text{ A}$ 时，$u_o = -4\\text{ V}$。则当 $u_{S1} = 5\\text{ V}, i_{S2} = 3\\text{ A}$ 时，$u_o$ 为（ ）。","options":["A. $3\\text{ V}$","B. $27\\text{ V}$","C. $7\\text{ V}$","D. $-3\\text{ V}$"],"answer":0,"explain":"无内部独立源时满足线性齐次叠加 $u_o = k_1 u_{S1} + k_2 i_{S2} = 3u_{S1} - 4i_{S2} = 3\\times 5 - 4\\times 3 = 3\\text{ V}$。"},
+          {"id":"qz_ca_04_x4","q":"某含有内部独立源的线性电阻黑盒网络外接独立电压源 $u_S$，测得响应电流 $i$：当 $u_S = 2\\text{ V}$ 时，$i = 5\\text{ A}$；当 $u_S = 6\\text{ V}$ 时，$i = 13\\text{ A}$。则当 $u_S = 0\\text{ V}$ 时，响应电流 $i$ 为（ ）。","options":["A. $0\\text{ A}$","B. $1\\text{ A}$","C. $2\\text{ A}$","D. $-1\\text{ A}$"],"answer":1,"explain":"含内部独立源时响应满足仿射关系 $i = k u_S + i_0$，由斜率 $k = \\frac{13-5}{6-2} = 2\\text{ S}$，得 $i_0 = 5 - 2\\times 2 = 1\\text{ A}$。"},
+          {"id":"qz_ca_04_x5","q":"某含内部独立源的线性网络满足 $u_o = a u_{S1} + b i_{S2} + c$。已知 $(u_{S1}, i_{S2}) = (0,0)$ 时 $u_o = 2\\text{ V}$；$(1,0)$ 时 $u_o = 5\\text{ V}$；$(0,2)$ 时 $u_o = -2\\text{ V}$。则当 $(u_{S1}, i_{S2}) = (2, 1)$ 时，$u_o$ 为（ ）。","options":["A. $4\\text{ V}$","B. $8\\text{ V}$","C. $6\\text{ V}$","D. $2\\text{ V}$"],"answer":2,"explain":"由三组数据解得 $c = 2$，$a = 5-2 = 3$，$b = \\frac{-2-2}{2} = -2$，故 $u_o = 3\\times 2 - 2\\times 1 + 2 = 6\\text{ V}$。"},
+          {"id":"qz_ca_04_x6","q":"无内部独立源纯电阻梯形网络由端口电压 $U_S$ 激励。用倒推法假定末端负载电流 $I_L' = 1\\text{ A}$，逐级算得所需输入电压 $U_S' = 15\\text{ V}$。若实际输入电压 $U_S = 45\\text{ V}$，则实际末端电流 $I_L$ 为（ ）。","options":["A. $1\\text{ A}$","B. $5\\text{ A}$","C. $\\frac{1}{3}\\text{ A}$","D. $3\\text{ A}$"],"answer":3,"explain":"由线性电路齐次定理，$I_L = \\frac{U_S}{U_S'} I_L' = \\frac{45}{15}\\times 1 = 3\\text{ A}$。"},
+          {"id":"qz_ca_04_x7","q":"电路由 $12\\text{ V}$ 电压源串联 $4\\ \\Omega$ 电阻接在节点 $a$ 与地之间，节点 $a$ 对地还并联有 $4\\ \\Omega$ 电阻和 $2\\text{ A}$ 电流源（流出节点 $a$ 到地）。用叠加定理求 $U_a$，电压源单独作用分量 $U_a'$ 与电流源单独作用分量 $U_a''$ 分别为（ ）。","options":["A. $6\\text{ V}$，$-4\\text{ V}$","B. $6\\text{ V}$，$4\\text{ V}$","C. $12\\text{ V}$，$-8\\text{ V}$","D. $3\\text{ V}$，$-2\\text{ V}$"],"answer":0,"explain":"电压源单独作用（电流源开路）：$U_a' = 12\\times\\frac{4}{4+4} = 6\\text{ V}$；电流源单独作用（电压源短路）：$U_a'' = -2\\times(4\\parallel 4) = -4\\text{ V}$。"},
+          {"id":"qz_ca_04_x8","q":"下列电路或响应量中，可以直接使用叠加定理求解的是（ ）。","options":["A. 含理想二极管电路的支路电流","B. 含线性受控源电阻电路的支路电压","C. 线性电阻电路中某电阻吸收的功率","D. 含磁饱和铁芯电感电路的电流"],"answer":1,"explain":"叠加定理适用于线性电路中的电压和电流响应；二极管与饱和电感为非线性元件，功率为电流或电压的二次函数，均不适用。"}
+        ]
             }
           ]
         },
@@ -1388,7 +1424,16 @@ $$P_{L\max} = \frac{U_{oc}^2}{2(R_0 + |Z_0|)}$$`,
                   answer: 1,
                   explain: '题干给的是时域振幅 $U_{ocm} = 10\\,\\text{V}$，有效值 $U_{oc} = \\frac{10}{\\sqrt{2}}\\,\\text{V}$，故 $P_{L\\max} = \\frac{U_{oc}^2}{4 R_0} = \\frac{50}{4\\times 5} = 2.5\\,\\text{W}$！忘除 $\\sqrt{2}$ 会误选 A。'
                 }
-              ]
+              ,
+          {"id":"qz_ca_05_x1","q":"某有源一端口线性网络测得开路电压 $U_{oc} = 12\\text{ V}$，短路电流 $I_{sc} = 3\\text{ A}$。若端口外接可变负载电阻 $R_L$，则 $R_L$ 获得最大功率时的阻值及最大功率 $P_{\\max}$ 分别为（ ）。","options":["A. $4\\ \\Omega$，$18\\text{ W}$","B. $2\\ \\Omega$，$18\\text{ W}$","C. $4\\ \\Omega$，$9\\text{ W}$","D. $4\\ \\Omega$，$36\\text{ W}$"],"answer":2,"explain":"等效电阻 $R_{\\text{eq}} = \\frac{U_{oc}}{I_{sc}} = 4\\ \\Omega$，匹配时 $R_L = R_{\\text{eq}} = 4\\ \\Omega$，$P_{\\max} = \\frac{U_{oc}^2}{4R_{\\text{eq}}} = \\frac{144}{16} = 9\\text{ W}$。"},
+          {"id":"qz_ca_05_x2","q":"一直流电压源 $U_S = 10\\text{ V}$ 串联一可变电源内阻 $R_S$ 后，向固定负载电阻 $R_L = 5\\ \\Omega$ 供电。若要使负载 $R_L$ 获得最大功率，则 $R_S$ 应调为（ ）。","options":["A. $5\\ \\Omega$","B. $10\\ \\Omega$","C. $2.5\\ \\Omega$","D. $0\\ \\Omega$"],"answer":3,"explain":"$P_L = \\left(\\frac{U_S}{R_S + R_L}\\right)^2 R_L$，当电源侧电阻 $R_S$ 可变而 $R_L$ 固定时，$R_S$ 越小功率越大，故应取 $R_S = 0\\ \\Omega$。"},
+          {"id":"qz_ca_05_x3","q":"正弦稳态有源一端口网络的戴维南等效电压有效值 $U_{oc} = 20\\text{ V}$，等效阻抗 $Z_{\\text{eq}} = (3 + j4)\\ \\Omega$。外接任意可变复阻抗负载 $Z_L$ 获得最大有功功率时的 $Z_L$ 与 $P_{\\max}$ 分别为（ ）。","options":["A. $(3 - j4)\\ \\Omega$，$33.3\\text{ W}$","B. $(3 + j4)\\ \\Omega$，$33.3\\text{ W}$","C. $(3 - j4)\\ \\Omega$，$20\\text{ W}$","D. $5\\ \\Omega$，$25\\text{ W}$"],"answer":0,"explain":"复阻抗共轭匹配条件为 $Z_L = Z_{\\text{eq}}^* = (3 - j4)\\ \\Omega$，最大有功功率 $P_{\\max} = \\frac{U_{oc}^2}{4R_{\\text{eq}}} = \\frac{400}{12} \\approx 33.3\\text{ W}$。"},
+          {"id":"qz_ca_05_x4","q":"正弦稳态有源一端口网络的 $U_{oc} = 20\\text{ V}$，$Z_{\\text{eq}} = (3 + j4)\\ \\Omega$。若外接负载仅为纯电阻 $R_L$（电抗不可调），则 $R_L$ 获得最大有功功率时的阻值与最大功率分别为（ ）。","options":["A. $3\\ \\Omega$，$33.3\\text{ W}$","B. $5\\ \\Omega$，$25\\text{ W}$","C. $5\\ \\Omega$，$20\\text{ W}$","D. $4\\ \\Omega$，$25\\text{ W}$"],"answer":1,"explain":"纯电阻负载满足模匹配：$R_L = |Z_{\\text{eq}}| = \\sqrt{3^2+4^2} = 5\\ \\Omega$，电流 $I = \\frac{20}{\\sqrt{(3+5)^2+4^2}} = \\frac{20}{\\sqrt{80}}$，$P_{\\max} = I^2 R_L = \\frac{400}{80}\\times 5 = 25\\text{ W}$。"},
+          {"id":"qz_ca_05_x5","q":"某含受控源有源线性二端网络，端口开路时测得 $U_{oc} = 10\\text{ V}$，端口外接 $R_L = 3\\ \\Omega$ 电阻时测得端口电压 $U = 6\\text{ V}$，则该网络的戴维南等效电阻 $R_{\\text{eq}}$ 为（ ）。","options":["A. $3\\ \\Omega$","B. $5\\ \\Omega$","C. $2\\ \\Omega$","D. $1.5\\ \\Omega$"],"answer":2,"explain":"由分压关系 $U = U_{oc}\\frac{R_L}{R_{\\text{eq}} + R_L}$，代入得 $6 = 10\\times\\frac{3}{R_{\\text{eq}} + 3}$，解得 $R_{\\text{eq}} = 2\\ \\Omega$。"},
+          {"id":"qz_ca_05_x6","q":"将一有源二端线性网络化简为戴维南等效电路后，下列说法正确的是（ ）。","options":["A. 等效前后网络内部消耗的总功率相等","B. 最大功率传输时原网络内部电源的效率一定等于 $50\\%$","C. 含非线性元件的一端口网络也可直接做戴维南等效","D. 戴维南等效仅对外电路的电压、电流和功率等效，对内部功率一般不等效"],"answer":3,"explain":"戴维南定理是端口外部等效变换，等效前后对外电路的电压、电流、功率完全相同，但内部结构与损耗功率一般不等效。"},
+          {"id":"qz_ca_05_x7","q":"已知某有源二端网络的诺顿等效电路为 $I_{sc} = 4\\text{ A}$ 并联 $R_{\\text{eq}} = 5\\ \\Omega$，若在其端口再并联一个 $20\\ \\Omega$ 电阻构成新的一端口网络，则新网络的戴维南等效参数 $U'_{oc}$ 和 $R'_{\\text{eq}}$ 分别为（ ）。","options":["A. $16\\text{ V}$，$4\\ \\Omega$","B. $20\\text{ V}$，$4\\ \\Omega$","C. $16\\text{ V}$，$5\\ \\Omega$","D. $20\\text{ V}$，$25\\ \\Omega$"],"answer":0,"explain":"新等效电阻 $R'_{\\text{eq}} = 5\\parallel 20 = 4\\ \\Omega$，新开路电压 $U'_{oc} = I_{sc} R'_{\\text{eq}} = 4\\times 4 = 16\\text{ V}$。"},
+          {"id":"qz_ca_05_x8","q":"某直流戴维南等效电路 $U_{oc} = 24\\text{ V}$、$R_{\\text{eq}} = 2\\ \\Omega$，端口串联一个固定电阻 $R_1 = 4\\ \\Omega$ 和一个可变负载电阻 $R_L$。为使 $R_L$ 获得最大功率，$R_L$ 应取（ ）。","options":["A. $2\\ \\Omega$","B. $6\\ \\Omega$","C. $4\\ \\Omega$","D. $0\\ \\Omega$"],"answer":1,"explain":"将固定电阻 $R_1$ 归入电源侧，从 $R_L$ 两端看进去的戴维南等效电阻为 $R_{\\text{eq}} + R_1 = 6\\ \\Omega$，故 $R_L = 6\\ \\Omega$ 时获最大功率。"}
+        ]
             }
           ]
         },
@@ -1435,7 +1480,16 @@ $$u_C(t_{0+}) = u_C(t_{0-}), \qquad i_L(t_{0+}) = i_L(t_{0-})$$`,
                   answer: 1,
                   explain: '先算 $t=4$ 瞬间初值 $u_C(4_+)=u_C(4_-)=6e^{-4/2}=6e^{-2}\\,\\text{V}$；第二阶段必须平移时间轴，指数写成 $e^{-(t-4)/\\tau_2} = e^{-(t-4)}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ca_06_x1","q":"一阶 RC 电路在 $t = 0$ 时刻换路，已知 $u_C(0_-) = 4\\text{ V}$。换路后 $t \\ge 0$ 时电容与 $10\\text{ V}$ 电压源及 $2\\ \\Omega$ 电阻串联（电压源正极经电阻接电容正极），则换路瞬间电容电流 $i_C(0_+)$ 为（ ）。","options":["A. $0\\text{ A}$","B. $5\\text{ A}$","C. $3\\text{ A}$","D. $2\\text{ A}$"],"answer":2,"explain":"由换路定则 $u_C(0_+) = u_C(0_-) = 4\\text{ V}$，故 $i_C(0_+) = \\frac{10 - 4}{2} = 3\\text{ A}$。"},
+          {"id":"qz_ca_06_x2","q":"一阶 RL 电路换路后，$L = 0.2\\text{ H}$ 的电感两端看进去的无源电阻网络由两个 $6\\ \\Omega$ 电阻并联后再与一个 $1\\ \\Omega$ 电阻串联组成，则该电路的时间常数 $\\tau$ 为（ ）。","options":["A. $0.8\\text{ s}$","B. $0.02\\text{ s}$","C. $0.2\\text{ s}$","D. $0.05\\text{ s}$"],"answer":3,"explain":"等效电阻 $R_{\\text{eq}} = (6\\parallel 6) + 1 = 4\\ \\Omega$，时间常数 $\\tau = \\frac{L}{R_{\\text{eq}}} = \\frac{0.2}{4} = 0.05\\text{ s}$。"},
+          {"id":"qz_ca_06_x3","q":"某直流一阶动态电路中，电容电压初始值 $u_C(0_+) = 2\\text{ V}$，稳态值 $u_C(\\infty) = 10\\text{ V}$，时间常数 $\\tau = 0.5\\text{ s}$，则 $t \\ge 0$ 时 $u_C(t)$ 的全响应为（ ）。","options":["A. $(10 - 8e^{-2t})\\text{ V}$","B. $(10 + 8e^{-2t})\\text{ V}$","C. $(10 - 8e^{-0.5t})\\text{ V}$","D. $(2 + 8e^{-2t})\\text{ V}$"],"answer":0,"explain":"三要素公式：$u_C(t) = u_C(\\infty) + [u_C(0_+) - u_C(\\infty)]e^{-t/\\tau} = 10 + (2-10)e^{-2t} = (10 - 8e^{-2t})\\text{ V}$。"},
+          {"id":"qz_ca_06_x4","q":"承上题，全响应 $u_C(t) = (10 - 8e^{-2t})\\text{ V}$（$t \\ge 0$），其中 $u_C(0_+) = 2\\text{ V}$，则其零输入响应分量与零状态响应分量分别为（ ）。","options":["A. $-8e^{-2t}\\text{ V}$ 与 $10\\text{ V}$","B. $2e^{-2t}\\text{ V}$ 与 $10(1 - e^{-2t})\\text{ V}$","C. $10e^{-2t}\\text{ V}$ 与 $2(1 - e^{-2t})\\text{ V}$","D. $8e^{-2t}\\text{ V}$ 与 $10(1 - e^{-2t})\\text{ V}$"],"answer":1,"explain":"零输入响应 $u_{zi}(t) = u_C(0_+)e^{-t/\\tau} = 2e^{-2t}\\text{ V}$；零状态响应 $u_{zs}(t) = u_C(\\infty)(1 - e^{-t/\\tau}) = 10(1 - e^{-2t})\\text{ V}$。"},
+          {"id":"qz_ca_06_x5","q":"一阶 RL 电路中 $i_L(0_-) = 2\\text{ A}$，$t = 0$ 换路后电路由 $12\\text{ V}$ 电压源经 $R_1 = 2\\ \\Omega$ 串联（$R_2 = 2\\ \\Omega$ 并联电感 $L$）构成，则 $t = 0_+$ 时流过 $R_2$ 的电流 $i_{R2}(0_+)$ 为（ ）。","options":["A. $1\\text{ A}$","B. $3\\text{ A}$","C. $2\\text{ A}$","D. $4\\text{ A}$"],"answer":2,"explain":"$t=0_+$ 时将电感等效为 $2\\text{ A}$ 电流源，设 $R_2$ 两端电压为 $u$，由 KCL：$\\frac{u-12}{2} + \\frac{u}{2} + 2 = 0 \\implies u = 4\\text{ V}$，故 $i_{R2}(0_+) = \\frac{4}{2} = 2\\text{ A}$。"},
+          {"id":"qz_ca_06_x6","q":"零状态 RC 串联电路（$R = 1\\text{ k}\\Omega$，$C = 1\\text{ mF}$）在 $t = 0$ 时接入 $10\\text{ V}$ 直流电源，在 $t = 1\\text{ s}$ 时将电源短路（电容经 $R$ 放电），则 $t \\ge 1\\text{ s}$ 时 $u_C(t)$ 为（ ）。","options":["A. $10(1 - e^{-1})e^{-t}\\text{ V}$","B. $10e^{-(t-1)}\\text{ V}$","C. $10(1 - e^{-(t-1)})\\text{ V}$","D. $10(1 - e^{-1})e^{-(t-1)}\\text{ V}$"],"answer":3,"explain":"$\\tau = RC = 1\\text{ s}$。$t=1\\text{ s}$ 时 $u_C(1_+) = u_C(1_-) = 10(1-e^{-1})\\text{ V}$；$t \\ge 1\\text{ s}$ 时稳态值为 $0$，以 $t_0 = 1\\text{ s}$ 为起点得 $u_C(t) = 10(1 - e^{-1})e^{-(t-1)}\\text{ V}$。"},
+          {"id":"qz_ca_06_x7","q":"一阶含受控源 RC 电路换路后，从 $C = 0.5\\text{ F}$ 电容两端看进去的无独立源含受控源网络等效输入电阻 $R_{\\text{eq}} = 4\\ \\Omega$，则该电路的时间常数 $\\tau$ 为（ ）。","options":["A. $2\\text{ s}$","B. $0.125\\text{ s}$","C. $8\\text{ s}$","D. 含受控源时不能用 $\\tau = R_{\\text{eq}}C$ 计算"],"answer":0,"explain":"含受控源的一阶电路依然用从储能元件端口看进去的戴维南等效电阻计算时间常数：$\\tau = R_{\\text{eq}} C = 4\\times 0.5 = 2\\text{ s}$。"},
+          {"id":"qz_ca_06_x8","q":"关于一阶 RC 零输入放电电路 $u_C(t) = U_0 e^{-t/\\tau}$，下列说法正确的是（ ）。","options":["A. $\\tau$ 越大，放电衰减越快","B. 经过 $t = \\tau$ 后，电容电压衰减到初始值的 $36.8\\%$（即 $e^{-1}U_0$）","C. 经过 $t = \\tau$ 后，电容电压衰减到初始值的 $50\\%$","D. 电容储存电场能量衰减的时间常数仍为 $\\tau$"],"answer":1,"explain":"$t = \\tau$ 时 $u_C(\\tau) = e^{-1}U_0 \\approx 0.368U_0$；$\\tau$ 越大衰减越慢；能量 $W_C \\propto e^{-2t/\\tau}$，其衰减时间常数为 $\\tau/2$。"}
+        ]
             }
           ]
         },
@@ -1471,7 +1525,16 @@ $$U_{\text{串}} = \sqrt{U_R^2 + (U_L - U_C)^2}$$`,
                   answer: 2,
                   explain: '串联电路电感电压与电容电压反相，总电压有效值由正交勾股合成：$U = \\sqrt{U_R^2 + (U_L - U_C)^2} = \\sqrt{30^2 + (80-40)^2} = 50\\,\\text{V}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ca_07_x1","q":"已知正弦量 $u(t) = 10\\sqrt{2}\\cos(\\omega t + 30^\\circ)\\text{ V}$，$i(t) = 5\\sqrt{2}\\sin(\\omega t + 60^\\circ)\\text{ A}$，则 $u$ 与 $i$ 的相位关系为（ ）。","options":["A. $u$ 滞后 $i$ $30^\\circ$","B. $u$ 滞后 $i$ $60^\\circ$","C. $u$ 超前 $i$ $60^\\circ$","D. $u$ 超前 $i$ $30^\\circ$"],"answer":2,"explain":"统一化为余弦函数：$i(t) = 5\\sqrt{2}\\cos(\\omega t + 60^\\circ - 90^\\circ) = 5\\sqrt{2}\\cos(\\omega t - 30^\\circ)\\text{ A}$，故 $\\varphi_u - \\varphi_i = 30^\\circ - (-30^\\circ) = 60^\\circ$，$u$ 超前 $i$ $60^\\circ$。"},
+          {"id":"qz_ca_07_x2","q":"某 RL 串联电路接正弦交流电源，测得电阻电压有效值 $U_R = 60\\text{ V}$，电感电压有效值 $U_L = 80\\text{ V}$，则总电源电压有效值 $U$ 及电路功率因数 $\\cos\\varphi$ 分别为（ ）。","options":["A. $140\\text{ V}$，$0.6$","B. $100\\text{ V}$，$0.8$","C. $20\\text{ V}$，$0.8$","D. $100\\text{ V}$，$0.6$"],"answer":3,"explain":"$\\dot{U}_R$ 与 $\\dot{U}_L$ 正交，故 $U = \\sqrt{U_R^2 + U_L^2} = \\sqrt{60^2+80^2} = 100\\text{ V}$，功率因数 $\\cos\\varphi = \\frac{U_R}{U} = 0.6$。"},
+          {"id":"qz_ca_07_x3","q":"某 RLC 串联正弦稳态电路中，测得 $U_R = 30\\text{ V}$、$U_L = 80\\text{ V}$、$U_C = 40\\text{ V}$，则电源电压有效值 $U$ 为（ ）。","options":["A. $50\\text{ V}$","B. $150\\text{ V}$","C. $70\\text{ V}$","D. $90\\text{ V}$"],"answer":0,"explain":"$\\dot{U}_L$ 与 $\\dot{U}_C$ 反相且均与 $\\dot{U}_R$ 正交，故 $U = \\sqrt{U_R^2 + (U_L - U_C)^2} = \\sqrt{30^2 + 40^2} = 50\\text{ V}$。"},
+          {"id":"qz_ca_07_x4","q":"已知一端口正弦稳态电压相量 $\\dot{U} = 10\\angle 30^\\circ\\text{ V}$，关联电流相量 $\\dot{I} = 2\\angle -30^\\circ\\text{ A}$，则该端口吸收的有功功率 $P$ 和无功功率 $Q$ 分别为（ ）。","options":["A. $P = 20\\text{ W}$，$Q = 0\\text{ var}$","B. $P = 10\\text{ W}$，$Q = 10\\sqrt{3}\\text{ var}$","C. $P = 10\\text{ W}$，$Q = -10\\sqrt{3}\\text{ var}$","D. $P = 10\\sqrt{3}\\text{ W}$，$Q = 10\\text{ var}$"],"answer":1,"explain":"复功率 $\\tilde{S} = \\dot{U}\\dot{I}^* = (10\\angle 30^\\circ)(2\\angle 30^\\circ) = 20\\angle 60^\\circ = (10 + j10\\sqrt{3})\\text{ VA}$，故 $P = 10\\text{ W}$，$Q = 10\\sqrt{3}\\text{ var}$。"},
+          {"id":"qz_ca_07_x5","q":"某感性负载吸收有功功率 $P = 800\\text{ W}$，功率因数 $\\cos\\varphi = 0.8$，则该负载的视在功率 $S$ 与无功功率 $Q$ 分别为（ ）。","options":["A. $1000\\text{ VA}$，$-600\\text{ var}$","B. $640\\text{ VA}$，$480\\text{ var}$","C. $1000\\text{ VA}$，$600\\text{ var}$","D. $1000\\text{ VA}$，$200\\text{ var}$"],"answer":2,"explain":"$S = \\frac{P}{\\cos\\varphi} = \\frac{800}{0.8} = 1000\\text{ VA}$；感性负载 $\\sin\\varphi = 0.6 > 0$，故 $Q = S\\sin\\varphi = 600\\text{ var}$。"},
+          {"id":"qz_ca_07_x6","q":"在 $220\\text{ V}$、$50\\text{ Hz}$ 正弦交流电源供电的感性负载两端并联适当电容以提高功率因数后，下列说法正确的是（ ）。","options":["A. 感性负载本身的电流和有功功率均减小","B. 线路总有功功率增大，总视在功率减小","C. 必须串联电容才能提高功率因数","D. 线路总电流减小，负载本身的有功功率不变"],"answer":3,"explain":"并联电容不改变负载两端电压，因此负载本身的电流、有功和无功功率均不变；但总无功功率和线路总电流减小。"},
+          {"id":"qz_ca_07_x7","q":"某感性负载接在 $U = 200\\text{ V}$、$\\omega = 100\\text{ rad/s}$ 的正弦电源上，吸收 $P = 2400\\text{ W}$，原功率因数 $\\cos\\varphi_1 = 0.6$（$\\tan\\varphi_1 = \\frac{4}{3}$）。若并联电容 $C$ 将功率因数提高到 $\\cos\\varphi_2 = 0.8$（$\\tan\\varphi_2 = \\frac{3}{4}$），则所需电容 $C$ 为（ ）。","options":["A. $350\\ \\mu\\text{F}$","B. $800\\ \\mu\\text{F}$","C. $700\\ \\mu\\text{F}$","D. $175\\ \\mu\\text{F}$"],"answer":0,"explain":"补偿无功 $Q_C = P(\\tan\\varphi_1 - \\tan\\varphi_2) = 2400\\times\\frac{7}{12} = 1400\\text{ var}$，故 $C = \\frac{Q_C}{\\omega U^2} = \\frac{1400}{100\\times 200^2} = 350\\ \\mu\\text{F}$。"},
+          {"id":"qz_ca_07_x8","q":"正弦稳态电路中，一纯电阻支路电流有效值 $I_R = 3\\text{ A}$ 与一纯电感支路电流有效值 $I_L = 4\\text{ A}$ 并联，现再并联一纯电容支路使总电流有效值变为 $I = 3\\text{ A}$（且总功率因数为 $1$），则电容支路电流有效值 $I_C$ 应为（ ）。","options":["A. $3\\text{ A}$","B. $4\\text{ A}$","C. $5\\text{ A}$","D. $8\\text{ A}$"],"answer":1,"explain":"总电流 $I = \\sqrt{I_R^2 + (I_L - I_C)^2} = 3\\text{ A}$，且功率因数为 $1$ 意味着无功电流完全抵消，故 $I_C = I_L = 4\\text{ A}$。"}
+        ]
             },
             {
               id: 'ca_08',
@@ -1509,7 +1572,16 @@ $$\text{外并 }R'\text{ 扩带宽：}\quad Q' = \frac{R_p // R'}{\rho}$$`,
                   answer: 1,
                   explain: '当 $f > f_0$ 时，感抗 $\\omega L$ 增大、容抗 $\\frac{1}{\\omega C}$ 减小，故 $X_L > X_C$，电路呈感性，电流滞后于电压！'
                 }
-              ]
+              ,
+          {"id":"qz_ca_08_x1","q":"某 RLC 串联电路中，$R = 10\\ \\Omega$、$L = 10\\text{ mH}$、$C = 1\\ \\mu\\text{F}$，则该电路的谐振角频率 $\\omega_0$ 和品质因数 $Q$ 分别为（ ）。","options":["A. $10^4\\text{ rad/s}$，$100$","B. $10^3\\text{ rad/s}$，$10$","C. $10^4\\text{ rad/s}$，$10$","D. $10^5\\text{ rad/s}$，$10$"],"answer":2,"explain":"$\\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{10^{-2}\\times 10^{-6}}} = 10^4\\text{ rad/s}$，$Q = \\frac{\\omega_0 L}{R} = \\frac{10^4\\times 10^{-2}}{10} = 10$。"},
+          {"id":"qz_ca_08_x2","q":"在 $Q = 50$ 的 RLC 串联谐振电路中，外加正弦电源电压有效值 $U_S = 10\\text{ V}$ 且工作在谐振频率 $f_0$，此时电感电压有效值 $U_L$ 与电容电压有效值 $U_C$ 分别为（ ）。","options":["A. $10\\text{ V}$，$10\\text{ V}$","B. $500\\text{ V}$，$0\\text{ V}$","C. $0.2\\text{ V}$，$0.2\\text{ V}$","D. $500\\text{ V}$，$500\\text{ V}$"],"answer":3,"explain":"串联谐振时电感与电容上出现 $Q$ 倍过电压：$U_L = U_C = Q U_S = 50\\times 10 = 500\\text{ V}$，两者相位相反。"},
+          {"id":"qz_ca_08_x3","q":"某 RLC 串联谐振电路的谐振频率 $f_0 = 100\\text{ kHz}$，品质因数 $Q = 50$，则该电路的通频带（半功率点带宽）$B$ 为（ ）。","options":["A. $2\\text{ kHz}$","B. $5\\text{ kHz}$","C. $50\\text{ kHz}$","D. $0.5\\text{ kHz}$"],"answer":0,"explain":"通频带与谐振频率、品质因数满足 $B = \\frac{f_0}{Q} = \\frac{100\\text{ kHz}}{50} = 2\\text{ kHz}$。"},
+          {"id":"qz_ca_08_x4","q":"在 RLC 串联电路中，当电源工作角频率 $\\omega > \\omega_0$ 时，电路呈现的性质为（ ）。","options":["A. 容性，电流超前电压","B. 感性，电压超前电流","C. 纯阻性，电压与电流同相","D. 感性，电流超前电压"],"answer":1,"explain":"当 $\\omega > \\omega_0$ 时，$\\omega L > \\frac{1}{\\omega C}$，总电抗 $X = X_L - X_C > 0$，电路呈感性，端口电压超前电流。"},
+          {"id":"qz_ca_08_x5","q":"一实际电感线圈（$L = 1\\text{ mH}$，$r = 10\\ \\Omega$）与电容 $C = 1\\text{ nF}$ 并联构成高 $Q$ 并联谐振回路，则谐振时的等效并联电阻 $R_p$ 约为（ ）。","options":["A. $10\\ \\Omega$","B. $1\\text{ k}\\Omega$","C. $100\\text{ k}\\Omega$","D. $10\\text{ k}\\Omega$"],"answer":2,"explain":"高 $Q$ 并联谐振回路的谐振等效电阻 $R_p = \\frac{L}{Cr} = \\frac{10^{-3}}{10^{-9}\\times 10} = 10^5\\ \\Omega = 100\\text{ k}\\Omega$（此时 $Q = 100 \\gg 1$）。"},
+          {"id":"qz_ca_08_x6","q":"某高 $Q$ 并联谐振回路谐振频率 $f_0 = 1\\text{ MHz}$，线圈自身品质因数 $Q_0 = 100$，谐振等效电阻 $R_p = 50\\text{ k}\\Omega$。现欲将通频带展宽为原来的 $2$ 倍（即有载 $Q_L = 50$），需在回路两端并联一个多大的电阻 $R_L$？（ ）","options":["A. $25\\text{ k}\\Omega$","B. $100\\text{ k}\\Omega$","C. $10\\text{ k}\\Omega$","D. $50\\text{ k}\\Omega$"],"answer":3,"explain":"带宽加倍需 $Q_L = \\frac{1}{2}Q_0$，即总并联谐振电阻减半：$R_p \\parallel R_L = \\frac{1}{2}R_p \\implies R_L = R_p = 50\\text{ k}\\Omega$。"},
+          {"id":"qz_ca_08_x7","q":"理想 RLC 并联电路发生谐振时，关于端口总阻抗和支路电流的说法正确的是（ ）。","options":["A. 端口阻抗最大，电感与电容支路电流大小相等、相位相反","B. 端口阻抗最小，总电流最大","C. 电感与电容支路电流均为零","D. 品质因数 $Q$ 越小，回路的频率选择性越好"],"answer":0,"explain":"理想 RLC 并联谐振时端口导纳最小、阻抗最大（等于 $R$），电感与电容支路电流大小均为总电流的 $Q$ 倍且相位相反。"},
+          {"id":"qz_ca_08_x8","q":"在 RLC 串联谐振电路的上下半功率点频率 $\\omega_1$、$\\omega_2$ 处，电路电流有效值 $I$ 与谐振电流 $I_0$ 的比值、以及端口阻抗角 $\\varphi$ 分别为（ ）。","options":["A. $\\frac{1}{2}$，$\\pm 60^\\circ$","B. $\\frac{1}{\\sqrt{2}}$，$\\pm 45^\\circ$","C. $\\frac{1}{\\sqrt{2}}$，$\\pm 30^\\circ$","D. $\\frac{1}{2}$，$\\pm 45^\\circ$"],"answer":1,"explain":"半功率点处有功功率降为谐振时的一半，故 $I = \\frac{I_0}{\\sqrt{2}}$，此时 $|X| = R$，阻抗角 $\\varphi = \\pm 45^\\circ$。"}
+        ]
             }
           ]
         },
@@ -1547,7 +1619,16 @@ $$Z_{\text{in}} = n^2 Z_L$$`,
                   answer: 1,
                   explain: '由 $L_{\\text{顺}} = L_1+L_2+2M$ 与 $L_{\\text{反}} = L_1+L_2-2M$ 相减得 $M = \\frac{L_{\\text{顺}} - L_{\\text{反}}}{4} = \\frac{10-2}{4} = 2\\,\\text{H}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ca_09_x1","q":"两个耦合电感 $L_1 = 4\\text{ H}$、$L_2 = 9\\text{ H}$，若它们的耦合系数 $k = 0.5$，则互感 $M$ 为（ ）。","options":["A. $6\\text{ H}$","B. $1.5\\text{ H}$","C. $3\\text{ H}$","D. $6.5\\text{ H}$"],"answer":2,"explain":"由互感与耦合系数关系 $M = k\\sqrt{L_1 L_2} = 0.5\\times\\sqrt{4\\times 9} = 3\\text{ H}$。"},
+          {"id":"qz_ca_09_x2","q":"已知耦合电感 $L_1 = 5\\text{ H}$、$L_2 = 3\\text{ H}$、$M = 2\\text{ H}$，将它们反向串联后的等效电感 $L_{\\text{eq}}$ 为（ ）。","options":["A. $12\\text{ H}$","B. $6\\text{ H}$","C. $10\\text{ H}$","D. $4\\text{ H}$"],"answer":3,"explain":"反向串联（两同名端相连）时等效电感 $L_{\\text{eq}} = L_1 + L_2 - 2M = 5 + 3 - 2\\times 2 = 4\\text{ H}$。"},
+          {"id":"qz_ca_09_x3","q":"两耦合电感 $L_1 = 4\\text{ H}$、$L_2 = 4\\text{ H}$、$M = 2\\text{ H}$ 进行同侧并联（同名端接在一起），则其等效电感 $L_{\\text{eq}}$ 为（ ）。","options":["A. $3\\text{ H}$","B. $2\\text{ H}$","C. $1\\text{ H}$","D. $4\\text{ H}$"],"answer":0,"explain":"同侧并联等效电感公式：$L_{\\text{eq}} = \\frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M} = \\frac{16 - 4}{4 + 4 - 4} = 3\\text{ H}$。"},
+          {"id":"qz_ca_09_x4","q":"两耦合电感 $L_1 = 6\\text{ H}$、$L_2 = 5\\text{ H}$、$M = 2\\text{ H}$ 的异名端连在一起作为公共端，作 T 型去耦等效电路时，与原线圈 1、线圈 2 及公共支路对应的等效电感分别为（ ）。","options":["A. $4\\text{ H}$，$3\\text{ H}$，$2\\text{ H}$","B. $8\\text{ H}$，$7\\text{ H}$，$-2\\text{ H}$","C. $4\\text{ H}$，$3\\text{ H}$，$-2\\text{ H}$","D. $8\\text{ H}$，$7\\text{ H}$，$2\\text{ H}$"],"answer":1,"explain":"异名端相接作 T 型去耦时，两上臂分别为 $L_1 + M = 8\\text{ H}$、$L_2 + M = 7\\text{ H}$，公共支路为 $-M = -2\\text{ H}$。"},
+          {"id":"qz_ca_09_x5","q":"耦合电感 $L_1$、$L_2$ 的互感为 $M$，当电流 $i_1$ 从线圈 1 的同名端流入且随时间增大（$\\frac{di_1}{dt} > 0$）、线圈 2 开路时，线圈 2 上互感电压 $u_{2M}$ 的极性为（ ）。","options":["A. 线圈 2 的同名端为负（低电位）","B. 互感电压为零","C. 线圈 2 的同名端为正（高电位）","D. 取决于两线圈的匝数比"],"answer":2,"explain":"由同名端定义，当 $i_1$ 从线圈 1 同名端流入且 $\\frac{di_1}{dt} > 0$ 时，线圈 2 同名端感应出正极性互感电压 $u_{2M} = M\\frac{di_1}{dt} > 0$。"},
+          {"id":"qz_ca_09_x6","q":"一理想变压器变比 $n = N_1 / N_2 = 5$，次级接负载阻抗 $Z_L = (4 + j3)\\ \\Omega$，则从初级看进去的折合输入阻抗 $Z_{\\text{in}}$ 为（ ）。","options":["A. $(20 + j15)\\ \\Omega$","B. $(0.16 + j0.12)\\ \\Omega$","C. $(0.8 + j0.6)\\ \\Omega$","D. $(100 + j75)\\ \\Omega$"],"answer":3,"explain":"理想变压器阻抗折合公式为 $Z_{\\text{in}} = n^2 Z_L = 5^2\\times(4+j3) = (100 + j75)\\ \\Omega$。"},
+          {"id":"qz_ca_09_x7","q":"某理想变压器变比 $n = N_1/N_2 = 2$，初级电压 $u_1$ 与次级电压 $u_2$ 的正极均取在同名端，初级电流 $i_1$ 与次级电流 $i_2$ 均从同名端流入，则其 VCR 关系为（ ）。","options":["A. $u_1 = 2u_2$，$i_1 = -0.5i_2$","B. $u_1 = 2u_2$，$i_1 = 0.5i_2$","C. $u_1 = -2u_2$，$i_1 = -0.5i_2$","D. $u_1 = 0.5u_2$，$i_1 = -2i_2$"],"answer":0,"explain":"两电压正极均在同名端，故 $u_1 = n u_2 = 2u_2$；两电流均从同名端流入，磁动势平衡给出 $n i_1 + i_2 = 0 \\implies i_1 = -\\frac{1}{n}i_2 = -0.5i_2$。"},
+          {"id":"qz_ca_09_x8","q":"正弦电源有效值 $U_S = 20\\text{ V}$，内阻 $R_S = 100\\ \\Omega$，通过一理想变压器向 $R_L = 4\\ \\Omega$ 纯电阻负载供电。为使 $R_L$ 获得最大功率，变压器变比 $n = N_1 / N_2$ 应选为（ ）。","options":["A. $25$","B. $5$","C. $0.2$","D. $10$"],"answer":1,"explain":"最大功率匹配要求折合阻抗等于电源内阻：$n^2 R_L = R_S \\implies 4n^2 = 100 \\implies n = 5$。"}
+        ]
             },
             {
               id: 'ca_10',
@@ -1581,7 +1662,16 @@ $$\mathbf{A}\text{ 参数：}\quad \begin{cases} U_1 = a_{11}U_2 + a_{12}(-I_{2\
                   answer: 2,
                   explain: '记忆口诀：串联加 $\\mathbf{Z}$、并联加 $\\mathbf{Y}$、级联乘 $\\mathbf{A}$（传输参数矩阵 $\\mathbf{A} = \\mathbf{A}_1 \\mathbf{A}_2$）！'
                 }
-              ]
+              ,
+          {"id":"qz_ca_10_x1","q":"一 T 型电阻二端口网络，左侧串联电阻 $R_1 = 2\\ \\Omega$，右侧串联电阻 $R_2 = 3\\ \\Omega$，中间并联电阻 $R_3 = 4\\ \\Omega$，则其开路阻抗参数矩阵 $\\mathbf{Z}$ 为（ ）。","options":["A. $\\begin{bmatrix} 6 & -4 \\\\ -4 & 7 \\end{bmatrix}\\ \\Omega$","B. $\\begin{bmatrix} 2 & 4 \\\\ 4 & 3 \\end{bmatrix}\\ \\Omega$","C. $\\begin{bmatrix} 6 & 4 \\\\ 4 & 7 \\end{bmatrix}\\ \\Omega$","D. $\\begin{bmatrix} 6 & 2 \\\\ 3 & 7 \\end{bmatrix}\\ \\Omega$"],"answer":2,"explain":"T 型网络开路阻抗参数：$Z_{11} = R_1 + R_3 = 6\\ \\Omega$，$Z_{22} = R_2 + R_3 = 7\\ \\Omega$，$Z_{12} = Z_{21} = R_3 = 4\\ \\Omega$。"},
+          {"id":"qz_ca_10_x2","q":"一 $\\Pi$ 型电导二端口网络，左侧并联电导 $G_1 = 2\\text{ S}$，右侧并联电导 $G_2 = 3\\text{ S}$，中间跨接电导 $G_3 = 4\\text{ S}$，则其短路导纳参数矩阵 $\\mathbf{Y}$ 为（ ）。","options":["A. $\\begin{bmatrix} 6 & 4 \\\\ 4 & 7 \\end{bmatrix}\\text{ S}$","B. $\\begin{bmatrix} 2 & -4 \\\\ -4 & 3 \\end{bmatrix}\\text{ S}$","C. $\\begin{bmatrix} 6 & -2 \\\\ -3 & 7 \\end{bmatrix}\\text{ S}$","D. $\\begin{bmatrix} 6 & -4 \\\\ -4 & 7 \\end{bmatrix}\\text{ S}$"],"answer":3,"explain":"$\\Pi$ 型网络短路导纳参数：$Y_{11} = G_1 + G_3 = 6\\text{ S}$，$Y_{22} = G_2 + G_3 = 7\\text{ S}$，$Y_{12} = Y_{21} = -G_3 = -4\\text{ S}$。"},
+          {"id":"qz_ca_10_x3","q":"无独立源线性二端口网络的传输参数矩阵为 $\\mathbf{A} = \\begin{bmatrix} A & B \\\\ C & D \\end{bmatrix}$，则该网络互易和对称的充要条件分别是（ ）。","options":["A. 互易：$AD - BC = 1$；对称：$AD - BC = 1$ 且 $A = D$","B. 互易：$A = D$；对称：$AD - BC = 1$","C. 互易：$B = C$；对称：$A = D$","D. 互易：$AD + BC = 1$；对称：$A = D$"],"answer":0,"explain":"传输参数的互易条件为行列式 $AD - BC = 1$；对称条件要求网络互易且左右对称，即 $AD - BC = 1$ 且 $A = D$。"},
+          {"id":"qz_ca_10_x4","q":"某无独立源线性二端口网络的 $Z$ 参数矩阵为 $\\mathbf{Z} = \\begin{bmatrix} 4 & 2 \\\\ 6 & 4 \\end{bmatrix}\\ \\Omega$，关于该网络的性质，下列说法正确的是（ ）。","options":["A. 该网络是互易且对称的","B. 该网络是非互易的，内部一定含有受控源","C. 该网络互易但不对称","D. 该网络一定含有内部独立电源"],"answer":1,"explain":"因为 $Z_{12} = 2\\ \\Omega \\neq Z_{21} = 6\\ \\Omega$，不满足互易条件，而纯 RLC 互感网络必互易，故该网络内部一定含有受控源。"},
+          {"id":"qz_ca_10_x5","q":"在二端口网络传输方程 $\\begin{bmatrix} \\dot{U}_1 \\\\ \\dot{I}_1 \\end{bmatrix} = \\begin{bmatrix} A & B \\\\ C & D \\end{bmatrix} \\begin{bmatrix} \\dot{U}_2 \\\\ -\\dot{I}_2 \\end{bmatrix}$ 中（$\\dot{I}_2$ 流入端口 2），参数 $B$ 的定义及单位为（ ）。","options":["A. 端口 2 开路时的转移电压比，无量纲","B. 端口 2 开路时的转移导纳，单位为 $\\text{S}$","C. 端口 2 短路时的转移阻抗，单位为 $\\Omega$","D. 端口 2 短路时的转移电流比，无量纲"],"answer":2,"explain":"令 $\\dot{U}_2 = 0$（端口 2 短路），得 $B = \\left.\\frac{\\dot{U}_1}{-\\dot{I}_2}\\right|_{\\dot{U}_2=0}$，为转移阻抗，单位为 $\\Omega$。"},
+          {"id":"qz_ca_10_x6","q":"两个满足端口条件的二端口网络 $N_1$、$N_2$ 进行级联、串联、并联时，总网络参数矩阵的正确运算关系依次为（ ）。","options":["A. $\\mathbf{A} = \\mathbf{A}_1 + \\mathbf{A}_2$，$\\mathbf{Z} = \\mathbf{Z}_1 + \\mathbf{Z}_2$，$\\mathbf{Y} = \\mathbf{Y}_1 + \\mathbf{Y}_2$","B. $\\mathbf{A} = \\mathbf{A}_1 \\mathbf{A}_2$，$\\mathbf{Y} = \\mathbf{Y}_1 + \\mathbf{Y}_2$，$\\mathbf{Z} = \\mathbf{Z}_1 + \\mathbf{Z}_2$","C. $\\mathbf{A} = \\mathbf{A}_2 \\mathbf{A}_1$，$\\mathbf{Z} = \\mathbf{Z}_1 \\mathbf{Z}_2$，$\\mathbf{Y} = \\mathbf{Y}_1 \\mathbf{Y}_2$","D. $\\mathbf{A} = \\mathbf{A}_1 \\mathbf{A}_2$，$\\mathbf{Z} = \\mathbf{Z}_1 + \\mathbf{Z}_2$，$\\mathbf{Y} = \\mathbf{Y}_1 + \\mathbf{Y}_2$"],"answer":3,"explain":"二端口网络级联对应传输矩阵相乘 $\\mathbf{A} = \\mathbf{A}_1\\mathbf{A}_2$，串联对应阻抗矩阵相加 $\\mathbf{Z} = \\mathbf{Z}_1+\\mathbf{Z}_2$，并联对应导纳矩阵相加 $\\mathbf{Y} = \\mathbf{Y}_1+\\mathbf{Y}_2$。"},
+          {"id":"qz_ca_10_x7","q":"变比为 $n = N_1/N_2$ 的理想变压器（同名端均在上方），关于其二端口参数矩阵的说法正确的是（ ）。","options":["A. $Z$ 参数和 $Y$ 参数均不存在，但存在 $A$ 参数 $\\begin{bmatrix} n & 0 \\\\ 0 & 1/n \\end{bmatrix}$","B. 存在 $Z$ 参数，不存在 $A$ 参数","C. $Z$ 参数存在且为对角矩阵","D. $A$ 参数满足 $AD - BC = n^2$，故是非互易网络"],"answer":0,"explain":"理想变压器的两端口电压不独立、电流亦不独立，故 $\\mathbf{Z}$、$\\mathbf{Y}$ 参数均不存在；由 $U_1 = nU_2$、$I_1 = \\frac{1}{n}(-I_2)$ 得 $\\mathbf{A} = \\begin{bmatrix} n & 0 \\\\ 0 & 1/n \\end{bmatrix}$，且 $AD - BC = 1$（互易）。"},
+          {"id":"qz_ca_10_x8","q":"已知某二端口网络的 $Z$ 参数矩阵为 $\\mathbf{Z} = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}\\ \\Omega$，则其 $Y$ 参数矩阵中的 $Y_{11}$ 和 $Y_{12}$ 分别为（ ）。","options":["A. $\\frac{1}{5}\\text{ S}$，$\\frac{1}{2}\\text{ S}$","B. $\\frac{1}{3}\\text{ S}$，$-\\frac{1}{3}\\text{ S}$","C. $\\frac{5}{6}\\text{ S}$，$-\\frac{1}{3}\\text{ S}$","D. $\\frac{1}{3}\\text{ S}$，$\\frac{1}{3}\\text{ S}$"],"answer":1,"explain":"$\\Delta_Z = 5\\times 2 - 2\\times 2 = 6$，由 $\\mathbf{Y} = \\mathbf{Z}^{-1} = \\frac{1}{6}\\begin{bmatrix} 2 & -2 \\\\ -2 & 5 \\end{bmatrix}\\text{ S}$，得 $Y_{11} = \\frac{1}{3}\\text{ S}$，$Y_{12} = -\\frac{1}{3}\\text{ S}$。"}
+        ]
             }
           ]
         }
@@ -1630,7 +1720,16 @@ $$U_a - U_b = \int_a^b \vec{E}\cdot d\vec{l}, \qquad A_{ab} = q(U_a - U_b) = -\D
                   answer: 1,
                   explain: '$A_{AB} = q(U_A - U_B) = (-e)(10 - 25)\\,\\text{V} = +15\\,\\text{eV}$！负电荷逆电场线向高电势移动，电场力做正功、电势能减小。'
                 }
-              ]
+              ,
+          {"id":"qz_ph_01_x1","q":"真空中一闭合高斯面 $S$ 内包围净电荷 $Q_1$，面外有电荷 $Q_2$。关于面 $S$ 上的电场强度 $\\vec{E}$ 与穿过该面的电通量 $\\Phi_e$，下列说法正确的是：","options":["A. 面 $S$ 上各点场强 $\\vec{E}$ 仅由 $Q_1$ 决定，电通量 $\\Phi_e$ 由 $Q_1$ 和 $Q_2$ 共同决定","B. 面 $S$ 上各点场强 $\\vec{E}$ 由 $Q_1$ 和 $Q_2$ 共同决定，电通量 $\\Phi_e$ 仅由 $Q_1$ 决定","C. 若 $Q_1 = 0$，则高斯面 $S$ 上处处场强 $\\vec{E} = 0$","D. 若高斯面 $S$ 上处处 $\\vec{E} \\neq 0$，则面内净电荷 $Q_1$ 必然不为零"],"answer":1,"explain":"由高斯定理 $\\oiint_S \\vec{E}\\cdot d\\vec{S} = \\frac{Q_1}{\\varepsilon_0}$，电通量 $\\Phi_e$ 仅取决于面内净电荷 $Q_1$；但面上各点的 $\\vec{E}$ 是面内外所有电荷激发电场的矢量叠加，故由 $Q_1$ 和 $Q_2$ 共同决定。"},
+          {"id":"qz_ph_01_x2","q":"一半径为 $R$ 的均匀带电绝缘球体，电荷体密度为 $\\rho$，则在距球心 $r$（$r < R$）处的电场强度大小为：","options":["A. $\\frac{\\rho r}{3\\varepsilon_0}$","B. $\\frac{\\rho R^3}{3\\varepsilon_0 r^2}$","C. $\\frac{\\rho r}{2\\varepsilon_0}$","D. $0$"],"answer":0,"explain":"取半径为 $r$ 的同心球面为高斯面，由球对称性及高斯定理得 $E\\cdot 4\\pi r^2 = \\frac{1}{\\varepsilon_0}\\left(\\rho \\cdot \\frac{4}{3}\\pi r^3\\right)$，解得 $E = \\frac{\\rho r}{3\\varepsilon_0}$。"},
+          {"id":"qz_ph_01_x3","q":"真空中有两块平行放置的无限大均匀带电平面，电荷面密度分别为 $+\\sigma$ 和 $-2\\sigma$（$\\sigma > 0$），则两平面之间区域的电场强度大小为：","options":["A. $\\frac{\\sigma}{2\\varepsilon_0}$","B. $\\frac{\\sigma}{\\varepsilon_0}$","C. $\\frac{3\\sigma}{2\\varepsilon_0}$","D. $\\frac{2\\sigma}{\\varepsilon_0}$"],"answer":2,"explain":"单块无限大带电平面场强为 $\\frac{|\\sigma|}{2\\varepsilon_0}$。在两板之间，$+\\sigma$ 板产生的场强背离自身，$-2\\sigma$ 板产生的场强指向自身，二者方向相同，叠加得 $E = \\frac{\\sigma}{2\\varepsilon_0} + \\frac{2\\sigma}{2\\varepsilon_0} = \\frac{3\\sigma}{2\\varepsilon_0}$。"},
+          {"id":"qz_ph_01_x4","q":"一半径为 $R$ 的均匀带电细圆环，总电荷量为 $q$，取无穷远处为零电势点，则在其轴线上距环心 $x$ 处的电势为：","options":["A. $\\frac{q}{4\\pi\\varepsilon_0 R}$","B. $\\frac{q}{4\\pi\\varepsilon_0 x}$","C. $\\frac{q}{4\\pi\\varepsilon_0 \\sqrt{R^2 + x^2}}$","D. $\\frac{q x}{4\\pi\\varepsilon_0 (R^2 + x^2)^{3/2}}$"],"answer":2,"explain":"圆环上各电荷元 $dq$ 到轴线上该点的距离均为 $r = \\sqrt{R^2 + x^2}$，由电势叠加原理直接积分得 $U = \\int \\frac{dq}{4\\pi\\varepsilon_0 \\sqrt{R^2 + x^2}} = \\frac{q}{4\\pi\\varepsilon_0 \\sqrt{R^2 + x^2}}$。"},
+          {"id":"qz_ph_01_x5","q":"真空中有一无限长均匀带电直线，电荷线密度为 $\\lambda$（$\\lambda > 0$），在距直线分别为 $r_1$ 和 $r_2$（$r_2 > r_1$）的两点间的电势差 $U_1 - U_2$ 为：","options":["A. $\\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\frac{r_2}{r_1}$","B. $\\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\frac{r_1}{r_2}$","C. $\\frac{\\lambda}{4\\pi\\varepsilon_0} \\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right)$","D. $\\frac{\\lambda}{2\\pi\\varepsilon_0} (r_2 - r_1)$"],"answer":0,"explain":"无限长均匀带电直线的场强为 $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$，故 $U_1 - U_2 = \\int_{r_1}^{r_2} E\\,dr = \\int_{r_1}^{r_2} \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\,dr = \\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\frac{r_2}{r_1}$。"},
+          {"id":"qz_ph_01_x6","q":"半径为 $R$、电荷面密度为 $\\sigma$（$\\sigma > 0$）的均匀带电薄圆盘，在其轴线上距盘心 $x$（$x > 0$）处的电场强度大小为：","options":["A. $\\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{R^2 + x^2}}\\right)$","B. $\\frac{\\sigma}{2\\varepsilon_0}\\left(1 + \\frac{x}{\\sqrt{R^2 + x^2}}\\right)$","C. $\\frac{\\sigma R^2}{2\\varepsilon_0 (R^2 + x^2)}$","D. $\\frac{\\sigma x}{2\\varepsilon_0 \\sqrt{R^2 + x^2}}$"],"answer":0,"explain":"将圆盘分割为同心细圆环积分，可得 $E = \\int_0^R \\frac{\\sigma\\cdot 2\\pi r\\,dr \\cdot x}{4\\pi\\varepsilon_0 (r^2 + x^2)^{3/2}} = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{R^2 + x^2}}\\right)$。"},
+          {"id":"qz_ph_01_x7","q":"已知某静电场的电势分布为 $U(x, y) = 3x^2 - 4y$（SI制），则点 $(1, 2)$ 处的电场强度 $\\vec{E}$ 为：","options":["A. $6\\vec{i} - 4\\vec{j}$","B. $-6\\vec{i} + 4\\vec{j}$","C. $-3\\vec{i} + 4\\vec{j}$","D. $6\\vec{i} + 4\\vec{j}$"],"answer":1,"explain":"由场强与电势的微分关系 $\\vec{E} = -\\nabla U$，得 $E_x = -\\frac{\\partial U}{\\partial x} = -6x$，$E_y = -\\frac{\\partial U}{\\partial y} = 4$。代入点 $(1, 2)$ 得 $\\vec{E} = -6\\vec{i} + 4\\vec{j}$。"},
+          {"id":"qz_ph_01_x8","q":"将一点电荷 $q = 2\\times 10^{-6}\\text{ C}$ 在静电场中从 $A$ 点（$U_A = 100\\text{ V}$）沿任意曲线移动到 $B$ 点（$U_B = -50\\text{ V}$），电场力所做的功为：","options":["A. $-3\\times 10^{-4}\\text{ J}$","B. $1\\times 10^{-4}\\text{ J}$","C. $3\\times 10^{-4}\\text{ J}$","D. $-1\\times 10^{-4}\\text{ J}$"],"answer":2,"explain":"静电场是保守场，电场力做功与路径无关：$W_{AB} = q(U_A - U_B) = 2\\times 10^{-6}\\times [100 - (-50)] = 3\\times 10^{-4}\\text{ J}$。"}
+        ]
             },
             {
               id: 'ph_02',
@@ -1659,7 +1758,16 @@ $$E'_{\text{极化}} = \frac{\sigma'}{\varepsilon_0}\ (\text{注意无 }\varepsi
                   answer: 1,
                   explain: '接地意味着电势 $U_1 = 0$，绝不是电荷为 0！外球 $+Q$ 在内球处产生正电势 $\\frac{Q}{4\\pi\\varepsilon_0 R_2}$，故内球必须从大地吸来负电荷 $q\' = -\\frac{R_1}{R_2}Q$ 才能抵消使 $U_1 = 0$！'
                 }
-              ]
+              ,
+          {"id":"qz_ph_02_x1","q":"关于处于静电平衡状态的导体，下列说法错误的是：","options":["A. 导体内部处处电场强度为零","B. 整个导体是一个等势体，导体表面是等势面","C. 导体内部没有净电荷（无空腔内带电体时，电荷只分布在导体外表面）","D. 导体外表面附近场强大小 $E = \\frac{\\sigma}{2\\varepsilon_0}$，方向垂直于表面"],"answer":3,"explain":"导体内部场强为零，在导体表面取扁平圆柱高斯面可得外表面附近场强为 $E = \\frac{\\sigma}{\\varepsilon_0}$，而非 $\\frac{\\sigma}{2\\varepsilon_0}$，故 D 项错误。"},
+          {"id":"qz_ph_02_x2","q":"一半径为 $R_1$ 的导体球带电量为 $q$，外面套一半径为 $R_2$ 的同心薄导体球壳（$R_2 > R_1$）。若将外球壳接地，达到静电平衡时，外球壳内表面和外表面的带电量分别为：","options":["A. $-q$ 和 $+q$","B. $-q$ 和 $0$","C. $0$ 和 $-q$","D. $+q$ 和 $-q$"],"answer":1,"explain":"由高斯定理，外球壳内表面必感应出电荷 $-q$；外球壳接地后电势为零，$U(R_2) = \\frac{q - q + q_{\\text{外}}}{4\\pi\\varepsilon_0 R_2} = 0$，故外表面带电量 $q_{\\text{外}} = 0$。"},
+          {"id":"qz_ph_02_x3","q":"一半径为 $R_1$ 的导体球外面套一半径为 $R_2$ 的同心薄导体球壳（$R_2 > R_1$），外球壳带电量为 $Q$。若将内球通过细导线接地（导线与外球壳绝缘），则内球上的带电量 $q$ 为：","options":["A. $0$","B. $-Q$","C. $-\\frac{R_1}{R_2}Q$","D. $-\\frac{R_2}{R_1}Q$"],"answer":2,"explain":"内球接地电势为零，由电势叠加原理得 $U_1 = \\frac{q}{4\\pi\\varepsilon_0 R_1} + \\frac{Q}{4\\pi\\varepsilon_0 R_2} = 0$，解得 $q = -\\frac{R_1}{R_2}Q$。"},
+          {"id":"qz_ph_02_x4","q":"半径为 $R_1$ 的导体球带电 $q_1$，外面同心放置半径为 $R_2$ 的薄导体球壳带电 $q_2$。若用导线将内球与外球壳连接起来，达到静电平衡后，内球与外球壳的带电量分别为：","options":["A. $0$ 和 $q_1 + q_2$","B. $q_1$ 和 $q_2$","C. $\\frac{R_1}{R_1+R_2}(q_1+q_2)$ 和 $\\frac{R_2}{R_1+R_2}(q_1+q_2)$","D. $\\frac{q_1+q_2}{2}$ 和 $\\frac{q_1+q_2}{2}$"],"answer":0,"explain":"导线将内球与外球壳连成一个整体导体，静电平衡时电荷只能分布在导体的最外表面，故内球带电量为 $0$，全部电荷 $q_1 + q_2$ 均分布在外球壳外表面。"},
+          {"id":"qz_ph_02_x5","q":"一平行板电容器极板面积为 $S$，带电量为 $\\pm Q$，极板间充满相对介电常数为 $\\varepsilon_r$ 的各向同性均匀电介质（忽略边缘效应），则介质中电位移矢量大小 $D$ 和极化电荷面密度大小 $\\sigma'$ 分别为：","options":["A. $D = \\frac{Q}{S}$，$\\sigma' = \\left(1 - \\frac{1}{\\varepsilon_r}\\right)\\frac{Q}{S}$","B. $D = \\frac{Q}{\\varepsilon_r S}$，$\\sigma' = \\frac{Q}{\\varepsilon_r S}$","C. $D = \\frac{\\varepsilon_r Q}{S}$，$\\sigma' = (\\varepsilon_r - 1)\\frac{Q}{S}$","D. $D = \\frac{Q}{S}$，$\\sigma' = \\frac{Q}{\\varepsilon_r S}$"],"answer":0,"explain":"由电介质中的高斯定理得 $D = \\sigma_0 = \\frac{Q}{S}$；又 $E = \\frac{D}{\\varepsilon_0\\varepsilon_r}$，极化强度 $P = \\varepsilon_0(\\varepsilon_r - 1)E = \\left(1 - \\frac{1}{\\varepsilon_r}\\right)\\frac{Q}{S} = \\sigma'$。"},
+          {"id":"qz_ph_02_x6","q":"一空气平行板电容器充电后与电源断开，保持极板电荷量 $Q$ 不变。若在两极板间充满相对介电常数为 $\\varepsilon_r$（$\\varepsilon_r > 1$）的均匀电介质，则电容 $C$、板间电势差 $U$ 及静电能 $W$ 的变化情况为：","options":["A. $C$ 增大为 $\\varepsilon_r$ 倍，$U$ 不变，$W$ 增大为 $\\varepsilon_r$ 倍","B. $C$ 增大为 $\\varepsilon_r$ 倍，$U$ 减小为 $\\frac{1}{\\varepsilon_r}$，$W$ 减小为 $\\frac{1}{\\varepsilon_r}$","C. $C$ 减小为 $\\frac{1}{\\varepsilon_r}$，$U$ 增大为 $\\varepsilon_r$ 倍，$W$ 增大为 $\\varepsilon_r$ 倍","D. $C$ 增大为 $\\varepsilon_r$ 倍，$U$ 减小为 $\\frac{1}{\\varepsilon_r}$，$W$ 不变"],"answer":1,"explain":"充满介质后 $C' = \\varepsilon_r C$；因与电源断开 $Q$ 不变，故 $U' = \\frac{Q}{C'} = \\frac{U}{\\varepsilon_r}$，$W' = \\frac{Q^2}{2C'} = \\frac{W}{\\varepsilon_r}$。"},
+          {"id":"qz_ph_02_x7","q":"平行板电容器极板面积为 $S$，间距为 $d$。在两极板间平行于极板平分塞入两层厚度均为 $\\frac{d}{2}$ 的均匀电介质，相对介电常数分别为 $\\varepsilon_{r1}$ 和 $\\varepsilon_{r2}$，则该电容器的电容为：","options":["A. $\\frac{\\varepsilon_0 S}{2d}(\\varepsilon_{r1} + \\varepsilon_{r2})$","B. $\\frac{2\\varepsilon_0 S}{d}\\frac{\\varepsilon_{r1}\\varepsilon_{r2}}{\\varepsilon_{r1} + \\varepsilon_{r2}}$","C. $\\frac{\\varepsilon_0 S}{d}\\frac{\\varepsilon_{r1}\\varepsilon_{r2}}{\\varepsilon_{r1} + \\varepsilon_{r2}}$","D. $\\frac{\\varepsilon_0 S}{d}(\\varepsilon_{r1} + \\varepsilon_{r2})$"],"answer":1,"explain":"等效为两电容器串联：$C_1 = \\frac{\\varepsilon_0\\varepsilon_{r1}S}{d/2} = \\frac{2\\varepsilon_0\\varepsilon_{r1}S}{d}$，$C_2 = \\frac{2\\varepsilon_0\\varepsilon_{r2}S}{d}$，总电容 $C = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{2\\varepsilon_0 S}{d}\\frac{\\varepsilon_{r1}\\varepsilon_{r2}}{\\varepsilon_{r1} + \\varepsilon_{r2}}$。"},
+          {"id":"qz_ph_02_x8","q":"真空中一半径为 $R$、带电量为 $Q$ 的孤立导体球，其静电场的静电能 $W_e$ 为：","options":["A. $\\frac{Q^2}{4\\pi\\varepsilon_0 R}$","B. $\\frac{Q^2}{8\\pi\\varepsilon_0 R}$","C. $\\frac{Q^2}{2\\pi\\varepsilon_0 R}$","D. $\\frac{Q^2}{16\\pi\\varepsilon_0 R}$"],"answer":1,"explain":"孤立导体球电容 $C = 4\\pi\\varepsilon_0 R$，其静电能 $W_e = \\frac{Q^2}{2C} = \\frac{Q^2}{8\\pi\\varepsilon_0 R}$（也可由能量密度 $w_e = \\frac{1}{2}\\varepsilon_0 E^2$ 在 $r \\ge R$ 区域积分得到）。"}
+        ]
             }
           ]
         },
@@ -1702,7 +1810,16 @@ $$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{1}{2}\mu H^2 = \frac{B^2}{2\mu}$$
                   answer: 1,
                   explain: '由安培环路定理，$\\oint_L \\vec{B}\\cdot d\\vec{l} = \\mu_0(I_1+I_2)$ 仅取决于环路内电流；但环路上某一点的磁感应强度 $\\vec{B}$ 是空间所有电流（含外部 $I_3$）共同叠加产生的！'
                 }
-              ]
+              ,
+          {"id":"qz_ph_03_x1","q":"真空中一载流导线由两段沿径向的半无限长直导线和一段半径为 $R$、圆心角为 $\\pi$ 的半圆弧导线平滑连接而成，通有电流 $I$，则圆心 $O$ 处的磁感应强度大小为：","options":["A. $\\frac{\\mu_0 I}{2R}$","B. $\\frac{\\mu_0 I}{4R}$","C. $\\frac{\\mu_0 I}{2\\pi R}$","D. $\\frac{\\mu_0 I}{4\\pi R}$"],"answer":1,"explain":"两段径向直导线的延长线均过圆心 $O$，$d\\vec{l}\\times\\vec{r} = 0$，对 $O$ 点磁场无贡献；半圆弧在圆心处产生的磁感应强度为 $B = \\frac{\\pi}{2\\pi}\\cdot\\frac{\\mu_0 I}{2R} = \\frac{\\mu_0 I}{4R}$。"},
+          {"id":"qz_ph_03_x2","q":"两根平行放置的无限长直导线相距 $2d$，通有大小相等、方向相反的电流 $I$，则两导线连线中点处的磁感应强度大小为：","options":["A. $0$","B. $\\frac{\\mu_0 I}{2\\pi d}$","C. $\\frac{\\mu_0 I}{\\pi d}$","D. $\\frac{\\mu_0 I}{4\\pi d}$"],"answer":2,"explain":"由右手螺旋定则，两反向电流在连线中点处激发的磁场方向相同，单根导线产生 $B_1 = \\frac{\\mu_0 I}{2\\pi d}$，叠加得 $B = 2B_1 = \\frac{\\mu_0 I}{\\pi d}$。"},
+          {"id":"qz_ph_03_x3","q":"一半径为 $R$ 的无限长均匀载流圆柱形直导体，通有总电流 $I$，电流均匀分布在横截面上。则在距轴线 $r$（$r < R$）处的磁感应强度大小为：","options":["A. $\\frac{\\mu_0 I}{2\\pi r}$","B. $\\frac{\\mu_0 I r}{2\\pi R^2}$","C. $\\frac{\\mu_0 I r^2}{2\\pi R^3}$","D. $0$"],"answer":1,"explain":"取半径为 $r$ 的同心圆环，由安培环路定理得 $B\\cdot 2\\pi r = \\mu_0 I\\frac{\\pi r^2}{\\pi R^2}$，解得 $B = \\frac{\\mu_0 I r}{2\\pi R^2}$。"},
+          {"id":"qz_ph_03_x4","q":"一无限长同轴电缆由半径为 $R_1$ 的圆柱导体芯和半径为 $R_2$（$R_2 > R_1$）的薄导体圆筒外壳组成，内外导体通有大小均为 $I$、方向相反的恒定电流。则空间磁感应强度 $B$ 不为零的区域是：","options":["A. 仅在 $R_1 < r < R_2$ 区域","B. 在 $r < R_2$ 的区域（含 $0 < r < R_1$ 和 $R_1 < r < R_2$）","C. 在 $r > R_2$ 的区域","D. 在整个空间处处不为零"],"answer":1,"explain":"由安培环路定理，在 $r > R_2$ 处环路包围净电流为 $I - I = 0$，故 $B = 0$；而在 $0 < r < R_1$（$B = \\frac{\\mu_0 I r}{2\\pi R_1^2}$）及 $R_1 < r < R_2$（$B = \\frac{\\mu_0 I}{2\\pi r}$）区域内 $B \\neq 0$。"},
+          {"id":"qz_ph_03_x5","q":"一质量为 $m$、电荷量为 $q$ 的带电粒子以速度 $\\vec{v}$ 垂直射入磁感应强度为 $\\vec{B}$ 的匀强磁场中做匀速圆周运动，其回旋周期 $T$ 与轨道半径 $R$ 分别为：","options":["A. $T = \\frac{2\\pi m}{qB}$，$R = \\frac{mv}{qB}$","B. $T = \\frac{2\\pi mv}{qB}$，$R = \\frac{mv^2}{qB}$","C. $T = \\frac{\\pi m}{qB}$，$R = \\frac{mv}{qB}$","D. $T = \\frac{2\\pi m}{qB}$，$R = \\frac{qB}{mv}$"],"answer":0,"explain":"洛伦兹力提供向心力 $qvB = \\frac{mv^2}{R}$，得 $R = \\frac{mv}{qB}$，周期 $T = \\frac{2\\pi R}{v} = \\frac{2\\pi m}{qB}$（与速率无关）。"},
+          {"id":"qz_ph_03_x6","q":"一面积为 $S$、匝数为 $N$、通有电流 $I$ 的平面载流线圈放在磁感应强度为 $B$ 的匀强磁场中，当线圈平面与磁场方向平行时，线圈所受磁力矩的大小为：","options":["A. $0$","B. $N I S B$","C. $\\frac{1}{2} N I S B$","D. $N I S B \\cos 45^\\circ$"],"answer":1,"explain":"磁力矩 $\\vec{M} = \\vec{p}_m \\times \\vec{B}$，磁矩 $\\vec{p}_m$ 垂直于线圈平面且大小为 $NIS$。当线圈平面与 $\\vec{B}$ 平行时，$\\vec{p}_m \\perp \\vec{B}$，故 $M = NISB\\sin 90^\\circ = NISB$。"},
+          {"id":"qz_ph_03_x7","q":"一宽为 $b$、厚为 $d$ 的矩形截面载流导体板置于垂直板面的匀强磁场 $B$ 中，当沿板长方向通有电流 $I$ 时，测得板上下两侧霍尔电势差为 $U_H$，则该导体的载流子浓度 $n$ 为（元电荷为 $e$）：","options":["A. $\\frac{I B}{e d U_H}$","B. $\\frac{I B}{e b U_H}$","C. $\\frac{I B d}{e U_H}$","D. $\\frac{I B b}{e U_H}$"],"answer":0,"explain":"由霍尔电压公式 $U_H = \\frac{1}{ne}\\frac{IB}{d}$（$d$ 为沿磁场方向的厚度），直接解得载流子浓度 $n = \\frac{IB}{edU_H}$。"},
+          {"id":"qz_ph_03_x8","q":"一真空长直螺线管，长度为 $l$，横截面积为 $S$，单位长度匝数为 $n$，通有电流 $I$（忽略边缘效应），则螺线管内储存的磁场能量 $W_m$ 为：","options":["A. $\\frac{1}{2}\\mu_0 n^2 I^2 S l$","B. $\\mu_0 n^2 I^2 S l$","C. $\\frac{1}{2}\\mu_0 n I^2 S l$","D. $\\frac{1}{2\\mu_0} n^2 I^2 S l$"],"answer":0,"explain":"管内 $B = \\mu_0 n I$，磁场能量密度 $w_m = \\frac{B^2}{2\\mu_0} = \\frac{1}{2}\\mu_0 n^2 I^2$，总能量 $W_m = w_m S l = \\frac{1}{2}\\mu_0 n^2 I^2 S l$（亦等于 $\\frac{1}{2}LI^2$）。"}
+        ]
             }
           ]
         },
@@ -1753,7 +1870,16 @@ $$I_d = \varepsilon_0\varepsilon_r S \frac{dE}{dt} = C\frac{dU}{dt}$$`,
                   answer: 2,
                   explain: '用三角形面积秒杀法！连圆心 $O$ 与 $A,B$ 成闭合三角形 $OAB$，底边 $AB = 2\\sqrt{R^2-d^2}$、高 $d$，面积 $S_{\\triangle OAB} = d\\sqrt{R^2-d^2}$，径向边电动势为 0，故 $|\\varepsilon_{AB}| = S_{\\triangle OAB}\\cdot k = kd\\sqrt{R^2-d^2}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ph_04_x1","q":"一匝数为 $N$、总电阻为 $R$ 的闭合线圈，在时间 $\\Delta t$ 内穿过每匝线圈的磁通量由 $\\Phi_1$ 均匀变化到 $\\Phi_2$，则此过程中流过线圈任一横截面的感应电荷量大小为：","options":["A. $\\frac{|\\Phi_2 - \\Phi_1|}{R}$","B. $\\frac{N|\\Phi_2 - \\Phi_1|}{R}$","C. $\\frac{N|\\Phi_2 - \\Phi_1|}{R \\Delta t}$","D. $\\frac{N(\\Phi_2 + \\Phi_1)}{2R}$"],"answer":1,"explain":"由法拉第电磁感应定律，感应电流 $I = \\frac{|\\mathcal{E}|}{R} = \\frac{N}{R}\\left|\\frac{d\\Phi}{dt}\\right|$，对时间积分得感应电荷量 $q = \\int I\\,dt = \\frac{N|\\Phi_2 - \\Phi_1|}{R}$。"},
+          {"id":"qz_ph_04_x2","q":"一根长为 $L$ 的金属细棒在磁感应强度为 $B$ 的匀强磁场中，绕其一端 $O$ 在垂直于磁场的平面内以角速度 $\\omega$ 匀速转动，则棒两端的动生电动势大小为：","options":["A. $B \\omega L^2$","B. $\\frac{1}{2} B \\omega L^2$","C. $\\frac{1}{4} B \\omega L^2$","D. $\\frac{1}{2} B \\omega L$"],"answer":1,"explain":"距转轴 $r$ 处线元 $dr$ 的线速度为 $v = \\omega r$，动生电动势 $\\mathcal{E} = \\int_0^L (\\vec{v}\\times\\vec{B})\\cdot d\\vec{r} = \\int_0^L \\omega r B\\,dr = \\frac{1}{2}B\\omega L^2$。"},
+          {"id":"qz_ph_04_x3","q":"在半径为 $R$ 的无限长圆柱形区域内有垂直纸面向里的匀强磁场，其磁感应强度随时间均匀增大，$\\frac{dB}{dt} = k > 0$。则在距圆柱轴线 $r$（$r > R$）处的感生电场强度 $E_i$ 大小为：","options":["A. $\\frac{1}{2} k r$","B. $\\frac{k R^2}{2r}$","C. $\\frac{k R^2}{r}$","D. $0$"],"answer":1,"explain":"取半径为 $r$（$r > R$）的同心圆环，由 $\\oint \\vec{E}_i\\cdot d\\vec{l} = -\\frac{d\\Phi_m}{dt}$ 得 $E_i\\cdot 2\\pi r = \\pi R^2 \\frac{dB}{dt} = \\pi R^2 k$，解得 $E_i = \\frac{k R^2}{2r}$。"},
+          {"id":"qz_ph_04_x4","q":"在半径为 $R$ 的圆柱形匀强磁场区域内，$\\frac{dB}{dt} = k > 0$，方向垂直纸面向里。一根长为 $L = R$ 的直金属棒 $AB$ 垂直于磁场放置，其两端 $A$、$B$ 均位于圆柱磁场的边界圆周上，则金属棒 $AB$ 中的感生电动势大小为：","options":["A. $\\frac{\\sqrt{3}}{4} k R^2$","B. $\\frac{\\sqrt{3}}{2} k R^2$","C. $\\frac{1}{2} k R^2$","D. $\\frac{\\pi}{6} k R^2$"],"answer":0,"explain":"利用三角形面积法：连接圆心 $O$ 与 $A$、$B$，因 $\\vec{E}_i$ 沿切向，沿半径 $OA$、$OB$ 的积分为零，故 $|\\mathcal{E}_{AB}| = S_{\\triangle OAB}\\frac{dB}{dt}$。由于 $OA=OB=AB=R$，$\\triangle OAB$ 为正三角形，$S_{\\triangle OAB} = \\frac{\\sqrt{3}}{4}R^2$，得 $|\\mathcal{E}_{AB}| = \\frac{\\sqrt{3}}{4}kR^2$。"},
+          {"id":"qz_ph_04_x5","q":"一自感系数为 $L = 0.2\\text{ H}$ 的线圈，当其中电流在 $0.05\\text{ s}$ 内由 $4\\text{ A}$ 均匀减小到 $1\\text{ A}$ 时，线圈中产生的自感电动势大小为：","options":["A. $4\\text{ V}$","B. $12\\text{ V}$","C. $16\\text{ V}$","D. $20\\text{ V}$"],"answer":1,"explain":"由自感电动势公式 $|\\mathcal{E}_L| = L\\left|\\frac{\\Delta I}{\\Delta t}\\right| = 0.2 \\times \\frac{4 - 1}{0.05} = 12\\text{ V}$。"},
+          {"id":"qz_ph_04_x6","q":"两个无漏磁的共轴线圈，自感系数分别为 $L_1$ 和 $L_2$，则两线圈之间的最大互感系数 $M$ 为：","options":["A. $L_1 + L_2$","B. $\\frac{L_1 + L_2}{2}$","C. $\\sqrt{L_1 L_2}$","D. $\\frac{L_1 L_2}{L_1 + L_2}$"],"answer":2,"explain":"互感系数满足 $M = k\\sqrt{L_1 L_2}$（$k \\le 1$ 为耦合系数），无漏磁时 $k = 1$，故最大互感系数为 $M = \\sqrt{L_1 L_2}$。"},
+          {"id":"qz_ph_04_x7","q":"一真空圆形平行板电容器在充电过程中，极板间电场强度 $E$ 随时间均匀增大。关于极板间的位移电流 $I_d$，下列说法正确的是：","options":["A. 位移电流是由自由电荷定向移动形成的，会产生焦耳热","B. 位移电流大小 $I_d = \\varepsilon_0 \\frac{d\\Phi_e}{dt}$，等于外电路中的传导电流 $I_c$","C. 位移电流不能在周围空间激发磁场","D. 当电容器充满电、电压恒定时，位移电流达到最大值"],"answer":1,"explain":"位移电流本质是变化的电场，不产生焦耳热，但与传导电流一样能激发磁场；其大小 $I_d = \\frac{d\\Phi_D}{dt} = \\varepsilon_0\\frac{d\\Phi_e}{dt} = \\frac{dq}{dt} = I_c$，电压恒定时 $I_d = 0$。"},
+          {"id":"qz_ph_04_x8","q":"麦克斯韦引入位移电流假设后，将安培环路定理推广为 $\\oint_L \\vec{H} \\cdot d\\vec{l} = I + \\iint_S \\frac{\\partial \\vec{D}}{\\partial t} \\cdot d\\vec{S}$。这直接表明：","options":["A. 变化的磁场可以激发涡旋电场","B. 变化的电场可以激发磁场","C. 磁感线是无头无尾的闭合曲线","D. 静电场是有源无旋场"],"answer":1,"explain":"全电流安培环路定理中位移电流密度项 $\\frac{\\partial \\vec{D}}{\\partial t}$ 是磁场 $\\vec{H}$ 的激发源之一，表明变化的电场可以激发磁场。"}
+        ]
             }
           ]
         },
@@ -1797,7 +1923,16 @@ $$m = \gamma m_0, \qquad E_k = (\gamma - 1)m_0 c^2, \qquad E^2 = (pc)^2 + (m_0 c
                   answer: 1,
                   explain: '总动量为 0，故合成粒子静止；由总能量守恒 $M_0 c^2 = 2\\gamma m_0 c^2$。因为 $v=0.6c \\Rightarrow \\gamma = 1/0.8 = 1.25$，得 $M_0 = 2\\times 1.25 m_0 = 2.5 m_0$（动能转化为静质量！）。'
                 }
-              ]
+              ,
+          {"id":"qz_ph_05_x1","q":"设惯性系 $S'$ 相对 $S$ 系沿 $x$ 轴正方向以速率 $v$ 匀速运动，令 $\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}$，根据洛伦兹变换，$S'$ 系的时间坐标 $t'$ 与 $S$ 系中 $(x, t)$ 的关系为：","options":["A. $t' = \\gamma\\left(t - \\frac{v}{c^2}x\\right)$","B. $t' = \\gamma\\left(t + \\frac{v}{c^2}x\\right)$","C. $t' = \\frac{1}{\\gamma}\\left(t - \\frac{v}{c^2}x\\right)$","D. $t' = t$"],"answer":0,"explain":"洛伦兹正变换为 $x' = \\gamma(x - vt)$、$t' = \\gamma\\left(t - \\frac{v}{c^2}x\\right)$；逆变换才是将 $-v$ 换为 $+v$。"},
+          {"id":"qz_ph_05_x2","q":"在 $S$ 系中，相距 $\\Delta x = 600\\text{ m}$ 的两处同时发生两个事件（$\\Delta t = 0$）。在相对 $S$ 系沿 $x$ 轴正方向以 $v = 0.6c$ 运动的 $S'$ 系中测得这两事件的时间间隔 $|\\Delta t'|$ 为（取 $c = 3\\times 10^8\\text{ m/s}$）：","options":["A. $0$","B. $1.2\\times 10^{-6}\\text{ s}$","C. $1.5\\times 10^{-6}\\text{ s}$","D. $2.0\\times 10^{-6}\\text{ s}$"],"answer":2,"explain":"因 $v = 0.6c$，得 $\\gamma = \\frac{1}{\\sqrt{1-0.36}} = 1.25$。由 $\\Delta t' = \\gamma\\left(\\Delta t - \\frac{v}{c^2}\\Delta x\\right)$，代入 $\\Delta t = 0$ 得 $|\\Delta t'| = 1.25 \\times \\frac{0.6}{3\\times 10^8}\\times 600 = 1.5\\times 10^{-6}\\text{ s}$。"},
+          {"id":"qz_ph_05_x3","q":"某不稳定粒子在自身静止参考系中的平均寿命为 $\\tau_0 = 2.0\\times 10^{-6}\\text{ s}$。当该粒子在实验室中以 $v = 0.8c$ 高速运动时，实验室观察者测得它的平均寿命 $\\tau$ 为：","options":["A. $1.2\\times 10^{-6}\\text{ s}$","B. $2.0\\times 10^{-6}\\text{ s}$","C. $3.33\\times 10^{-6}\\text{ s}$","D. $4.0\\times 10^{-6}\\text{ s}$"],"answer":2,"explain":"粒子自身静止系中的寿命 $\\tau_0$ 为固有时间，由时间膨胀公式 $\\tau = \\frac{\\tau_0}{\\sqrt{1 - v^2/c^2}} = \\frac{2.0\\times 10^{-6}}{0.6} \\approx 3.33\\times 10^{-6}\\text{ s}$。"},
+          {"id":"qz_ph_05_x4","q":"一艘宇宙飞船的固有长度为 $100\\text{ m}$，当它以速率 $v$ 沿自身长度方向飞过地球时，地球上的观察者测得其长度为 $60\\text{ m}$，则飞船的飞行速率 $v$ 为：","options":["A. $0.6c$","B. $0.8c$","C. $0.36c$","D. $0.64c$"],"answer":1,"explain":"由长度收缩公式 $L = L_0\\sqrt{1 - v^2/c^2}$，得 $\\sqrt{1 - v^2/c^2} = \\frac{60}{100} = 0.6$，解得 $v = 0.8c$。"},
+          {"id":"qz_ph_05_x5","q":"一根固有长度为 $L_0$ 的细杆静止在 $S'$ 系中，与 $x'$ 轴的夹角为 $\\theta' = 45^\\circ$。当 $S'$ 系相对 $S$ 系沿 $x$ 轴正方向以速率 $v = 0.6c$ 运动时，在 $S$ 系中测得该杆与 $x$ 轴夹角 $\\theta$ 满足 $\\tan\\theta =$","options":["A. $0.8$","B. $1.0$","C. $1.25$","D. $1.6$"],"answer":2,"explain":"沿运动方向收缩而垂直方向不变：$L_x = L_x'\\sqrt{1-v^2/c^2} = 0.8 L_x'$，$L_y = L_y'$，故 $\\tan\\theta = \\frac{L_y}{L_x} = \\frac{\\tan 45^\\circ}{0.8} = 1.25$。"},
+          {"id":"qz_ph_05_x6","q":"两艘飞船 $A$、$B$ 在实验室参考系中沿同一直线相向而行，速率均为 $0.8c$，则飞船 $A$ 上的宇航员测得飞船 $B$ 接近自己的相对速率为：","options":["A. $1.6c$","B. $c$","C. $\\frac{40}{41}c$","D. $\\frac{16}{17}c$"],"answer":2,"explain":"由相对论速度合成公式，相对速率 $u = \\frac{0.8c + 0.8c}{1 + (0.8c)(0.8c)/c^2} = \\frac{1.6c}{1.64} = \\frac{40}{41}c$。"},
+          {"id":"qz_ph_05_x7","q":"一静止质量为 $m_0$ 的粒子，若其相对论动能 $E_k$ 恰好等于其静止能量 $m_0 c^2$，则该粒子的运动速率 $v$ 为：","options":["A. $0.5c$","B. $\\frac{\\sqrt{2}}{2}c$","C. $\\frac{\\sqrt{3}}{2}c$","D. $0.8c$"],"answer":2,"explain":"相对论动能 $E_k = (\\gamma - 1)m_0 c^2 = m_0 c^2$，得 $\\gamma = 2$，即 $\\sqrt{1 - v^2/c^2} = \\frac{1}{2}$，解得 $v = \\frac{\\sqrt{3}}{2}c$。"},
+          {"id":"qz_ph_05_x8","q":"已知一相对论粒子的总能量为 $E$，动量大小为 $p$，静止质量为 $m_0$，则它们之间满足的普适关系是：","options":["A. $E = pc$","B. $E^2 = p^2 c^2 + m_0^2 c^4$","C. $E = \\frac{p^2}{2m_0} + m_0 c^2$","D. $E^2 = p^2 c^2 - m_0^2 c^4$"],"answer":1,"explain":"由 $E = \\gamma m_0 c^2$ 和 $p = \\gamma m_0 v$ 消去 $v$ 可得相对论能量-动量关系 $E^2 = p^2 c^2 + m_0^2 c^4$（光子 $m_0 = 0$ 时退化为 $E = pc$）。"}
+        ]
             }
           ]
         },
@@ -1835,7 +1970,16 @@ $$r_n = n^2 r_1, \qquad v_n \propto \frac{1}{n}, \qquad E_n = -\frac{13.6}{n^2}\
                   answer: 3,
                   explain: '由 $\\Delta\\lambda = \\lambda_C(1-\\cos\\theta)$，当 $\\theta = 180^\\circ$（背散射）时，波长改变量最大（$2\\lambda_C$），光子损失能量最多，故反冲电子获得最大动能！'
                 }
-              ]
+              ,
+          {"id":"qz_ph_06_x1","q":"关于绝对黑体的热辐射规律，当黑体的热力学温度 $T$ 升高为原来的 $2$ 倍时，其总辐出度 $M(T)$ 和单色辐出度峰值对应的波长 $\\lambda_m$ 的变化情况为：","options":["A. $M(T)$ 变为原来的 $4$ 倍，$\\lambda_m$ 变为原来的 $2$ 倍","B. $M(T)$ 变为原来的 $16$ 倍，$\\lambda_m$ 变为原来的 $\\frac{1}{2}$","C. $M(T)$ 变为原来的 $8$ 倍，$\\lambda_m$ 变为原来的 $\\frac{1}{2}$","D. $M(T)$ 变为原来的 $16$ 倍，$\\lambda_m$ 变为原来的 $2$ 倍"],"answer":1,"explain":"由斯特藩-玻尔兹曼定律 $M(T) = \\sigma T^4$，$T$ 加倍时 $M(T)$ 变为 $2^4 = 16$ 倍；由维恩位移定律 $\\lambda_m T = b$，$\\lambda_m$ 变为原来的 $\\frac{1}{2}$。"},
+          {"id":"qz_ph_06_x2","q":"用频率为 $\\nu$ 的单色光照射某金属表面产生光电效应，已知该金属的红限频率为 $\\nu_0$（$\\nu > \\nu_0$），普朗克常量为 $h$，元电荷为 $e$，则遏止电压（截止电压）$U_a$ 为：","options":["A. $\\frac{h\\nu}{e}$","B. $\\frac{h(\\nu - \\nu_0)}{e}$","C. $\\frac{h(\\nu + \\nu_0)}{e}$","D. $h(\\nu - \\nu_0)$"],"answer":1,"explain":"由爱因斯坦光电效应方程 $e U_a = E_{km} = h\\nu - A = h(\\nu - \\nu_0)$，解得 $U_a = \\frac{h(\\nu - \\nu_0)}{e}$。"},
+          {"id":"qz_ph_06_x3","q":"在康普顿散射实验中，当 X 射线经自由电子散射且散射角 $\\theta = 90^\\circ$ 时，散射光的波长改变量 $\\Delta\\lambda$ 为（$\\lambda_C = \\frac{h}{m_e c}$ 为电子康普顿波长）：","options":["A. $0$","B. $0.5\\lambda_C$","C. $\\lambda_C$","D. $2\\lambda_C$"],"answer":2,"explain":"由康普顿散射公式 $\\Delta\\lambda = \\lambda_C(1 - \\cos\\theta)$，代入 $\\theta = 90^\\circ$ 得 $\\Delta\\lambda = \\lambda_C(1 - 0) = \\lambda_C$。"},
+          {"id":"qz_ph_06_x4","q":"初速度为零的电子（质量 $m$，电荷量大小 $e$）经电势差为 $U$ 的静电场加速后（忽略相对论效应），其德布罗意波长 $\\lambda$ 为：","options":["A. $\\frac{h}{\\sqrt{2meU}}$","B. $\\frac{h}{2meU}$","C. $\\frac{h}{\\sqrt{meU}}$","D. $\\frac{\\sqrt{2meU}}{h}$"],"answer":0,"explain":"电子动能 $E_k = eU = \\frac{p^2}{2m}$，得动量 $p = \\sqrt{2meU}$，故德布罗意波长 $\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2meU}}$。"},
+          {"id":"qz_ph_06_x5","q":"关于海森堡不确定关系中微观粒子的位置不确定量 $\\Delta x$ 与动量不确定量 $\\Delta p_x$，下列说法正确的是：","options":["A. 提高测量仪器精度后，可以同时精确测定粒子的位置和动量","B. 满足 $\\Delta x \\cdot \\Delta p_x \\ge \\frac{\\hbar}{2}$，这是微观粒子波粒二象性的必然结果","C. 若粒子位置完全确定（$\\Delta x = 0$），则其动量也完全确定（$\\Delta p_x = 0$）","D. 不确定关系仅适用于电子，不适用于质子和中子"],"answer":1,"explain":"不确定关系 $\\Delta x\\cdot\\Delta p_x \\ge \\frac{\\hbar}{2}$ 是微观粒子波粒二象性的内禀属性，与仪器精度无关，对所有微观粒子均适用。"},
+          {"id":"qz_ph_06_x6","q":"已知氢原子基态能量 $E_1 = -13.6\\text{ eV}$。当氢原子从 $n = 3$ 激发态跃迁到 $n = 2$ 激发态时，辐射光子的能量约为：","options":["A. $1.89\\text{ eV}$","B. $3.40\\text{ eV}$","C. $10.2\\text{ eV}$","D. $12.1\\text{ eV}$"],"answer":0,"explain":"氢原子能级 $E_n = \\frac{E_1}{n^2}$，故 $E_3 = -1.51\\text{ eV}$，$E_2 = -3.40\\text{ eV}$，辐射光子能量 $h\\nu = E_3 - E_2 = 1.89\\text{ eV}$。"},
+          {"id":"qz_ph_06_x7","q":"根据玻尔氢原子理论，氢原子中电子处于第 $n$ 条定态轨道时，其轨道角动量 $L_n$ 与轨道半径 $r_n$（第一玻尔半径为 $r_1$）分别满足：","options":["A. $L_n = n\\hbar$，$r_n = n r_1$","B. $L_n = n\\hbar$，$r_n = n^2 r_1$","C. $L_n = n^2\\hbar$，$r_n = n^2 r_1$","D. $L_n = \\frac{\\hbar}{n}$，$r_n = \\frac{r_1}{n^2}$"],"answer":1,"explain":"玻尔角动量量子化条件为 $L_n = n\\hbar$（$n = 1, 2, 3, \\cdots$），由此导出定态轨道半径为 $r_n = n^2 r_1$。"},
+          {"id":"qz_ph_06_x8","q":"一群处于 $n = 4$ 激发态的氢原子向低能级跃迁时，最多可以辐射出多少种不同频率的光谱线？其中属于巴耳末系（跃迁到 $n = 2$）的有几种？","options":["A. $6$ 种，$2$ 种","B. $6$ 种，$3$ 种","C. $4$ 种，$2$ 种","D. $3$ 种，$1$ 种"],"answer":0,"explain":"总谱线数为 $C_4^2 = \\frac{4\\times 3}{2} = 6$ 种；其中跃迁到 $n = 2$ 能级（巴耳末系）的只有 $4\\to 2$ 和 $3\\to 2$ 共 $2$ 种。"}
+        ]
             },
             {
               id: 'ph_07',
@@ -1866,7 +2010,16 @@ $$\text{壳层最大容量：}\quad 2n^2$$`,
                   answer: 2,
                   explain: '由泡利不相容原理，主量子数为 $n$ 的壳层最多容纳 $2n^2$ 个电子；代入 $n=4$ 得 $2 \\times 4^2 = 32$ 个。'
                 }
-              ]
+              ,
+          {"id":"qz_ph_07_x1","q":"关于描述微观粒子状态的波函数 $\\psi(\\vec{r}, t)$，下列说法正确的是：","options":["A. $\\psi(\\vec{r}, t)$ 本身直接表示粒子在某处出现的概率密度","B. $|\\psi(\\vec{r}, t)|^2$ 表示 $t$ 时刻粒子在 $\\vec{r}$ 处单位体积内出现的概率密度","C. 波函数的归一化条件为 $\\iiint_{\\text{全空间}} \\psi(\\vec{r}, t)\\, dV = 1$","D. 波函数在空间中可以出现多值或发散"],"answer":1,"explain":"按玻恩统计解释，概率密度为 $|\\psi(\\vec{r}, t)|^2$，归一化条件为 $\\iiint |\\psi|^2 dV = 1$，且波函数必须满足单值、有限、连续三个标准条件。"},
+          {"id":"qz_ph_07_x2","q":"质量为 $m$、总能量为 $E$ 的微观粒子在势能函数 $V(x)$ 中运动，其一维定态薛定谔方程为：","options":["A. $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + V(x)\\psi = E\\psi$","B. $\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + V(x)\\psi = E\\psi$","C. $-\\frac{\\hbar^2}{2m}\\frac{d\\psi}{dx} + V(x)\\psi = E\\psi$","D. $i\\hbar\\frac{d\\psi}{dx} = E\\psi$"],"answer":0,"explain":"一维定态薛定谔方程标准形式为 $-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi}{dx^2} + V(x)\\psi = E\\psi$（或写作 $\\frac{d^2\\psi}{dx^2} + \\frac{2m}{\\hbar^2}[E - V(x)]\\psi = 0$）。"},
+          {"id":"qz_ph_07_x3","q":"质量为 $m$ 的粒子被限制在宽度为 $a$（$0 \\le x \\le a$）的一维无限深势阱中运动，其能量本征值 $E_n$（$n = 1, 2, 3, \\cdots$）为：","options":["A. $E_n = \\frac{n^2 \\pi^2 \\hbar^2}{2m a^2} = \\frac{n^2 h^2}{8m a^2}$","B. $E_n = \\frac{n \\pi^2 \\hbar^2}{2m a^2}$","C. $E_n = \\frac{n^2 h^2}{2m a^2}$","D. $E_n = \\frac{h^2}{8m a^2 n^2}$"],"answer":0,"explain":"由边界条件 $\\psi(0) = \\psi(a) = 0$ 得 $k a = n\\pi$，代入 $E = \\frac{\\hbar^2 k^2}{2m}$ 即得 $E_n = \\frac{n^2\\pi^2\\hbar^2}{2ma^2} = \\frac{n^2 h^2}{8ma^2}$。"},
+          {"id":"qz_ph_07_x4","q":"宽度为 $a$（$0 \\le x \\le a$）的一维无限深势阱中，粒子的归一化定态波函数为 $\\psi_n(x) = \\sqrt{\\frac{2}{a}}\\sin\\left(\\frac{n\\pi x}{a}\\right)$。当粒子处于第一激发态（$n = 2$）时，在势阱内出现概率密度最大的位置是：","options":["A. $x = \\frac{a}{2}$","B. $x = \\frac{a}{4}$ 和 $x = \\frac{3a}{4}$","C. $x = 0$ 和 $x = a$","D. $x = \\frac{a}{3}$ 和 $x = \\frac{2a}{3}$"],"answer":1,"explain":"当 $n = 2$ 时，概率密度 $|\\psi_2(x)|^2 = \\frac{2}{a}\\sin^2\\left(\\frac{2\\pi x}{a}\\right)$，在 $\\frac{2\\pi x}{a} = \\frac{\\pi}{2}, \\frac{3\\pi}{2}$ 即 $x = \\frac{a}{4}, \\frac{3a}{4}$ 处取最大值（在 $x = \\frac{a}{2}$ 处为零）。"},
+          {"id":"qz_ph_07_x5","q":"粒子在宽度为 $a$（$0 \\le x \\le a$）的一维无限深势阱中处于基态（$n = 1$），则在区间 $\\left[0, \\frac{a}{4}\\right]$ 内发现粒子的概率 $P$ 为：","options":["A. $\\frac{1}{4}$","B. $\\frac{1}{4} - \\frac{1}{2\\pi}$","C. $\\frac{1}{4} + \\frac{1}{2\\pi}$","D. $\\frac{1}{2} - \\frac{1}{\\pi}$"],"answer":1,"explain":"积分得 $P = \\int_0^{a/4} \\frac{2}{a}\\sin^2\\left(\\frac{\\pi x}{a}\\right)dx = \\int_0^{a/4} \\frac{1}{a}\\left[1 - \\cos\\left(\\frac{2\\pi x}{a}\\right)\\right]dx = \\left[\\frac{x}{a} - \\frac{1}{2\\pi}\\sin\\left(\\frac{2\\pi x}{a}\\right)\\right]_0^{a/4} = \\frac{1}{4} - \\frac{1}{2\\pi}$。"},
+          {"id":"qz_ph_07_x6","q":"描述氢原子中电子量子态的四个量子数 $(n, l, m_l, m_s)$，下列哪一组取值是物理上允许的？","options":["A. $(2, 2, 0, +\\frac{1}{2})$","B. $(3, 1, -2, -\\frac{1}{2})$","C. $(3, 2, -1, +\\frac{1}{2})$","D. $(2, 1, 0, +1)$"],"answer":2,"explain":"量子数取值规则为 $n = 1, 2, \\cdots$，$l = 0, 1, \\cdots, n-1$，$m_l = 0, \\pm 1, \\cdots, \\pm l$，$m_s = \\pm\\frac{1}{2}$。仅 C 项满足全部规则。"},
+          {"id":"qz_ph_07_x7","q":"氢原子中电子处于角量子数 $l = 2$ 的状态时，其轨道角动量的大小 $L$ 以及在外磁场方向（$z$ 轴）上分量 $L_z$ 的可能取值个数分别为：","options":["A. $L = 2\\hbar$，$5$ 个","B. $L = \\sqrt{6}\\hbar$，$5$ 个","C. $L = \\sqrt{6}\\hbar$，$3$ 个","D. $L = \\sqrt{2}\\hbar$，$5$ 个"],"answer":1,"explain":"轨道角动量大小 $L = \\sqrt{l(l+1)}\\hbar = \\sqrt{2\\times 3}\\hbar = \\sqrt{6}\\hbar$；$L_z = m_l\\hbar$，空间量子化取向共有 $2l + 1 = 5$ 个。"},
+          {"id":"qz_ph_07_x8","q":"根据泡利不相容原理，原子中主量子数为 $n$ 的主壳层最多可容纳的电子数为：","options":["A. $n^2$","B. $2n^2$","C. $2(2n+1)$","D. $2n$"],"answer":1,"explain":"主壳层 $n$ 包含 $l = 0, 1, \\cdots, n-1$ 各支壳层，每个 $(n, l, m_l)$ 状态可容纳自旋相反的 $2$ 个电子，总数 $\\sum_{l=0}^{n-1} 2(2l+1) = 2n^2$。"}
+        ]
             }
           ]
         }
@@ -1909,7 +2062,16 @@ $$\overline{A\cdot B} = \overline{A}+\overline{B}, \qquad A+\overline{A}B = A+B,
                   answer: 0,
                   explain: '求对偶函数 $F_d$ 只需互换 $\\cdot \\leftrightarrow +$ 和 $0 \\leftrightarrow 1$，**原变量与反变量保持不变**，且注意保持原运算优先级加括号，得 $F_d = A(\\overline{B}+C)$！'
                 }
-              ]
+              ,
+          {"id":"qz_dl_01_x1","q":"十进制数 $(29.625)_{10}$ 转换为十六进制数应为（ ）。","options":["A. $(1B.A)_{16}$","B. $(1D.A)_{16}$","C. $(1D.5)_{16}$","D. $(1E.A)_{16}$"],"answer":1,"explain":"整数部分 $29 = 1 \\times 16 + 13 = (1D)_{16}$；小数部分 $0.625 \\times 16 = 10 = (A)_{16}$，合并得 $(1D.A)_{16}$。"},
+          {"id":"qz_dl_01_x2","q":"4 位自然二进制数 $(1011)_2$ 对应的典型格雷码（Gray Code）为（ ）。","options":["A. 1101","B. 1010","C. 1110","D. 0110"],"answer":2,"explain":"由转换公式 $G_3 = B_3 = 1$，$G_2 = B_3 \\oplus B_2 = 1$，$G_1 = B_2 \\oplus B_1 = 1$，$G_0 = B_1 \\oplus B_0 = 0$，得格雷码 1110。"},
+          {"id":"qz_dl_01_x3","q":"十进制数 $(58)_{10}$ 对应的余 3 码（Excess-3 Code）是（ ）。","options":["A. 1000 1011","B. 0101 1000","C. 1000 1010","D. 0111 1011"],"answer":0,"explain":"余 3 码由 8421 BCD 码每位加 $(0011)_2$ 得到：$5+3=8=(1000)_2$，$8+3=11=(1011)_2$，结果为 1000 1011。"},
+          {"id":"qz_dl_01_x4","q":"在 8 位字长（含 1 位符号位）的二进制补码系统中，十进制数 $-45$ 的补码是（ ）。","options":["A. 10101101","B. 11010010","C. 11010100","D. 11010011"],"answer":3,"explain":"$+45 = (00101101)_2$，按位取反得反码 $11010010$，末位加 1 得补码 $11010011$（验算 $-128+64+16+2+1=-45$）。"},
+          {"id":"qz_dl_01_x5","q":"逻辑函数 $F = AB + \\overline{A}C + BC + BCD$ 的最简与或式为（ ）。","options":["A. $AB + BC$","B. $AB + \\overline{A}C$","C. $\\overline{A}C + BC$","D. $AB + \\overline{A}C + BC$"],"answer":1,"explain":"由吸收律 $BC + BCD = BC$，再由冗余项定理 $AB + \\overline{A}C + BC = AB + \\overline{A}C$。"},
+          {"id":"qz_dl_01_x6","q":"已知逻辑函数 $F = A(\\overline{B} + C) + \\overline{D}E$，应用反演规则求其反函数 $\\overline{F}$，结果正确的是（ ）。","options":["A. $\\overline{A} + B\\overline{C} + D + \\overline{E}$","B. $(\\overline{A} + B + \\overline{C})(D + \\overline{E})$","C. $(\\overline{A} + B\\overline{C})(D + \\overline{E})$","D. $(A + \\overline{B}C)(\\overline{D} + E)$"],"answer":2,"explain":"反演规则将与/或互换、原变量与反变量互换并保持原有优先级，得 $\\overline{F} = (\\overline{A} + B\\overline{C})(D + \\overline{E})$。"},
+          {"id":"qz_dl_01_x7","q":"已知逻辑函数 $F = A\\overline{B} + C(\\overline{D} + E) + 0$，其对偶式 $F'$ 为（ ）。","options":["A. $(A + \\overline{B})(C + \\overline{D}E)$","B. $(\\overline{A} + B)(\\overline{C} + D\\overline{E})$","C. $(A + \\overline{B})C + \\overline{D}E + 1$","D. $A + \\overline{B} + C\\overline{D}E$"],"answer":0,"explain":"对偶规则将与/或互换、$0$ 与 $1$ 互换，变量及反号不变且保持优先级：$F' = (A+\\overline{B})(C+\\overline{D}E)\\cdot 1 = (A+\\overline{B})(C+\\overline{D}E)$。"},
+          {"id":"qz_dl_01_x8","q":"下列关于异或（$\\oplus$）和同或（$\\odot$）运算的等式中，错误的是（ ）。","options":["A. $A \\oplus 1 = \\overline{A}$","B. $A \\oplus B = \\overline{A \\odot B}$","C. $A \\oplus B \\oplus C = A \\odot B \\odot C$","D. $A \\oplus B \\oplus C \\oplus D = A \\odot B \\odot C \\odot D$"],"answer":3,"explain":"奇数个变量的异或与同或相等，偶数个变量的异或与同或互反，故 4 变量时 $A\\oplus B\\oplus C\\oplus D = \\overline{A\\odot B\\odot C\\odot D}$，D 错误。"}
+        ]
             },
             {
               id: 'dl_02',
@@ -1947,7 +2109,16 @@ $$\text{圈 0 得 } \overline{F} = Q_1 + Q_2 + \dots \implies F_{\text{与或非
                   answer: 1,
                   explain: '圈 0 直接得 $\\overline{F}$ 的最简与或式，整体取反一次用摩根定律展开就是 $F$ 的最简或与式（2021 真题一.2 10 分标答套路）！'
                 }
-              ]
+              ,
+          {"id":"qz_dl_02_x1","q":"已知三变量逻辑函数 $F(A,B,C) = \\sum m(1, 2, 5, 7)$，则其标准最大项之积表达式为（ ）。","options":["A. $\\prod M(1, 2, 5, 7)$","B. $\\prod M(0, 3, 4, 6)$","C. $\\sum M(0, 3, 4, 6)$","D. $\\prod m(0, 3, 4, 6)$"],"answer":1,"explain":"三变量最小项编号全集为 $0\\sim 7$，最大项编号与最小项编号互补，故 $F = \\prod M(0, 3, 4, 6)$。"},
+          {"id":"qz_dl_02_x2","q":"关于 $n$ 变量逻辑函数的全部最小项 $m_0, m_1, \\dots, m_{2^n-1}$，下列说法错误的是（ ）。","options":["A. 全部最小项之和恒为 1","B. 任意两个不同最小项之积恒为 0","C. 若两个最小项相邻，则它们恰有两个变量取值不同","D. 每个最小项仅在对应的一组变量取值下为 1"],"answer":2,"explain":"逻辑相邻的两个最小项仅有一个变量不同（一个为原变量、一个为反变量），其余 $n-1$ 个变量完全相同，故 C 错误。"},
+          {"id":"qz_dl_02_x3","q":"四变量逻辑函数 $F(A,B,C,D) = \\sum m(0, 2, 5, 7, 8, 10, 13, 15)$ 的最简与或式为（ ）。","options":["A. $AC + \\overline{A}\\overline{C}$","B. $\\overline{B}D + B\\overline{D}$","C. $AB + \\overline{C}\\overline{D}$","D. $BD + \\overline{B}\\overline{D}$"],"answer":3,"explain":"卡诺图中 $m_0, m_2, m_8, m_{10}$ 合并为 $\\overline{B}\\overline{D}$；$m_5, m_7, m_{13}, m_{15}$ 合并为 $BD$，故 $F = BD + \\overline{B}\\overline{D}$。"},
+          {"id":"qz_dl_02_x4","q":"含无关项的逻辑函数 $F(A,B,C,D) = \\sum m(1, 3, 7, 11, 15) + \\sum d(2, 5, 9, 13)$ 的最简与或式为（ ）。","options":["A. $D$","B. $CD + \\overline{A}D$","C. $CD + \\overline{A}\\overline{B}$","D. $C + D$"],"answer":0,"explain":"将无关项 $d_5, d_9, d_{13}$ 视作 1，可与全部最小项 $m_1, m_3, m_7, m_{11}, m_{15}$ 组成包含全部奇数格的 8 格大圈，直接化简得 $F = D$。"},
+          {"id":"qz_dl_02_x5","q":"利用卡诺图求逻辑函数 $F(A,B,C,D)$ 的最简或与式时，标准做法是（ ）。","options":["A. 圈卡诺图中的 1，直接写出或项相与","B. 圈卡诺图中的 0 得到 $\\overline{F}$ 的最简与或式，再对其求反","C. 圈卡诺图中的 0 得到 $F$ 的最简与或式，再对其求对偶式","D. 将所有 0 对应的最小项直接相加"],"answer":1,"explain":"圈 0 格写出 $\\overline{F}$ 的最简与或式，再应用摩根定律对 $\\overline{F}$ 取反即可直接得到 $F$ 的最简或与式。"},
+          {"id":"qz_dl_02_x6","q":"将最简与或式 $F = A\\overline{B} + \\overline{C}D$ 变换为纯“与非-与非”形式，正确表达式是（ ）。","options":["A. $\\overline{\\overline{A\\overline{B}} + \\overline{\\overline{C}D}}$","B. $\\overline{(A+\\overline{B})(\\overline{C}+D)}$","C. $\\overline{\\overline{A\\overline{B}} \\cdot \\overline{\\overline{C}D}}$","D. $\\overline{\\overline{A}B \\cdot C\\overline{D}}$"],"answer":2,"explain":"对与或式取两次非并展开内层非号：$F = \\overline{\\overline{A\\overline{B} + \\overline{C}D}} = \\overline{\\overline{A\\overline{B}} \\cdot \\overline{\\overline{C}D}}$。"},
+          {"id":"qz_dl_02_x7","q":"逻辑函数 $F(A,B,C) = \\sum m(0, 1, 2, 4, 6)$ 的最简“与或非”表达式为（ ）。","options":["A. $\\overline{AC + BC}$","B. $\\overline{\\overline{A}\\overline{B} + \\overline{C}}$","C. $\\overline{AB + BC}$","D. $\\overline{\\overline{A}C + \\overline{B}C}$"],"answer":0,"explain":"函数 0 格为 $m_3, m_5, m_7$，圈 0 得 $\\overline{F} = AC + BC$，两边取非即得与或非形式 $F = \\overline{AC + BC}$。"},
+          {"id":"qz_dl_02_x8","q":"下列关于卡诺图化简与无关项（任意项）的说法，正确的是（ ）。","options":["A. 卡诺图中所有无关项都必须被画入包围圈中","B. 只要逻辑函数含有无关项，其最简与或式就一定是唯一的","C. 构成包围圈的最小项在图上必须呈直线排列，不能跨边界首尾相邻","D. 每个包围圈包含的 1 与无关项总数须为 $2^k$ 个，且至少包含一个尚未被覆盖的 1"],"answer":3,"explain":"无关项按需取 1 或 0 以扩大包围圈，无需全部圈入，且包围圈必须包含至少一个未被覆盖的 1 格，不能出现全由无关项组成的冗余圈。"}
+        ]
             }
           ]
         },
@@ -1989,7 +2160,16 @@ $$F_{A<B} = S_{A<B} + S_{A=B}\overline{A}B$$`,
                   answer: 1,
                   explain: '$2^{n-1}$ 选 1 MUX 可实现任意 $n$ 变量函数：4 选 1 MUX 两个地址端接 2 个变量，数据端 $D_0\\sim D_3$ 接第 3 个变量的 $\\{0, 1, C, \\overline{C}\\}$，最多实现 3 变量任意函数！'
                 }
-              ]
+              ,
+          {"id":"qz_dl_03_x1","q":"3 线-8 线译码器 74LS138 处于正常译码状态时，三个使能端 $S_1, \\overline{S_{2A}}, \\overline{S_{2B}}$ 的电平必须满足（ ）。","options":["A. $S_1=0, \\overline{S_{2A}}=1, \\overline{S_{2B}}=1$","B. $S_1=1, \\overline{S_{2A}}=0, \\overline{S_{2B}}=0$","C. $S_1=1, \\overline{S_{2A}}=1, \\overline{S_{2B}}=1$","D. $S_1=0, \\overline{S_{2A}}=0, \\overline{S_{2B}}=0$"],"answer":1,"explain":"74LS138 的 $S_1$ 高电平有效，$\\overline{S_{2A}}$ 和 $\\overline{S_{2B}}$ 低电平有效，三者同时有效即 $(1, 0, 0)$ 时才正常译码。"},
+          {"id":"qz_dl_03_x2","q":"用一片使能有效的 74LS138（地址端 $A_2A_1A_0 = ABC$，输出 $\\overline{Y_i} = \\overline{m_i}$）配合一个 4 输入与非门，若与非门输入接 $\\overline{Y_1}, \\overline{Y_2}, \\overline{Y_4}, \\overline{Y_7}$，则输出 $F$ 实现的函数为（ ）。","options":["A. $\\sum m(0, 3, 5, 6)$","B. $\\prod M(1, 2, 4, 7)$","C. $\\sum m(1, 2, 4, 7)$","D. $\\sum m(3, 5, 6, 7)$"],"answer":2,"explain":"由摩根定律 $F = \\overline{\\overline{Y_1}\\cdot\\overline{Y_2}\\cdot\\overline{Y_4}\\cdot\\overline{Y_7}} = \\overline{\\overline{m_1}\\overline{m_2}\\overline{m_4}\\overline{m_7}} = m_1+m_2+m_4+m_7 = \\sum m(1,2,4,7)$，即 1 位全加器本位和 $A\\oplus B\\oplus C$。"},
+          {"id":"qz_dl_03_x3","q":"用两片 74LS138 级联扩展为 4 线-16 线译码器（输入为 $A_3A_2A_1A_0$），在不增加额外门电路时，最高位 $A_3$ 应如何连接（ ）。","options":["A. $A_3$ 接低位片的 $\\overline{S_{2A}}$ 且接高位片的 $S_1$","B. $A_3$ 同时接两片的 $S_1$","C. $A_3$ 同时接两片的 $\\overline{S_{2A}}$","D. $A_3$ 接低位片的 $\\overline{Y_7}$"],"answer":0,"explain":"将 $A_3$ 接低 8 位译码器的低有效使能端 $\\overline{S_{2A}}$、高 8 位译码器的高有效使能端 $S_1$，其余使能端接有效电平，可实现 $A_3=0$ 选低片、$A_3=1$ 选高片。"},
+          {"id":"qz_dl_03_x4","q":"用 4 选 1 数据选择器（地址端 $A_1A_0 = AB$）降维实现 $F(A,B,C) = \\sum m(1, 2, 4, 5, 6)$，则数据输入端 $D_0, D_1, D_2, D_3$ 依次应接（ ）。","options":["A. $\\overline{C}, C, 1, C$","B. $C, \\overline{C}, 0, \\overline{C}$","C. $1, \\overline{C}, C, 0$","D. $C, \\overline{C}, 1, \\overline{C}$"],"answer":3,"explain":"按 $AB$ 分组：$00$ 对应 $m_1 \\Rightarrow D_0=C$；$01$ 对应 $m_2 \\Rightarrow D_1=\\overline{C}$；$10$ 对应 $m_4,m_5 \\Rightarrow D_2=1$；$11$ 对应 $m_6 \\Rightarrow D_3=\\overline{C}$。"},
+          {"id":"qz_dl_03_x5","q":"用 8 选 1 数据选择器 74LS151（地址端 $A_2A_1A_0 = ABC$）实现 $F(A,B,C,D) = \\sum m(0, 3, 5, 6, 7, 10, 12, 14)$，则 $D_2$ 和 $D_6$ 端分别应接（ ）。","options":["A. $D_2=D,\\ D_6=\\overline{D}$","B. $D_2=\\overline{D},\\ D_6=D$","C. $D_2=1,\\ D_6=0$","D. $D_2=D,\\ D_6=1$"],"answer":0,"explain":"$D_2$ 对应 $ABC=010$（$m_4=0, m_5=1$），故 $D_2=D$；$D_6$ 对应 $ABC=110$（$m_{12}=1, m_{13}=0$），故 $D_6=\\overline{D}$。"},
+          {"id":"qz_dl_03_x6","q":"1 位二进制全减器中，被减数为 $A$、减数为 $B$、来自低位的借位为 $B_{i-1}$，则向高位的借位输出 $B_i$ 表达式为（ ）。","options":["A. $AB + AB_{i-1} + BB_{i-1}$","B. $\\overline{A}B + \\overline{A}B_{i-1} + BB_{i-1}$","C. $A\\overline{B} + A\\overline{B_{i-1}} + \\overline{B}\\overline{B_{i-1}}$","D. $A \\oplus B \\oplus B_{i-1}$"],"answer":1,"explain":"当 $A < B + B_{i-1}$ 时产生借位，对应 $(A,B,B_{i-1}) \\in \\{001, 010, 011, 111\\}$，化简得 $B_i = \\overline{A}B + \\overline{A}B_{i-1} + BB_{i-1}$。"},
+          {"id":"qz_dl_03_x7","q":"两片 4 位数值比较器 74LS85 级联构成 8 位比较器时，低位片自身的级联输入端 $(I_{A>B}, I_{A=B}, I_{A<B})$ 应接为（ ）。","options":["A. $(1, 0, 0)$","B. $(0, 0, 1)$","C. $(0, 1, 0)$","D. $(0, 0, 0)$"],"answer":2,"explain":"低位片之下没有更低位，默认更低位相等，因此级联输入端必须接 $(I_{A>B}, I_{A=B}, I_{A<B}) = (0, 1, 0)$。"},
+          {"id":"qz_dl_03_x8","q":"组合逻辑函数 $F = A\\overline{B} + BC$ 在 $A=C=1$ 且 $B$ 跳变时可能产生静态 1 冒险（0 型冒险），为消除该冒险应增加的冗余项是（ ）。","options":["A. $\\overline{A}\\overline{C}$","B. $AB$","C. $\\overline{B}C$","D. $AC$"],"answer":3,"explain":"增加冗余项 $AC$ 后 $F = A\\overline{B} + BC + AC$，当 $A=C=1$ 时 $AC=1$ 将输出钳位在高电平，从而消除 $B$ 跳变引起的冒险。"}
+        ]
             },
             {
               id: 'dl_04',
@@ -2022,7 +2202,16 @@ $$F_{A<B} = S_{A<B} + S_{A=B}\overline{A}B$$`,
                   answer: 1,
                   explain: '$1+1+1 = (11)_2$，即本位和 $S = 1\\oplus 1\\oplus 1 = 1$，进位 $C_{\\text{out}} = 1$。'
                 }
-              ]
+              ,
+          {"id":"qz_dl_04_x1","q":"利用单颗 8 位全加器（输入 $X, Y, C_{in}$）和控制信号 $M$ 实现补码加减复用（$M=0$ 做 $A+B$，$M=1$ 做 $A-B$），固定 $X=A$，则 $Y_i$ 与 $C_{in}$ 应接（ ）。","options":["A. $Y_i = B_i \\odot M,\\ C_{in} = M$","B. $Y_i = B_i \\oplus M,\\ C_{in} = M$","C. $Y_i = B_i \\oplus M,\\ C_{in} = \\overline{M}$","D. $Y_i = B_i \\cdot M,\\ C_{in} = M$"],"answer":1,"explain":"补码减法 $[A-B]_{\\text{补}} = [A]_{\\text{补}} + \\overline{B} + 1$。当 $M=1$ 时 $B_i \\oplus 1 = \\overline{B_i}$ 且 $C_{in}=1$；当 $M=0$ 时 $B_i \\oplus 0 = B_i$ 且 $C_{in}=0$。"},
+          {"id":"qz_dl_04_x2","q":"在 8 位补码加减法 ALU 中，设最高位（第 7 位）进位为 $C_7$，次高位（第 6 位）向符号位的进位为 $C_6$，则有符号数溢出标志 $V$ 的逻辑表达式为（ ）。","options":["A. $V = C_7 \\oplus C_6$","B. $V = C_7 \\cdot C_6$","C. $V = C_7 + C_6$","D. $V = C_7 \\odot C_6$"],"answer":0,"explain":"补码运算发生溢出当且仅当符号位进位与数值最高位进位不一致，即 $V = C_7 \\oplus C_6$。"},
+          {"id":"qz_dl_04_x3","q":"在 8 位补码加法器中，设进入全加器的两操作数符号位为 $X_7, Y_7$，和的符号位为 $S_7$，则发生溢出的充要条件是（ ）。","options":["A. $V = X_7 \\oplus Y_7 \\oplus S_7$","B. $V = X_7 Y_7 S_7 + \\overline{X_7}\\overline{Y_7}\\overline{S_7}$","C. $V = X_7 Y_7 \\overline{S_7} + \\overline{X_7}\\overline{Y_7} S_7$","D. $V = X_7 \\overline{Y_7} + \\overline{X_7} Y_7$"],"answer":2,"explain":"同号相加得异号即为溢出：两正数相加得负（$\\overline{X_7}\\overline{Y_7}S_7$）或两负数相加得正（$X_7 Y_7 \\overline{S_7}$）。"},
+          {"id":"qz_dl_04_x4","q":"在 8 位补码 ALU 中执行 $(+90)_{10} + (+60)_{10}$ 时，8 位和输出 $S$、最高位进位 $C_7$ 与溢出标志 $V$ 分别为（ ）。","options":["A. $S=10010110,\\ C_7=1,\\ V=0$","B. $S=10010110,\\ C_7=0,\\ V=0$","C. $S=00010110,\\ C_7=1,\\ V=1$","D. $S=10010110,\\ C_7=0,\\ V=1$"],"answer":3,"explain":"$01011010 + 00111100 = 10010110$，次高位进位 $C_6=1$，最高位进位 $C_7=0$，故 $V = C_7 \\oplus C_6 = 1$（正溢出，超出 $+127$）。"},
+          {"id":"qz_dl_04_x5","q":"采用 $A + \\overline{B} + 1$ 执行 8 位减法 $A - B$，若 $A = (00001010)_2$，$B = (00001100)_2$，则全加器输出和 $S$ 与最高位进位 $C_7$ 分别为（ ）。","options":["A. $S=11111110,\\ C_7=0$","B. $S=11111110,\\ C_7=1$","C. $S=11111101,\\ C_7=0$","D. $S=00000010,\\ C_7=1$"],"answer":0,"explain":"$\\overline{B}+1 = 11110100$，$00001010 + 11110100 = 11111110$（$-2$ 的补码），无向更高位进位故 $C_7=0$（减法中 $C_7=0$ 表示产生借位）。"},
+          {"id":"qz_dl_04_x6","q":"在单颗 8 位全加器（输入 $X, Y, C_{in}$）复用的补码 ALU 中，固定 $X = A$，若要实现“自减 1”运算（$F = A - 1$），则 $Y$ 和 $C_{in}$ 应分别置为（ ）。","options":["A. $Y = \\text{00H},\\ C_{in} = 1$","B. $Y = \\text{FFH},\\ C_{in} = 0$","C. $Y = \\text{FFH},\\ C_{in} = 1$","D. $Y = \\text{01H},\\ C_{in} = 0$"],"answer":1,"explain":"8 位补码中 $(-1)_{\\text{补}} = (11111111)_2 = \\text{FFH}$，因此 $A - 1 = A + \\text{FFH} + 0$，即 $Y = \\text{FFH},\\ C_{in} = 0$。"},
+          {"id":"qz_dl_04_x7","q":"在 8 位补码加减 ALU 中执行 $0 - (-128)$（即 $A=\\text{00H},\\ B=\\text{80H},\\ M=1$），则输出 $S$ 与溢出标志 $V$ 为（ ）。","options":["A. $S=10000000,\\ V=0$","B. $S=01111111,\\ V=0$","C. $S=10000000,\\ V=1$","D. $S=00000000,\\ V=1$"],"answer":2,"explain":"$00000000 + 01111111 + 1 = 10000000$，此时 $C_6=1,\\ C_7=0$，故 $V = C_7 \\oplus C_6 = 1$（$+128$ 超出 8 位补码范围 $[-128, +127]$）。"},
+          {"id":"qz_dl_04_x8","q":"用两片 4 位超前进位全加器 74LS283 级联构成 8 位全加器时，下列说法正确的是（ ）。","options":["A. 片内与片间均完全无进位延迟","B. 低位片的 $C_4$ 应悬空，高位片的 $C_0$ 接地","C. 74LS283 只能做无符号加法，无法用于补码加减法","D. 片内采用超前进位，片间采用串行（行波）进位"],"answer":3,"explain":"74LS283 内部自带 4 位超前进位逻辑，两片直接将低位 $C_4$ 接高位 $C_0$ 级联时，片内超前、片间串行。"}
+        ]
             }
           ]
         },
@@ -2068,7 +2257,16 @@ $$\text{Moore型：}\quad Z = f(Q^n)\ (\text{晚一拍输出})$$`,
                   answer: 3,
                   explain: 'JK 触发器特性方程 $Q^{n+1} = J\\overline{Q^n} + \\overline{K}Q^n$：00 保持、01 置 0、10 置 1、11 翻转（此时等效于 $T=1$ 的 T 触发器，构成二分频）。'
                 }
-              ]
+              ,
+          {"id":"qz_dl_05_x1","q":"将 JK 触发器分别转换为 T 触发器（输入 $T$）和 D 触发器（输入 $D$），正确的接法依次是（ ）。","options":["A. $J=T, K=\\overline{T}$；$J=K=D$","B. $J=K=T$；$J=D, K=\\overline{D}$","C. $J=T, K=1$；$J=D, K=0$","D. $J=K=\\overline{T}$；$J=\\overline{D}, K=D$"],"answer":1,"explain":"由 $Q^{n+1}=J\\overline{Q^n}+\\overline{K}Q^n$：令 $J=K=T$ 得 $T\\oplus Q^n$（T 触发器）；令 $J=D, K=\\overline{D}$ 得 $Q^{n+1}=D$（D 触发器）。"},
+          {"id":"qz_dl_05_x2","q":"某上升沿触发的 D 触发器带低电平有效异步清零端 $\\overline{R_D}$ 和异步置位端 $\\overline{S_D}$。某时刻 $\\overline{R_D}=0, \\overline{S_D}=1, D=1$ 且尚未到来时钟上升沿，则输出 $Q$ 将（ ）。","options":["A. 立即变为 0","B. 立即变为 1","C. 保持原状态，等待时钟上升沿","D. 进入不确定状态"],"answer":0,"explain":"异步清零端 $\\overline{R_D}$ 优先级高于时钟与数据输入端，$\\overline{R_D}=0$ 时无需等待时钟沿，立即将输出强制清 0。"},
+          {"id":"qz_dl_05_x3","q":"某同步时序电路由两个上升沿 D 触发器组成，驱动方程为 $D_1 = Q_0$，$D_0 = \\overline{Q_1 + Q_0}$。从初态 $Q_1Q_0 = 00$ 出发，其有效状态循环序列为（ ）。","options":["A. $00 \\to 01 \\to 11 \\to 00$","B. $00 \\to 10 \\to 01 \\to 00$","C. $00 \\to 01 \\to 10 \\to 00$","D. $00 \\to 01 \\to 10 \\to 11 \\to 00$"],"answer":2,"explain":"逐态代入：$00 \\to 01$，$01 \\to 10$，$10 \\to 00$；无效态 $11 \\to 10$ 可进入有效循环，故构成可自启动的模 3 计数器。"},
+          {"id":"qz_dl_05_x4","q":"判断一个同步时序电路“能够自启动”的充要条件是（ ）。","options":["A. 所有有效状态都必须按自然二进制递增顺序变化","B. 电路中不存在任何无效状态","C. 至少有一个无效状态在下一个时钟周期回到自身","D. 所有无效状态经有限个时钟周期后都能进入有效状态循环"],"answer":3,"explain":"自启动要求任何无效状态都不会陷入死循环或停留在自身，经有限个时钟脉冲后必能自动落入有效循环。"},
+          {"id":"qz_dl_05_x5","q":"某 3 位同步时序电路有效循环为 $000 \\to 001 \\to 010 \\to 011 \\to 100 \\to 000$，无效状态转移为 $101 \\to 110 \\to 111 \\to 101$，则该电路（ ）。","options":["A. 能自启动，因为没有无效状态停留在自身","B. 不能自启动，因为无效状态形成了独立死循环","C. 能自启动，因为有效状态多于无效状态","D. 无法判断，必须知道触发器类型"],"answer":1,"explain":"三个无效状态构成闭合环 $101 \\to 110 \\to 111 \\to 101$，一旦误入便永远无法返回有效循环，故不能自启动。"},
+          {"id":"qz_dl_05_x6","q":"关于 Moore 型和 Mealy 型有限状态机，下列说法正确的是（ ）。","options":["A. Moore 型输出仅与现态有关，Mealy 型输出与现态和当前输入均有关","B. Mealy 型输出仅与现态有关，Moore 型输出与现态和当前输入均有关","C. 实现同一序列检测功能时，Moore 型所需最少状态数通常少于 Mealy 型","D. Mealy 型电路的输出完全不会受输入信号毛刺的影响"],"answer":0,"explain":"Moore 型 $Z = f(Q)$，Mealy 型 $Z = f(Q, X)$；Mealy 型通常少 1 个状态但输出易受输入异步变化影响。"},
+          {"id":"qz_dl_05_x7","q":"设计检测串行序列“1011”（允许重叠检测）的状态机，采用 Mealy 型和 Moore 型实现时，分别最少需要多少个状态（ ）。","options":["A. Mealy 型 5 个，Moore 型 4 个","B. 两者均只需 4 个","C. Mealy 型 4 个，Moore 型 5 个","D. 两者均需 5 个"],"answer":2,"explain":"检测长度为 $N=4$ 的序列，Mealy 型最少需 $N=4$ 个状态（在末态收到最后一个 1 时立即输出 1）；Moore 型需单独设输出为 1 的状态，最少 $N+1=5$ 个。"},
+          {"id":"qz_dl_05_x8","q":"一个下降沿触发的 JK 触发器初态 $Q=0$，在连续 3 个时钟下降沿瞬间输入 $(J, K)$ 依次为 $(1, 0)$、$(1, 1)$、$(0, 1)$，则这 3 个下降沿后输出 $Q$ 依次为（ ）。","options":["A. $1, 0, 1$","B. $0, 1, 0$","C. $1, 1, 0$","D. $1, 0, 0$"],"answer":3,"explain":"第 1 拍 $(1,0)$ 置 1 得 $Q=1$；第 2 拍 $(1,1)$ 翻转得 $Q=0$；第 3 拍 $(0,1)$ 置 0 得 $Q=0$，依次为 $1, 0, 0$。"}
+        ]
             }
           ]
         },
@@ -2109,7 +2307,16 @@ $$\text{74LS161 进位：}\quad O_C = Q_D Q_C Q_B Q_A T, \qquad f_{\text{out}} =
                   answer: 1,
                   explain: '同步置数模值 $M = 99 - N_0 + 1 = 100 - N_0$，令 $100 - N_0 = 60 \\Rightarrow N_0 = 40$（高位 `0100`，低位 `0000`）！'
                 }
-              ]
+              ,
+          {"id":"qz_dl_06_x1","q":"关于中规模集成计数器 74LS160 和 74LS161，下列说法正确的是（ ）。","options":["A. 两者均为同步清零、异步置数，74LS160 为十六进制，74LS161 为十进制","B. 两者均为异步清零（$\\overline{CR}$）、同步置数（$\\overline{LD}$），74LS160 为十进制，74LS161 为十六进制","C. 74LS160 为异步计数器，74LS161 为同步计数器","D. 两者的进位输出 $RCO$ 仅与计数值有关，与使能端 $ENT$ 无关"],"answer":1,"explain":"74LS160（十进制）与 74LS161（十六进制）均为同步计数器，具备异步清零 $\\overline{CR}$ 和同步置数 $\\overline{LD}$，且 $RCO$ 受 $ENT$ 控制。"},
+          {"id":"qz_dl_06_x2","q":"用一片 74LS161（$ENP=ENT=\\overline{LD}=1$），将 $Q_3$ 和 $Q_1$ 经一个与非门接到异步清零端 $\\overline{CR}$，则该电路构成的是（ ）。","options":["A. 十进制（模 10）计数器","B. 十一进制（模 11）计数器","C. 九进制（模 9）计数器","D. 十二进制（模 12）计数器"],"answer":0,"explain":"$\\overline{CR}=\\overline{Q_3 Q_1}$，计数至 $1010$（10）瞬间异步清零返回 $0000$，$1010$ 为极短过渡态，有效状态为 $0\\sim 9$，共 10 个状态。"},
+          {"id":"qz_dl_06_x3","q":"用一片 74LS161（$\\overline{CR}=ENP=ENT=1$），预置数据 $D_3D_2D_1D_0 = 0011$，将 $Q_3$ 和 $Q_1$ 经与非门接到同步置数端 $\\overline{LD}$，则该电路的模值为（ ）。","options":["A. 模 7","B. 模 9","C. 模 8","D. 模 10"],"answer":2,"explain":"同步置数法下，从 $0011$（3）计至 $1010$（10）时 $\\overline{LD}=0$，下一拍置入 3，状态 $10$ 为有效态，有效状态 $3\\sim 10$ 共 $10-3+1=8$ 个。"},
+          {"id":"qz_dl_06_x4","q":"用一片 74LS161 将进位输出 $RCO$ 经反相器接到同步置数端 $\\overline{LD}$（其余控制端有效），预置数 $D_3D_2D_1D_0 = 0100$，则该电路构成（ ）。","options":["A. 模 11 计数器","B. 模 13 计数器","C. 模 4 计数器","D. 模 12 计数器"],"answer":3,"explain":"计至 $1111$（15）时 $RCO=1 \\Rightarrow \\overline{LD}=0$，下一上升沿置入 $0100$（4），有效状态 $4\\sim 15$ 共 $16-4=12$ 个。"},
+          {"id":"qz_dl_06_x5","q":"用两片 74LS160 级联构成 8421 BCD 码 24 进制计数器（$00\\sim 23$），若采用异步清零法，应译码哪个十进制状态去同时清零两片（ ）。","options":["A. 状态 23（高位 2、低位 3）","B. 状态 24（高位 2、低位 4）","C. 状态 25（高位 2、低位 5）","D. 状态 99（高位 9、低位 9）"],"answer":1,"explain":"异步清零法须译码溢出后的第一个过渡态即 $24$（高位片 $Q_1=1$、低位片 $Q_2=1$），使 $00\\sim 23$ 为有效状态。"},
+          {"id":"qz_dl_06_x6","q":"与异步清零法相比，利用 74LS160/161 同步置数法构成 $N$ 进制计数器的主要优势是（ ）。","options":["A. 避免了过渡态毛刺，工作更可靠且无清零竞争隐患","B. 不需要时钟信号即可完成置数","C. 计数速度比异步清零法快一倍","D. 只能从 0000 开始计数，不能设置非零初态"],"answer":0,"explain":"同步置数在时钟上升沿统一动作，消除了异步清零法的极短过渡态毛刺以及各触发器清零速度差异带来的误清零风险。"},
+          {"id":"qz_dl_06_x7","q":"4 位双向移位寄存器 74LS194 的模式控制端 $S_1S_0$ 分别为 $00, 01, 10, 11$ 时（$\\overline{CR}=1$），工作模式依次是（ ）。","options":["A. 保持、左移、右移、并行置数","B. 清零、右移、左移、保持","C. 保持、右移、左移、并行置数","D. 并行置数、右移、左移、保持"],"answer":2,"explain":"74LS194 功能表：$00$ 保持，$01$ 右移（$D_{SR} \\to Q_0 \\to Q_3$），$10$ 左移（$D_{SL} \\to Q_3 \\to Q_0$），$11$ 并行置数。"},
+          {"id":"qz_dl_06_x8","q":"将 4 位移位寄存器 74LS194 接成右移模式（$S_1S_0=01$），并将 $Q_3$ 经反相器反馈至 $D_{SR}$（$D_{SR}=\\overline{Q_3}$），从 $0000$ 出发构成的是（ ）。","options":["A. 模 4 环形计数器","B. 模 15 移位计数器","C. 模 16 移位计数器","D. 模 8 扭环形计数器"],"answer":3,"explain":"$n$ 位扭环形（Johnson）计数器模值为 $2n$，$n=4$ 时状态按 $0000\\to 1000\\to 1100\\to 1110\\to 1111\\to 0111\\to 0011\\to 0001\\to 0000$ 循环，共 8 态。"}
+        ]
             },
             {
               id: 'dl_07',
@@ -2142,7 +2349,16 @@ $$\text{74LS161 进位：}\quad O_C = Q_D Q_C Q_B Q_A T, \qquad f_{\text{out}} =
                   answer: 1,
                   explain: 'Verilog 黄金铁律：时序逻辑一律用非阻塞赋值 `<=`，组合逻辑一律用阻塞赋值 `=`，且组合 `case` 必加 `default` 防生成锁存器！'
                 }
-              ]
+              ,
+          {"id":"qz_dl_07_x1","q":"在可综合 Verilog HDL 建模规范中，关于阻塞赋值（$=$）与非阻塞赋值（$<=$）的使用原则，最规范的是（ ）。","options":["A. 时序逻辑使用阻塞赋值 $=$，组合逻辑使用非阻塞赋值 $<=$","B. 时序逻辑使用非阻塞赋值 $<=$，组合逻辑使用阻塞赋值 $=$","C. 同一个 always 块中应混合使用阻塞与非阻塞赋值","D. assign 连续赋值语句中必须使用非阻塞赋值 $<=$"],"answer":1,"explain":"行业与考试核心规范：时钟沿触发的时序逻辑用非阻塞赋值 $<=$ 避免仿真竞争，组合逻辑 always @(*) 块用阻塞赋值 $=$。"},
+          {"id":"qz_dl_07_x2","q":"在时钟上升沿触发的 always 块中，若初始 $a=1, b=2$，执行两条非阻塞赋值语句 $a <= b;$ 与 $b <= a;$，则该时钟沿后 $a$ 和 $b$ 的值分别为（ ）。","options":["A. $a=2, b=1$","B. $a=2, b=2$","C. $a=1, b=1$","D. $a=1, b=2$"],"answer":0,"explain":"非阻塞赋值先统一计算右侧表达式的值，在时间步末同时更新左侧变量，因此实现 $a$ 与 $b$ 的值互换，得 $a=2, b=1$。"},
+          {"id":"qz_dl_07_x3","q":"在 Verilog 组合逻辑 always @(*) 块中使用 if-else 或 case 语句时，为避免综合出意外的锁存器（Latch），必须（ ）。","options":["A. 将敏感列表改为 posedge clk","B. 将所有变量声明为 wire 类型","C. 补全 else 与 default 分支，确保所有输出在任意条件下都有明确赋值","D. 将阻塞赋值全部改为非阻塞赋值"],"answer":2,"explain":"组合逻辑若存在未赋值的分支，综合工具会生成锁存器以保持原值，补全所有分支或赋默认值可彻底消除 Latch。"},
+          {"id":"qz_dl_07_x4","q":"Verilog 语句 always @(posedge clk or negedge rst_n) 描述的复位方式是（ ）。","options":["A. 高电平有效的异步复位","B. 低电平有效的同步复位","C. 高电平有效的同步复位","D. 低电平有效的异步复位"],"answer":3,"explain":"敏感列表包含 negedge rst_n 表示复位信号下降沿即可立即触发复位，无需等待时钟沿，属于低电平有效异步复位。"},
+          {"id":"qz_dl_07_x5","q":"用 Verilog 设计一个模 100 计数器（计数范围 $0\\sim 99$），计数器寄存器 cnt 至少需要定义多少位宽（ ）。","options":["A. 6 位（reg [5:0]）","B. 7 位（reg [6:0]）","C. 8 位（reg [7:0]）","D. 100 位（reg [99:0]）"],"answer":1,"explain":"模 $N$ 计数器最少位宽 $W = \\lceil \\log_2 N \\rceil$。因 $2^6=64 < 100 \\le 128=2^7$，故至少需 7 位，即 reg [6:0] cnt。"},
+          {"id":"qz_dl_07_x6","q":"某 Verilog PWM 模块系统时钟为 50 MHz，内部模 1000 计数器 cnt 在 $0\\sim 999$ 循环，输出逻辑为 assign pwm_out = (cnt < 250) ? 1'b1 : 1'b0;，则输出 PWM 的频率和占空比分别为（ ）。","options":["A. 50 kHz，25%","B. 50 kHz，75%","C. 25 kHz，25%","D. 500 kHz，25%"],"answer":0,"explain":"频率 $f = \\frac{50\\text{ MHz}}{1000} = 50\\text{ kHz}$；高电平对应 $0\\sim 249$ 共 250 拍，占空比 $D = \\frac{250}{1000} = 25\\%$。"},
+          {"id":"qz_dl_07_x7","q":"在 Verilog 经典“三段式”状态机编码风格中，三个 always 块依次对应的逻辑类型与功能是（ ）。","options":["A. 三段全部使用组合逻辑 always @(*)","B. 第一段组合判断次态，第二段组合产生输出，第三段不用时钟","C. 第一段时序更新现态，第二段组合判断次态，第三段时序寄存输出","D. 第一段时序产生输出，第二段时序更新现态，第三段组合判断次态"],"answer":2,"explain":"三段式 FSM 标准结构：第一段同步时序更新现态，第二段组合逻辑译码次态，第三段同步时序寄存输出以消除组合毛刺。"},
+          {"id":"qz_dl_07_x8","q":"关于 Verilog 中 wire 与 reg 数据类型的可综合使用规则，下列说法正确的是（ ）。","options":["A. 只要定义为 reg 类型，综合后就一定会生成硬件触发器","B. wire 类型可以在 always 块内使用非阻塞赋值 $<=$","C. 模块的 input 端口在模块内部可以声明为 reg 类型","D. assign 连续赋值左侧必须是 wire，always 块内过程赋值左侧必须是 reg"],"answer":3,"explain":"assign 左侧必须为 wire，always 块内赋值左侧必须为 reg；注意组合逻辑 always @(*) 中声明的 reg 综合后仍是组合逻辑连线，不会生成触发器。"}
+        ]
             }
           ]
         }
@@ -2197,7 +2413,16 @@ $$\text{贝叶斯公式：}\quad P(B_k|A) = \frac{P(B_k)P(A|B_k)}{\sum_{i=1}^n P
                   answer: 0,
                   explain: '全概率 $P(\\text{次}) = 0.6\\times 0.02 + 0.4\\times 0.05 = 0.012 + 0.020 = 0.032$；贝叶斯 $P(\\text{甲}|\\text{次}) = \\frac{0.012}{0.032} = \\frac{3}{8}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ps_01_x1","q":"设随机事件 $A, B$ 满足 $P(A)=0.6, P(B)=0.5, P(AB)=0.3$，则 $P(\\overline{A}\\overline{B})$ 等于（ ）。","options":["A. $0.1$","B. $0.2$","C. $0.3$","D. $0.4$"],"answer":1,"explain":"由德摩根律及加法公式得 $P(\\overline{A}\\overline{B})=P(\\overline{A\\cup B})=1-P(A\\cup B)=1-[P(A)+P(B)-P(AB)]=1-(0.6+0.5-0.3)=0.2$。"},
+          {"id":"qz_ps_01_x2","q":"设事件 $A, B$ 满足 $P(A)>0, P(B)>0$，若 $A$ 与 $B$ 互不相容，则下列结论一定正确的是（ ）。","options":["A. $A$ 与 $B$ 相互独立","B. $P(A|B)=0$","C. $P(\\overline{A}\\overline{B})=P(\\overline{A})P(\\overline{B})$","D. $P(A-B)=P(A)-P(A)P(B)$"],"answer":1,"explain":"互不相容即 $AB=\\emptyset$，故 $P(AB)=0$。由此得 $P(A|B)=\\frac{P(AB)}{P(B)}=0$；又因 $P(A)P(B)>0\\neq 0=P(AB)$，故 $A, B$ 一定不独立，A、C、D 均错。"},
+          {"id":"qz_ps_01_x3","q":"设事件 $A, B$ 相互独立，且 $P(A)=0.4, P(A\\cup B)=0.7$，则 $P(B)$ 等于（ ）。","options":["A. $0.3$","B. $0.4$","C. $0.5$","D. $0.6$"],"answer":2,"explain":"由独立性有 $P(A\\cup B)=P(A)+P(B)-P(A)P(B)$，代入得 $0.7=0.4+0.6P(B)$，解得 $P(B)=0.5$。"},
+          {"id":"qz_ps_01_x4","q":"设 $P(A)=0.5, P(B|A)=0.4, P(A|B)=0.5$，则 $P(A\\cup B)$ 等于（ ）。","options":["A. $0.6$","B. $0.7$","C. $0.8$","D. $0.9$"],"answer":1,"explain":"由乘法公式得 $P(AB)=P(A)P(B|A)=0.5\\times 0.4=0.2$，再由 $P(B)=\\frac{P(AB)}{P(A|B)}=\\frac{0.2}{0.5}=0.4$，故 $P(A\\cup B)=0.5+0.4-0.2=0.7$。"},
+          {"id":"qz_ps_01_x5","q":"某工厂甲、乙两车间产量分别占总产量的 $60\\%$ 和 $40\\%$，次品率分别为 $2\\%$ 和 $5\\%$。现从总产品中任取一件，该产品为次品的概率是（ ）。","options":["A. $0.032$","B. $0.035$","C. $0.028$","D. $0.040$"],"answer":0,"explain":"由全概率公式，所求概率为 $P(D)=0.6\\times 0.02+0.4\\times 0.05=0.012+0.020=0.032$。"},
+          {"id":"qz_ps_01_x6","q":"甲、乙两车间产量分别占总产量的 $60\\%$ 和 $40\\%$，次品率分别为 $2\\%$ 和 $5\\%$。若已知任取的一件产品是次品，则它来自甲车间的概率为（ ）。","options":["A. $\\frac{1}{4}$","B. $\\frac{3}{8}$","C. $\\frac{5}{8}$","D. $\\frac{3}{5}$"],"answer":1,"explain":"由贝叶斯公式得 $P(A_1|D)=\\frac{0.6\\times 0.02}{0.6\\times 0.02+0.4\\times 0.05}=\\frac{0.012}{0.032}=\\frac{3}{8}$。"},
+          {"id":"qz_ps_01_x7","q":"独立重复进行 $4$ 次伯努利试验，每次成功的概率为 $p=\\frac{1}{3}$，则至多成功 $1$ 次的概率为（ ）。","options":["A. $\\frac{8}{27}$","B. $\\frac{16}{81}$","C. $\\frac{16}{27}$","D. $\\frac{19}{27}$"],"answer":2,"explain":"设成功次数为 $X\\sim B(4,\\frac{1}{3})$，则 $P(X\\le 1)=(\\frac{2}{3})^4+\\binom{4}{1}(\\frac{1}{3})(\\frac{2}{3})^3=\\frac{16+32}{81}=\\frac{16}{27}$。"},
+          {"id":"qz_ps_01_x8","q":"进行独立重复伯努利试验，每次成功概率为 $p$（$0<p<1$），则在第 $5$ 次试验时恰好取得第 $2$ 次成功的概率为（ ）。","options":["A. $10p^2(1-p)^3$","B. $4p^2(1-p)^3$","C. $6p^2(1-p)^3$","D. $4p^3(1-p)^2$"],"answer":1,"explain":"负二项分布模型：前 $4$ 次恰好成功 $1$ 次且第 $5$ 次成功，概率为 $\\binom{4}{1}p(1-p)^3\\cdot p=4p^2(1-p)^3$。"}
+        ]
             }
           ]
         },
@@ -2241,7 +2466,16 @@ $$P(X=x_0) = F(x_0) - F(x_0-0)$$`,
                   answer: 0,
                   explain: '指数分布 $E(\\lambda)$ 满足 $P(X>t)=e^{-\\lambda t}$ 且 $E(X)=\\frac{1}{\\lambda}$；代入 $\\lambda=2, t=2$ 得 $P(X>2)=e^{-4}$、$E(X)=\\frac{1}{2}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ps_02_x1","q":"下列函数中，可以作为某一随机变量分布函数 $F(x)$ 的是（ ）。","options":["A. $F(x)=\\frac{1}{2}+\\frac{1}{\\pi}\\arctan x$","B. $F(x)=\\frac{1}{\\pi}\\arctan x$","C. $F(x)=1-e^{-x}\\ (-\\infty<x<+\\infty)$","D. $F(x)=\\begin{cases} 0, & x<0 \\\\ 1+e^{-x}, & x\\ge 0 \\end{cases}$"],"answer":0,"explain":"分布函数须满足单调不减、右连续且 $F(-\\infty)=0, F(+\\infty)=1$。仅有 A 满足所有条件（柯西分布函数）。"},
+          {"id":"qz_ps_02_x2","q":"设连续型随机变量 $X$ 的概率密度为 $f(x)=\\begin{cases} cx^2, & 0\\le x\\le 2 \\\\ 0, & \\text{其他} \\end{cases}$，则常数 $c$ 与 $P(X>1)$ 分别为（ ）。","options":["A. $c=\\frac{3}{8},\\ P(X>1)=\\frac{7}{8}$","B. $c=\\frac{3}{8},\\ P(X>1)=\\frac{1}{8}$","C. $c=\\frac{3}{4},\\ P(X>1)=\\frac{7}{8}$","D. $c=\\frac{1}{8},\\ P(X>1)=\\frac{3}{4}$"],"answer":0,"explain":"由归一性 $\\int_0^2 cx^2\\,dx=\\frac{8}{3}c=1$ 得 $c=\\frac{3}{8}$；$P(X>1)=\\int_1^2 \\frac{3}{8}x^2\\,dx=\\frac{2^3-1^3}{8}=\\frac{7}{8}$。"},
+          {"id":"qz_ps_02_x3","q":"设随机变量 $X\\sim P(\\lambda)$（$\\lambda>0$），且 $P(X=1)=P(X=2)$，则 $P(X=0)$ 等于（ ）。","options":["A. $e^{-1}$","B. $e^{-2}$","C. $2e^{-2}$","D. $e^{-1/2}$"],"answer":1,"explain":"由 $\\lambda e^{-\\lambda}=\\frac{\\lambda^2}{2}e^{-\\lambda}$ 且 $\\lambda>0$ 解得 $\\lambda=2$，故 $P(X=0)=e^{-\\lambda}=e^{-2}$。"},
+          {"id":"qz_ps_02_x4","q":"设随机变量 $X\\sim U(0,5)$，则一元二次方程 $t^2+Xt+1=0$ 有实根的概率为（ ）。","options":["A. $0.4$","B. $0.5$","C. $0.6$","D. $0.8$"],"answer":2,"explain":"方程有实根等价于 $\\Delta=X^2-4\\ge 0$，在 $X\\in(0,5)$ 上即 $X\\ge 2$，故 $P(X\\ge 2)=\\frac{5-2}{5-0}=0.6$。"},
+          {"id":"qz_ps_02_x5","q":"设某元件寿命 $X$（小时）服从参数为 $\\lambda>0$ 的指数分布，已知 $P(X>100)=e^{-1}$，则 $P(X>300\\mid X>200)$ 等于（ ）。","options":["A. $e^{-3}$","B. $e^{-2}$","C. $e^{-1}$","D. $1-e^{-1}$"],"answer":2,"explain":"由指数分布的无记忆性，$P(X>200+100\\mid X>200)=P(X>100)=e^{-1}$。"},
+          {"id":"qz_ps_02_x6","q":"设 $X\\sim N(\\mu,\\sigma^2)$，满足 $P(X\\le 2)=P(X\\ge 6)$ 且 $P(X\\le 6)=0.8413$（已知 $\\Phi(1)=0.8413$），则 $\\mu$ 与 $\\sigma$ 分别为（ ）。","options":["A. $\\mu=4,\\ \\sigma=1$","B. $\\mu=4,\\ \\sigma=2$","C. $\\mu=4,\\ \\sigma=4$","D. $\\mu=3,\\ \\sigma=2$"],"answer":1,"explain":"由正态分布对称性得 $\\mu=\\frac{2+6}{2}=4$；又 $P(X\\le 6)=\\Phi\\left(\\frac{6-4}{\\sigma}\\right)=\\Phi(1)$，故 $\\frac{2}{\\sigma}=1\\Rightarrow\\sigma=2$。"},
+          {"id":"qz_ps_02_x7","q":"设随机变量 $X\\sim U(0,1)$，令 $Y=-\\ln X$，则 $Y$ 服从的分布是（ ）。","options":["A. 参数为 $1$ 的指数分布 $E(1)$","B. 参数为 $2$ 的指数分布 $E(2)$","C. 均匀分布 $U(0,1)$","D. 标准正态分布 $N(0,1)$"],"answer":0,"explain":"对 $y>0$，$F_Y(y)=P(-\\ln X\\le y)=P(X\\ge e^{-y})=1-e^{-y}$；对 $y\\le 0$，$F_Y(y)=0$，故 $Y\\sim E(1)$。"},
+          {"id":"qz_ps_02_x8","q":"设 $X\\sim U(-1,2)$，令 $Y=X^2$，则 $Y$ 在 $0<y<1$ 上的概率密度 $f_Y(y)$ 为（ ）。","options":["A. $\\frac{1}{6\\sqrt{y}}$","B. $\\frac{1}{3\\sqrt{y}}$","C. $\\frac{2}{3\\sqrt{y}}$","D. $\\frac{1}{2\\sqrt{y}}$"],"answer":1,"explain":"当 $0<y<1$ 时，$F_Y(y)=P(-\\sqrt{y}\\le X\\le\\sqrt{y})=\\frac{2\\sqrt{y}}{3}$，求导得 $f_Y(y)=\\frac{1}{3\\sqrt{y}}$。"}
+        ]
             },
             {
               id: 'ps_03',
@@ -2281,7 +2515,16 @@ $$\text{离散+连续独立之和：}\quad f_Z(z) = \sum_i P(X=x_i)f_Y(z-x_i)$$`
                   answer: 0,
                   explain: '条件密度 $f_{Y|X}(y|x) = \\frac{1}{2x}$，由乘法公式 $f(x,y) = f_X(x) f_{Y|X}(y|x) = 2x \\cdot \\frac{1}{2x} = 1$！'
                 }
-              ]
+              ,
+          {"id":"qz_ps_03_x1","q":"设 $(X,Y)$ 的联合分布律为 $P(X=0,Y=0)=0.2, P(X=0,Y=1)=a, P(X=1,Y=0)=0.3, P(X=1,Y=1)=b$。若 $X$ 与 $Y$ 相互独立，则 $(a,b)$ 为（ ）。","options":["A. $a=0.25,\\ b=0.25$","B. $a=0.3,\\ b=0.2$","C. $a=0.2,\\ b=0.3$","D. $a=0.1,\\ b=0.4$"],"answer":2,"explain":"由归一性 $a+b=0.5$，由独立性行成比例得 $0.2b=0.3a$，联立解得 $a=0.2, b=0.3$。"},
+          {"id":"qz_ps_03_x2","q":"设 $(X,Y)$ 的联合概率密度为 $f(x,y)=\\begin{cases} c, & 0<y<x<1 \\\\ 0, & \\text{其他} \\end{cases}$，则 $X$ 的边缘概率密度 $f_X(x)$ 在 $0<x<1$ 上为（ ）。","options":["A. $x$","B. $2x$","C. $2(1-x)$","D. $1$"],"answer":1,"explain":"三角形区域面积为 $\\frac{1}{2}$，故 $c=2$；当 $0<x<1$ 时，$f_X(x)=\\int_0^x 2\\,dy=2x$。"},
+          {"id":"qz_ps_03_x3","q":"设 $(X,Y)$ 在区域 $D=\\{(x,y)\\mid 0<y<x<1\\}$ 上服从均匀分布，则在 $X=x$（$0<x<1$）条件下，$Y$ 的条件概率密度 $f_{Y|X}(y|x)$ 在 $0<y<x$ 上为（ ）。","options":["A. $\\frac{1}{x}$","B. $\\frac{2}{x}$","C. $\\frac{1}{1-x}$","D. $2y$"],"answer":0,"explain":"联合密度 $f(x,y)=2$，边缘密度 $f_X(x)=2x$，故 $f_{Y|X}(y|x)=\\frac{f(x,y)}{f_X(x)}=\\frac{1}{x}\\ (0<y<x)$。"},
+          {"id":"qz_ps_03_x4","q":"下列联合概率密度 $f(x,y)$ 中，能使 $X$ 与 $Y$ 相互独立的是（ ）。","options":["A. $f(x,y)=\\begin{cases} 2, & 0<y<x<1 \\\\ 0, & \\text{其他} \\end{cases}$","B. $f(x,y)=\\begin{cases} \\frac{1}{\\pi}, & x^2+y^2\\le 1 \\\\ 0, & \\text{其他} \\end{cases}$","C. $f(x,y)=\\begin{cases} 6e^{-2x-3y}, & x>0,y>0 \\\\ 0, & \\text{其他} \\end{cases}$","D. $f(x,y)=\\begin{cases} x+y, & 0<x<1,0<y<1 \\\\ 0, & \\text{其他} \\end{cases}$"],"answer":2,"explain":"C 的非零区域为矩形区域且可分离变量为 $(2e^{-2x})(3e^{-3y})$，故独立；A、B 区域非矩形，D 无法分解为 $g(x)h(y)$。"},
+          {"id":"qz_ps_03_x5","q":"设 $X\\sim N(1,4)$，$Y\\sim N(2,9)$，且 $X$ 与 $Y$ 相互独立，则 $Z=2X-Y+3$ 服从的分布为（ ）。","options":["A. $N(3,7)$","B. $N(3,17)$","C. $N(3,25)$","D. $N(0,25)$"],"answer":2,"explain":"独立正态变量的线性组合仍服从正态分布：$E(Z)=2(1)-2+3=3$，$D(Z)=2^2D(X)+(-1)^2D(Y)=4\\times 4+9=25$。"},
+          {"id":"qz_ps_03_x6","q":"设 $X,Y$ 相互独立且均服从参数为 $\\lambda>0$ 的指数分布，则 $Z=X+Y$ 在 $z>0$ 上的概率密度 $f_Z(z)$ 为（ ）。","options":["A. $\\lambda e^{-\\lambda z}$","B. $2\\lambda e^{-2\\lambda z}$","C. $\\lambda^2 z e^{-\\lambda z}$","D. $\\lambda^2 e^{-\\lambda z}$"],"answer":2,"explain":"由卷积公式，对 $z>0$ 有 $f_Z(z)=\\int_0^z \\lambda e^{-\\lambda x}\\cdot \\lambda e^{-\\lambda(z-x)}\\,dx=\\lambda^2 e^{-\\lambda z}\\int_0^z dx=\\lambda^2 z e^{-\\lambda z}$。"},
+          {"id":"qz_ps_03_x7","q":"设 $X\\sim E(\\lambda_1)$，$Y\\sim E(\\lambda_2)$，且 $X$ 与 $Y$ 相互独立，则 $U=\\min(X,Y)$ 服从的分布是（ ）。","options":["A. $E(\\lambda_1+\\lambda_2)$","B. $E(\\lambda_1\\lambda_2)$","C. $E(\\min(\\lambda_1,\\lambda_2))$","D. $E(\\frac{\\lambda_1+\\lambda_2}{2})$"],"answer":0,"explain":"对 $u>0$，$P(U>u)=P(X>u)P(Y>u)=e^{-\\lambda_1 u}e^{-\\lambda_2 u}=e^{-(\\lambda_1+\\lambda_2)u}$，故 $U\\sim E(\\lambda_1+\\lambda_2)$。"},
+          {"id":"qz_ps_03_x8","q":"设 $X,Y$ 相互独立且均服从均匀分布 $U(0,1)$，则 $V=\\max(X,Y)$ 在 $0<v<1$ 上的概率密度 $f_V(v)$ 为（ ）。","options":["A. $2(1-v)$","B. $2v$","C. $v^2$","D. $1$"],"answer":1,"explain":"对 $0<v<1$，$F_V(v)=F_X(v)F_Y(v)=v^2$，求导即得 $f_V(v)=2v$。"}
+        ]
             },
             {
               id: 'ps_04',
@@ -2317,7 +2560,16 @@ $$\text{中心极限定理：}\quad \frac{\sum_{i=1}^n X_i - n\mu}{\sqrt{n}\sigm
                   answer: 1,
                   explain: '独立 $\\Rightarrow$ 不相关（$\\rho=0$），但一般分布下不相关推不出独立；唯独二维正态分布才有“不相关 $\\iff$ 独立”！'
                 }
-              ]
+              ,
+          {"id":"qz_ps_04_x1","q":"设随机变量 $X\\sim B(10,0.2)$，则 $E(X^2)$ 等于（ ）。","options":["A. $4.0$","B. $5.6$","C. $3.6$","D. $6.4$"],"answer":1,"explain":"$E(X)=10\\times 0.2=2$，$D(X)=10\\times 0.2\\times 0.8=1.6$，故 $E(X^2)=D(X)+[E(X)]^2=1.6+4=5.6$。"},
+          {"id":"qz_ps_04_x2","q":"设随机变量 $X\\sim N(0,\\sigma^2)$，则 $E(X^3+2X^2-5X+1)$ 等于（ ）。","options":["A. $2\\sigma^2+1$","B. $\\sigma^2+1$","C. $2\\sigma^2-4$","D. $1$"],"answer":0,"explain":"由密度关于原点对称性，$E(X)=0, E(X^3)=0$；又 $E(X^2)=D(X)=\\sigma^2$，故原式 $=2\\sigma^2+1$。"},
+          {"id":"qz_ps_04_x3","q":"设 $D(X)=4, D(Y)=9$，且 $X$ 与 $Y$ 的相关系数 $\\rho_{XY}=-0.5$，则 $D(X-Y)$ 等于（ ）。","options":["A. $7$","B. $13$","C. $19$","D. $25$"],"answer":2,"explain":"$\\mathrm{Cov}(X,Y)=\\rho_{XY}\\sqrt{D(X)D(Y)}=-0.5\\times 2\\times 3=-3$，故 $D(X-Y)=D(X)+D(Y)-2\\mathrm{Cov}(X,Y)=4+9-2(-3)=19$。"},
+          {"id":"qz_ps_04_x4","q":"关于随机变量 $X,Y$ 的相关系数 $\\rho_{XY}$，下列说法错误的是（ ）。","options":["A. 若 $X$ 与 $Y$ 相互独立，则必有 $\\rho_{XY}=0$","B. 若 $\\rho_{XY}=0$，则 $X$ 与 $Y$ 一定相互独立","C. 若 $(X,Y)$ 服从二维正态分布且 $\\rho_{XY}=0$，则 $X$ 与 $Y$ 相互独立","D. $|\\rho_{XY}|=1$ 的充要条件是存在常数 $a\\neq 0, b$ 使 $P(Y=aX+b)=1$"],"answer":1,"explain":"$\\rho_{XY}=0$ 仅表示 $X$ 与 $Y$ 不存在线性相关，一般不能推出相互独立（二维正态分布是特例）。"},
+          {"id":"qz_ps_04_x5","q":"设 $D(X)=2, D(Y)=3, \\mathrm{Cov}(X,Y)=1$，则 $\\mathrm{Cov}(2X+1, X-3Y)$ 等于（ ）。","options":["A. $-2$","B. $-1$","C. $1$","D. $4$"],"answer":0,"explain":"由协方差双线性性质：$\\mathrm{Cov}(2X+1,X-3Y)=2\\mathrm{Cov}(X,X)-6\\mathrm{Cov}(X,Y)=2D(X)-6\\mathrm{Cov}(X,Y)=2\\times 2-6\\times 1=-2$。"},
+          {"id":"qz_ps_04_x6","q":"设随机变量 $X$ 满足 $E(X)=10, D(X)=4$，由切比雪夫不等式可得 $P(|X-10|<4)$ 的下界为（ ）。","options":["A. $0.25$","B. $0.50$","C. $0.75$","D. $0.875$"],"answer":2,"explain":"由切比雪夫不等式，$P(|X-\\mu|<\\varepsilon)\\ge 1-\\frac{D(X)}{\\varepsilon^2}=1-\\frac{4}{4^2}=0.75$。"},
+          {"id":"qz_ps_04_x7","q":"设 $X_1, X_2, \\dots, X_n, \\dots$ 相互独立同分布，且数学期望 $E(X_i)=\\mu$ 存在，则当 $n\\to\\infty$ 时，$\\frac{1}{n}\\sum_{i=1}^n X_i$ 依概率收敛于（ ）。","options":["A. $0$","B. $\\mu$","C. $1$","D. $\\mu^2$"],"answer":1,"explain":"由辛钦大数定律，独立同分布且期望存在的随机变量序列，其算术平均依概率收敛于共同期望 $\\mu$。"},
+          {"id":"qz_ps_04_x8","q":"设独立同分布的随机变量 $X_1, X_2, \\dots, X_{100}$ 均服从 $U(0,6)$，由中心极限定理，近似服从标准正态分布 $N(0,1)$ 的统计量是（ ）。","options":["A. $\\frac{\\sum_{i=1}^{100} X_i - 300}{10\\sqrt{3}}$","B. $\\frac{\\sum_{i=1}^{100} X_i - 300}{300}$","C. $\\frac{\\sum_{i=1}^{100} X_i - 300}{30}$","D. $\\frac{\\sum_{i=1}^{100} X_i - 600}{10\\sqrt{3}}$"],"answer":0,"explain":"$E(X_i)=3, D(X_i)=\\frac{6^2}{12}=3$，故 $S=\\sum_{i=1}^{100}X_i$ 满足 $E(S)=300, D(S)=300$，标准化分母为 $\\sqrt{300}=10\\sqrt{3}$。"}
+        ]
             }
           ]
         },
@@ -2362,7 +2614,16 @@ $$\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} \sim F(n_1-1,n_2-1), \qquad F_{1-\al
                   answer: 2,
                   explain: '必背高频坑：$E(S^2)=\\sigma^2$（无偏），但由 $D(S) = E(S^2)-[E(S)]^2 > 0$ 知 $E(S) < \\sqrt{E(S^2)} = \\sigma$，故样本标准差 $S$ 不是 $\\sigma$ 的无偏估计！'
                 }
-              ]
+              ,
+          {"id":"qz_ps_05_x1","q":"设 $X_1, X_2, \\dots, X_n$ 是来自正态总体 $N(\\mu,\\sigma^2)$ 的简单随机样本，$\\bar{X}$ 与 $S^2$ 分别为样本均值与样本方差，则下列结论不正确的是（ ）。","options":["A. $\\bar{X}\\sim N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)$","B. $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$","C. $\\bar{X}$ 与 $S^2$ 相互独立","D. $\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim N(0,1)$"],"answer":3,"explain":"用样本标准差 $S$ 替代 $\\sigma$ 后，统计量 $\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}$ 服从 $t(n-1)$ 分布而非 $N(0,1)$。"},
+          {"id":"qz_ps_05_x2","q":"设 $X_1, X_2, X_3, X_4$ 是来自正态总体 $N(0,2^2)$ 的简单随机样本，若 $Y=a(X_1-X_2)^2+b(X_3+X_4)^2\\sim\\chi^2(2)$，则常数 $a,b$ 分别为（ ）。","options":["A. $a=\\frac{1}{4},\\ b=\\frac{1}{4}$","B. $a=\\frac{1}{8},\\ b=\\frac{1}{8}$","C. $a=\\frac{1}{2},\\ b=\\frac{1}{2}$","D. $a=\\frac{1}{16},\\ b=\\frac{1}{16}$"],"answer":1,"explain":"$X_1-X_2\\sim N(0,8)$ 且 $X_3+X_4\\sim N(0,8)$，两者独立，故 $\\frac{(X_1-X_2)^2}{8}+\\frac{(X_3+X_4)^2}{8}\\sim\\chi^2(2)$，得 $a=b=\\frac{1}{8}$。"},
+          {"id":"qz_ps_05_x3","q":"设 $X_1, X_2, X_3, X_4$ 相互独立且均服从标准正态分布 $N(0,1)$，则统计量 $T=\\frac{X_1+X_2}{\\sqrt{X_3^2+X_4^2}}$ 服从的分布为（ ）。","options":["A. $t(1)$","B. $t(2)$","C. $t(3)$","D. $F(1,2)$"],"answer":1,"explain":"$\\frac{X_1+X_2}{\\sqrt{2}}\\sim N(0,1)$ 与 $X_3^2+X_4^2\\sim\\chi^2(2)$ 独立，故 $T=\\frac{(X_1+X_2)/\\sqrt{2}}{\\sqrt{(X_3^2+X_4^2)/2}}\\sim t(2)$。"},
+          {"id":"qz_ps_05_x4","q":"设 $X_1,\\dots,X_m$ 与 $Y_1,\\dots,Y_n$ 是分别来自正态总体 $N(\\mu_1,\\sigma^2)$ 和 $N(\\mu_2,\\sigma^2)$（方差相同）的两个独立样本，样本方差分别为 $S_1^2, S_2^2$，则 $\\frac{S_1^2}{S_2^2}$ 服从的分布是（ ）。","options":["A. $F(m,n)$","B. $F(m-1,n-1)$","C. $F(n-1,m-1)$","D. $\\chi^2(m+n-2)$"],"answer":1,"explain":"$\\frac{(m-1)S_1^2}{\\sigma^2}\\sim\\chi^2(m-1)$ 与 $\\frac{(n-1)S_2^2}{\\sigma^2}\\sim\\chi^2(n-1)$ 独立，分别除以各自自由度后相除得 $\\frac{S_1^2}{S_2^2}\\sim F(m-1,n-1)$。"},
+          {"id":"qz_ps_05_x5","q":"设随机变量 $T\\sim t(n)$，则 $T^2$ 服从的分布是（ ）。","options":["A. $\\chi^2(n)$","B. $F(n,1)$","C. $F(1,n)$","D. $t(n^2)$"],"answer":2,"explain":"记 $T=\\frac{Z}{\\sqrt{U/n}}$（$Z\\sim N(0,1), U\\sim\\chi^2(n)$ 独立），则 $T^2=\\frac{Z^2/1}{U/n}\\sim F(1,n)$。"},
+          {"id":"qz_ps_05_x6","q":"设 $X_1, X_2, X_3$ 是来自总体 $X$（$E(X)=\\mu$）的简单随机样本，若 $\\hat{\\mu}=\\frac{1}{2}X_1+\\frac{1}{3}X_2+cX_3$ 是 $\\mu$ 的无偏估计量，则常数 $c$ 等于（ ）。","options":["A. $\\frac{1}{2}$","B. $\\frac{1}{3}$","C. $\\frac{1}{6}$","D. $\\frac{1}{12}$"],"answer":2,"explain":"由无偏性 $E(\\hat{\\mu})=\\left(\\frac{1}{2}+\\frac{1}{3}+c\\right)\\mu=\\mu$，得 $\\frac{5}{6}+c=1\\Rightarrow c=\\frac{1}{6}$。"},
+          {"id":"qz_ps_05_x7","q":"设 $X_1, X_2, X_3$ 是来自总体 $X$（$E(X)=\\mu, D(X)=\\sigma^2>0$）的简单随机样本，下列 $\\mu$ 的无偏估计量中最有效（方差最小）的是（ ）。","options":["A. $\\hat{\\mu}_1=X_1$","B. $\\hat{\\mu}_2=\\frac{1}{2}X_1+\\frac{1}{2}X_2$","C. $\\hat{\\mu}_3=\\frac{1}{2}X_1+\\frac{1}{4}X_2+\\frac{1}{4}X_3$","D. $\\hat{\\mu}_4=\\frac{1}{3}X_1+\\frac{1}{3}X_2+\\frac{1}{3}X_3$"],"answer":3,"explain":"四个估计量方差分别为 $\\sigma^2, \\frac{1}{2}\\sigma^2, \\frac{3}{8}\\sigma^2, \\frac{1}{3}\\sigma^2$，样本均值 $\\hat{\\mu}_4$ 方差最小，最有效。"},
+          {"id":"qz_ps_05_x8","q":"设 $X_1,\\dots,X_n$ 是来自正态总体 $N(\\mu,\\sigma^2)$ 的样本，关于 $B_2=\\frac{1}{n}\\sum_{i=1}^n (X_i-\\bar{X})^2$ 作为 $\\sigma^2$ 的估计量，下列说法正确的是（ ）。","options":["A. 既是无偏估计量，又是相合估计量","B. 是无偏估计量，但不是相合估计量","C. 不是无偏估计量，但是相合估计量","D. 既不是无偏估计量，也不是相合估计量"],"answer":2,"explain":"$E(B_2)=\\frac{n-1}{n}\\sigma^2\\neq\\sigma^2$ 故有偏；但 $n\\to\\infty$ 时 $E(B_2)\\to\\sigma^2$ 且 $D(B_2)=\\frac{2(n-1)}{n^2}\\sigma^4\\to 0$，故 $B_2$ 是相合估计量。"}
+        ]
             },
             {
               id: 'ps_06',
@@ -2402,7 +2663,16 @@ $$\text{最大似然估计 MLE：}\quad \frac{\partial\ln L}{\partial\alpha} = 0
                   answer: 1,
                   explain: '几个未知参数就列几阶原点矩方程！双参数必联立 $\\mu_1 = A_1(\\bar{X})$ 和 $\\mu_2 = A_2(\\frac{1}{n}\\sum X_i^2)$。'
                 }
-              ]
+              ,
+          {"id":"qz_ps_06_x1","q":"设 $X_1, X_2, \\dots, X_n$ 是来自泊松总体 $P(\\lambda)$ 的简单随机样本，则参数 $\\lambda$ 的矩估计量 $\\hat{\\lambda}_M$ 和最大似然估计量 $\\hat{\\lambda}_{ML}$ 分别为（ ）。","options":["A. $\\hat{\\lambda}_M=\\bar{X},\\ \\hat{\\lambda}_{ML}=\\bar{X}$","B. $\\hat{\\lambda}_M=\\frac{1}{\\bar{X}},\\ \\hat{\\lambda}_{ML}=\\bar{X}$","C. $\\hat{\\lambda}_M=\\bar{X},\\ \\hat{\\lambda}_{ML}=S^2$","D. $\\hat{\\lambda}_M=S^2,\\ \\hat{\\lambda}_{ML}=\\bar{X}$"],"answer":0,"explain":"泊松分布 $E(X)=\\lambda\\Rightarrow\\hat{\\lambda}_M=\\bar{X}$；对数似然求导 $\\frac{\\sum X_i}{\\lambda}-n=0\\Rightarrow\\hat{\\lambda}_{ML}=\\bar{X}$。"},
+          {"id":"qz_ps_06_x2","q":"设总体 $X$ 的概率密度为 $f(x;\\theta)=\\begin{cases} (\\theta+1)x^\\theta, & 0<x<1 \\\\ 0, & \\text{其他} \\end{cases}$（$\\theta>-1$），$X_1,\\dots,X_n$ 为样本，则 $\\theta$ 的矩估计量为（ ）。","options":["A. $\\frac{2\\bar{X}-1}{1-\\bar{X}}$","B. $\\frac{1-2\\bar{X}}{1-\\bar{X}}$","C. $\\frac{\\bar{X}}{1-\\bar{X}}$","D. $\\frac{1-\\bar{X}}{\\bar{X}}$"],"answer":0,"explain":"$E(X)=\\int_0^1(\\theta+1)x^{\\theta+1}\\,dx=\\frac{\\theta+1}{\\theta+2}$，令 $\\frac{\\theta+1}{\\theta+2}=\\bar{X}$ 解得 $\\hat{\\theta}=\\frac{2\\bar{X}-1}{1-\\bar{X}}$。"},
+          {"id":"qz_ps_06_x3","q":"设总体 $X$ 的概率密度为 $f(x;\\theta)=\\begin{cases} (\\theta+1)x^\\theta, & 0<x<1 \\\\ 0, & \\text{其他} \\end{cases}$（$\\theta>-1$），$X_1,\\dots,X_n$ 为样本，则 $\\theta$ 的最大似然估计量 $\\hat{\\theta}_{ML}$ 为（ ）。","options":["A. $-\\frac{n}{\\sum_{i=1}^n \\ln X_i}-1$","B. $-\\frac{n}{\\sum_{i=1}^n \\ln X_i}$","C. $\\frac{n}{\\sum_{i=1}^n \\ln X_i}-1$","D. $-\\frac{1}{n}\\sum_{i=1}^n \\ln X_i-1$"],"answer":0,"explain":"$\\ln L(\\theta)=n\\ln(\\theta+1)+\\theta\\sum_{i=1}^n\\ln X_i$，令 $\\frac{d\\ln L}{d\\theta}=\\frac{n}{\\theta+1}+\\sum_{i=1}^n\\ln X_i=0$，解得 $\\hat{\\theta}_{ML}=-\\frac{n}{\\sum_{i=1}^n\\ln X_i}-1$。"},
+          {"id":"qz_ps_06_x4","q":"设总体 $X\\sim U(a,b)$（$a<b$ 均未知），$X_1,\\dots,X_n$ 为样本，$B_2=\\frac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2$，则 $(a,b)$ 的矩估计量为（ ）。","options":["A. $\\hat{a}=\\bar{X}-\\sqrt{3B_2},\\ \\hat{b}=\\bar{X}+\\sqrt{3B_2}$","B. $\\hat{a}=\\bar{X}-2\\sqrt{3B_2},\\ \\hat{b}=\\bar{X}+2\\sqrt{3B_2}$","C. $\\hat{a}=\\bar{X}-\\sqrt{12B_2},\\ \\hat{b}=\\bar{X}+\\sqrt{12B_2}$","D. $\\hat{a}=\\min_{1\\le i\\le n} X_i,\\ \\hat{b}=\\max_{1\\le i\\le n} X_i$"],"answer":0,"explain":"令 $\\frac{a+b}{2}=\\bar{X}$ 且 $\\frac{(b-a)^2}{12}=B_2$，得 $b-a=2\\sqrt{3B_2}$，联立解得 $\\hat{a}=\\bar{X}-\\sqrt{3B_2},\\ \\hat{b}=\\bar{X}+\\sqrt{3B_2}$。"},
+          {"id":"qz_ps_06_x5","q":"设总体 $X\\sim U(0,\\theta)$（$\\theta>0$ 未知），$X_1,\\dots,X_n$ 为样本，则 $\\theta$ 的矩估计量与最大似然估计量分别为（ ）。","options":["A. $2\\bar{X}$ 与 $\\max_{1\\le i\\le n} X_i$","B. $\\bar{X}$ 与 $\\max_{1\\le i\\le n} X_i$","C. $2\\bar{X}$ 与 $\\min_{1\\le i\\le n} X_i$","D. $\\max_{1\\le i\\le n} X_i$ 与 $2\\bar{X}$"],"answer":0,"explain":"$E(X)=\\frac{\\theta}{2}\\Rightarrow\\hat{\\theta}_M=2\\bar{X}$；似然函数 $L(\\theta)=\\theta^{-n}$（当 $\\theta\\ge\\max X_i$）单调递减，故在定义域左端点 $\\max_{1\\le i\\le n}X_i$ 取极大值。"},
+          {"id":"qz_ps_06_x6","q":"设总体 $X$ 的概率密度为 $f(x;\\theta)=\\begin{cases} e^{-(x-\\theta)}, & x\\ge\\theta \\\\ 0, & x<\\theta \\end{cases}$，$X_1,\\dots,X_n$ 为样本，则 $\\theta$ 的最大似然估计量 $\\hat{\\theta}_{ML}$ 为（ ）。","options":["A. $\\bar{X}-1$","B. $\\max_{1\\le i\\le n} X_i$","C. $\\min_{1\\le i\\le n} X_i$","D. $\\bar{X}$"],"answer":2,"explain":"似然函数 $L(\\theta)=e^{-\\sum x_i+n\\theta}$ 要求 $\\theta\\le\\min_{1\\le i\\le n} x_i$，又 $L(\\theta)$ 关于 $\\theta$ 单调递增，故在右端点 $\\hat{\\theta}_{ML}=\\min_{1\\le i\\le n}X_i$ 取最大值。"},
+          {"id":"qz_ps_06_x7","q":"设 $X_1,\\dots,X_n$ 是来自正态总体 $N(\\mu,\\sigma^2)$（$\\mu,\\sigma^2$ 均未知）的样本，则方差 $\\sigma^2$ 的最大似然估计量为（ ）。","options":["A. $\\frac{1}{n-1}\\sum_{i=1}^n (X_i-\\bar{X})^2$","B. $\\frac{1}{n}\\sum_{i=1}^n (X_i-\\bar{X})^2$","C. $\\frac{1}{n}\\sum_{i=1}^n X_i^2$","D. $\\frac{1}{n-1}\\sum_{i=1}^n X_i^2$"],"answer":1,"explain":"对正态双参数对数似然函数分别关于 $\\mu,\\sigma^2$ 求偏导并令为 $0$，得 $\\hat{\\mu}_{ML}=\\bar{X},\\ \\hat{\\sigma}^2_{ML}=\\frac{1}{n}\\sum_{i=1}^n(X_i-\\bar{X})^2$（注意分母为 $n$）。"},
+          {"id":"qz_ps_06_x8","q":"设离散型总体 $X$ 的分布律为 $P(X=1)=\\theta^2, P(X=2)=2\\theta(1-\\theta), P(X=3)=(1-\\theta)^2$（$0<\\theta<1$）。若测得样本观察值为 $1, 2, 2, 3$，则 $\\theta$ 的最大似然估计值为（ ）。","options":["A. $0.25$","B. $0.50$","C. $0.60$","D. $0.75$"],"answer":1,"explain":"似然函数 $L(\\theta)=\\theta^2[2\\theta(1-\\theta)]^2(1-\\theta)^2=4\\theta^4(1-\\theta)^4$，令 $\\frac{d\\ln L}{d\\theta}=\\frac{4}{\\theta}-\\frac{4}{1-\\theta}=0$，解得 $\\hat{\\theta}=0.50$。"}
+        ]
             },
             {
               id: 'ps_07',
@@ -2441,7 +2711,16 @@ $$\text{方差比检验统计量：}\quad F = \frac{S_1^2}{S_2^2}$$`,
                   answer: 1,
                   explain: '方差未知用 $t$ 分布，自由度 $n-1 = 8$；90% 置信水平 $\\alpha = 0.10$，双侧区间查 $\\alpha/2 = 0.05$，故应查 $t_{0.05}(8)$！'
                 }
-              ]
+              ,
+          {"id":"qz_ps_07_x1","q":"设 $X_1,\\dots,X_n$ 是来自正态总体 $N(\\mu,\\sigma^2)$ 的样本，当 $\\sigma^2$ 未知时，均值 $\\mu$ 的置信水平为 $1-\\alpha$ 的双侧置信区间为（ ）。","options":["A. $\\left[\\bar{X}-\\frac{S}{\\sqrt{n}}z_{\\alpha/2},\\ \\bar{X}+\\frac{S}{\\sqrt{n}}z_{\\alpha/2}\\right]$","B. $\\left[\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n-1)\\right]$","C. $\\left[\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha/2}(n)\\right]$","D. $\\left[\\bar{X}-\\frac{S}{\\sqrt{n}}t_{\\alpha}(n-1),\\ \\bar{X}+\\frac{S}{\\sqrt{n}}t_{\\alpha}(n-1)\\right]$"],"answer":1,"explain":"$\\sigma^2$ 未知时采用枢轴量 $T=\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$，双侧分位点取 $t_{\\alpha/2}(n-1)$。"},
+          {"id":"qz_ps_07_x2","q":"在正态总体 $N(\\mu,\\sigma^2)$（$\\sigma^2$ 已知）中构造 $\\mu$ 的置信区间，若要保持置信水平 $1-\\alpha$ 不变而将区间长度缩短为原来的一半，则样本容量 $n$ 应变为原来的（ ）。","options":["A. $2$ 倍","B. $4$ 倍","C. $8$ 倍","D. $\\frac{1}{4}$ 倍"],"answer":1,"explain":"置信区间长度 $L=2\\frac{\\sigma}{\\sqrt{n}}z_{\\alpha/2}$ 与 $\\frac{1}{\\sqrt{n}}$ 成正比，长度减半需 $\\sqrt{n}$ 变为 $2$ 倍，即 $n$ 变为原来的 $4$ 倍。"},
+          {"id":"qz_ps_07_x3","q":"设 $X_1,\\dots,X_n$ 是来自正态总体 $N(\\mu,\\sigma^2)$（$\\mu$ 未知）的样本，样本方差为 $S^2$，则 $\\sigma^2$ 的置信水平为 $1-\\alpha$ 的双侧置信区间为（其中 $\\chi^2_\\alpha(k)$ 为上侧 $\\alpha$ 分位点）（ ）。","options":["A. $\\left[\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right]$","B. $\\left[\\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)}\\right]$","C. $\\left[\\frac{nS^2}{\\chi^2_{\\alpha/2}(n)},\\ \\frac{nS^2}{\\chi^2_{1-\\alpha/2}(n)}\\right]$","D. $\\left[\\frac{(n-1)S^2}{\\chi^2_{\\alpha}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha}(n-1)}\\right]$"],"answer":0,"explain":"由 $\\chi^2_{1-\\alpha/2}(n-1)\\le\\frac{(n-1)S^2}{\\sigma^2}\\le\\chi^2_{\\alpha/2}(n-1)$ 取倒数并整理，注意大数在左下限分母、小数在右上限分母。"},
+          {"id":"qz_ps_07_x4","q":"设两个独立正态总体 $N(\\mu_1,\\sigma_1^2)$ 与 $N(\\mu_2,\\sigma_2^2)$ 的样本容量分别为 $n_1,n_2$，样本方差分别为 $S_1^2,S_2^2$。构造方差比 $\\frac{\\sigma_1^2}{\\sigma_2^2}$ 的置信区间时，所用的枢轴量及其分布为（ ）。","options":["A. $\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$","B. $\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1,n_2)$","C. $\\frac{S_1^2\\sigma_1^2}{S_2^2\\sigma_2^2}\\sim F(n_1-1,n_2-1)$","D. $\\frac{S_1^2-S_2^2}{\\sigma_1^2-\\sigma_2^2}\\sim t(n_1+n_2-2)$"],"answer":0,"explain":"因为 $\\frac{(n_1-1)S_1^2}{\\sigma_1^2}\\sim\\chi^2(n_1-1)$ 与 $\\frac{(n_2-1)S_2^2}{\\sigma_2^2}\\sim\\chi^2(n_2-1)$ 独立，故枢轴量 $\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(n_1-1,n_2-1)$。"},
+          {"id":"qz_ps_07_x5","q":"设总体 $X\\sim N(\\mu,\\sigma^2)$（$\\sigma^2$ 已知），在显著性水平 $\\alpha$ 下检验假设 $H_0:\\mu\\le\\mu_0$ vs $H_1:\\mu>\\mu_0$，则其拒绝域为（ ）。","options":["A. $\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\ge z_{\\alpha/2}$","B. $\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\ge z_{\\alpha}$","C. $\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\le -z_{\\alpha}$","D. $\\left|\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\right|\\ge z_{\\alpha/2}$"],"answer":1,"explain":"备择假设 $H_1:\\mu>\\mu_0$ 为右侧单边检验，拒绝域在右尾，临界值取上侧 $\\alpha$ 分位点 $z_\\alpha$。"},
+          {"id":"qz_ps_07_x6","q":"设总体 $X\\sim N(\\mu,\\sigma^2)$（$\\sigma^2$ 未知），抽取容量 $n=16$ 的样本，测得 $\\bar{x}=10.6, s=0.8$。在 $\\alpha=0.05$ 下检验 $H_0:\\mu=10$ vs $H_1:\\mu\\neq 10$（已知 $t_{0.025}(15)=2.131, t_{0.05}(15)=1.753$），则统计量观察值 $t$ 与结论为（ ）。","options":["A. $t=3.0$，拒绝 $H_0$","B. $t=3.0$，不拒绝 $H_0$","C. $t=1.5$，不拒绝 $H_0$","D. $t=1.5$，拒绝 $H_0$"],"answer":0,"explain":"$t=\\frac{10.6-10}{0.8/\\sqrt{16}}=\\frac{0.6}{0.2}=3.0$；双侧检验临界值为 $t_{0.025}(15)=2.131$，因 $|t|=3.0>2.131$，故拒绝 $H_0$。"},
+          {"id":"qz_ps_07_x7","q":"在假设检验中，第二类错误（$\\beta$ 错误）是指（ ）。","options":["A. 原假设 $H_0$ 为真时拒绝 $H_0$","B. 原假设 $H_0$ 为假时不拒绝 $H_0$","C. 原假设 $H_0$ 为假时拒绝 $H_0$","D. 原假设 $H_0$ 为真时不拒绝 $H_0$"],"answer":1,"explain":"第一类错误是“弃真”（$H_0$ 真却拒绝 $H_0$），第二类错误是“取伪”（$H_0$ 假却不拒绝 $H_0$）。"},
+          {"id":"qz_ps_07_x8","q":"在样本容量 $n$ 固定的前提下，关于假设检验的显著性水平 $\\alpha$ 与第二类错误概率 $\\beta$，下列说法正确的是（ ）。","options":["A. 若在 $\\alpha=0.05$ 下拒绝 $H_0$，则在 $\\alpha=0.01$ 下必拒绝 $H_0$","B. 若在 $\\alpha=0.01$ 下拒绝 $H_0$，则在 $\\alpha=0.05$ 下必拒绝 $H_0$","C. 减小 $\\alpha$ 的同时必然使 $\\beta$ 也随之减小","D. $\\alpha$ 与 $\\beta$ 恒满足 $\\alpha+\\beta=1$"],"answer":1,"explain":"拒绝域随 $\\alpha$ 增大而扩大（$W_{0.01}\\subset W_{0.05}$），故在更严格的 $\\alpha=0.01$ 下拒绝 $H_0$，在 $\\alpha=0.05$ 下必拒绝 $H_0$；$n$ 固定时 $\\alpha$ 减小通常导致 $\\beta$ 增大。"}
+        ]
             }
           ]
         }
@@ -2500,7 +2779,16 @@ for (int a = 1; a <= n; a++) {
                   answer: 3,
                   explain: '算法五大基本特性是：有穷性、确定性、可行性、输入、输出。“高效性”属于好算法的设计目标（评价标准），不是算法成立的必备特性。'
                 }
-              ]
+              ,
+          {"id":"qz_ds_01_x1","q":"关于算法的五大特性，下列说法中正确的是（ ）。","options":["A. 算法必须至少有一个输入，但可以没有输出","B. 算法可以没有输入，但必须至少有一个输出","C. 只要程序在计算机上能正常运行，就一定满足有穷性","D. 算法中的每条指令允许存在二义性，只要最终结果正确即可"],"answer":1,"explain":"算法五大特性为有穷性、确定性、可行性、输入和输出。算法可以有 0 个或多个输入，但必须至少有 1 个输出；死循环程序不满足有穷性；确定性要求每条指令无二义性。"},
+          {"id":"qz_ds_01_x2","q":"以下术语中，仅描述数据逻辑结构而与存储结构无关的是（ ）。","options":["A. 顺序表","B. 哈希表","C. 有序表","D. 双向循环链表"],"answer":2,"explain":"有序表仅指元素按关键字有序排列的线性逻辑结构，既可顺序存储也可链式存储；顺序表、哈希表、双向循环链表均包含了具体的存储结构信息。"},
+          {"id":"qz_ds_01_x3","q":"分析以下 C++ 代码段的时间复杂度（设 $n > 1$）：int i = 1; while (i < n) { i = i * 3; }","options":["A. $O(\\log_2 n)$","B. $O(n)$","C. $O(\\sqrt{n})$","D. $O(n \\log_2 n)$"],"answer":0,"explain":"设循环执行 $k$ 次，则 $3^k \\ge n \\Rightarrow k = \\lceil \\log_3 n \\rceil$。由换底公式 $\\log_3 n = \\frac{\\log_2 n}{\\log_2 3}$，忽略常数因子后时间复杂度为 $O(\\log_2 n)$。"},
+          {"id":"qz_ds_01_x4","q":"以下 C++ 代码段的时间复杂度为（ ）：int i = 0, s = 0; while (s < n) { i++; s += i; }","options":["A. $O(\\log_2 n)$","B. $O(\\sqrt{n})$","C. $O(n)$","D. $O(n^2)$"],"answer":1,"explain":"第 $k$ 次循环后 $s = 1 + 2 + \\dots + k = \\frac{k(k+1)}{2}$。令 $\\frac{k(k+1)}{2} \\ge n$，解得 $k = \\Theta(\\sqrt{n})$，故时间复杂度为 $O(\\sqrt{n})$。"},
+          {"id":"qz_ds_01_x5","q":"以下嵌套循环的时间复杂度为（ ）：for (int i = 1; i <= n; i *= 2) for (int j = 1; j <= i; j++) x++;","options":["A. $O(\\log_2 n)$","B. $O(n)$","C. $O(n \\log_2 n)$","D. $O(n^2)$"],"answer":1,"explain":"内层语句执行总次数为 $1 + 2 + 4 + \\dots + 2^{\\lfloor \\log_2 n \\rfloor} = 2^{\\lfloor \\log_2 n \\rfloor + 1} - 1 < 2n$，因此总时间复杂度为 $O(n)$，而非 $O(n \\log_2 n)$。"},
+          {"id":"qz_ds_01_x6","q":"将以下渐进时间复杂度按增长速度从小到大排列，正确的是（ ）。","options":["A. $O(\\log_2 n) < O(\\sqrt{n}) < O(n \\log_2 n) < O(n^2) < O(2^n) < O(n!)$","B. $O(\\sqrt{n}) < O(\\log_2 n) < O(n \\log_2 n) < O(n^2) < O(n!) < O(2^n)$","C. $O(\\log_2 n) < O(n \\log_2 n) < O(\\sqrt{n}) < O(n^2) < O(2^n) < O(n!)$","D. $O(\\log_2 n) < O(\\sqrt{n}) < O(n^2) < O(n \\log_2 n) < O(2^n) < O(n!)$"],"answer":0,"explain":"常见复杂度阶增长顺序为：$O(1) < O(\\log_2 n) < O(\\sqrt{n}) < O(n) < O(n \\log_2 n) < O(n^2) < O(2^n) < O(n!)$。"},
+          {"id":"qz_ds_01_x7","q":"关于算法空间复杂度与原地工作，下列说法正确的是（ ）。","options":["A. 递归求阶乘函数 int fact(int n) 的空间复杂度为 $O(1)$","B. 原地工作是指算法不需要任何内存空间","C. 递归算法的空间复杂度通常与递归调用栈的最大深度成正比","D. 空间复杂度仅统计输入数据本身所占用的存储空间"],"answer":2,"explain":"空间复杂度通常指算法运行所需的辅助空间。原地工作指辅助空间为 $O(1)$；递归求阶乘需 $n$ 层调用栈，空间复杂度为 $O(n)$。"},
+          {"id":"qz_ds_01_x8","q":"关于数据逻辑结构与存储结构的关系，下列说法错误的是（ ）。","options":["A. 同一种逻辑结构可以采用不同的存储结构来实现","B. 存储结构不仅要存储数据元素的值，还要体现元素间的逻辑关系","C. 数据的运算定义在逻辑结构上，实现依赖于具体的存储结构","D. 数据的逻辑结构决定了其唯一的存储结构"],"answer":3,"explain":"同一种逻辑结构（如线性表、图）可以对应多种不同的存储结构（如顺序存储、链式存储等），二者并非唯一对应关系。"}
+        ]
             }
           ]
         },
@@ -2579,7 +2867,16 @@ void DeletePrior(DNode* p) {
                   answer: 0,
                   explain: '双向链表结点自带 `prior` 指针，通过 `q = p->prior` 可 $O(1)$ 直接定位前驱并修改相邻两对指针后释放 `q`。'
                 }
-              ]
+              ,
+          {"id":"qz_ds_02_x1","q":"在长度为 $n$ 的顺序表中，若在各个合法位置插入和删除元素的概率均相等，则插入和删除一个元素的平均移动次数分别为（ ）。","options":["A. $\\frac{n}{2}$ 和 $\\frac{n-1}{2}$","B. $\\frac{n-1}{2}$ 和 $\\frac{n}{2}$","C. $\\frac{n+1}{2}$ 和 $\\frac{n}{2}$","D. $\\frac{n}{2}$ 和 $\\frac{n+1}{2}$"],"answer":0,"explain":"顺序表插入有 $n+1$ 个合法位置，平均移动次数为 $\\frac{1}{n+1}\\sum_{i=0}^{n} i = \\frac{n}{2}$；删除有 $n$ 个合法位置，平均移动次数为 $\\frac{1}{n}\\sum_{i=0}^{n-1} i = \\frac{n-1}{2}$。"},
+          {"id":"qz_ds_02_x2","q":"在长度为 $n$ 的顺序表中，在第 $i$ 个位置（$1 \\le i \\le n+1$）之前插入一个新元素时，需要向后移动的元素个数为（ ）。","options":["A. $n - i$","B. $n - i + 1$","C. $n - i - 1$","D. $i$"],"answer":1,"explain":"第 $i$ 个至第 $n$ 个元素均需后移一位，共计 $n - i + 1$ 个元素。当 $i = n+1$（表尾插入）时移动 0 个元素。"},
+          {"id":"qz_ds_02_x3","q":"在单链表中，要在指针 p 所指结点之后插入指针 s 所指的新结点，正确的 C++ 语句序列是（ ）。","options":["A. p->next = s; s->next = p->next;","B. s->next = p->next; p->next = s;","C. s->next = p; p->next = s;","D. p->next = s->next; s->next = p;"],"answer":1,"explain":"必须先将 s->next 指向 p 原来的后继 p->next，再将 p->next 指向 s；若颠倒顺序会导致原后继链丢失。"},
+          {"id":"qz_ds_02_x4","q":"在带头结点的双向链表中，删除指针 p 所指的非首非尾结点（假设 p->prior 和 p->next 均非空），正确的 C++ 操作是（ ）。","options":["A. p->prior->next = p->next; p->next->prior = p->prior; delete p;","B. p->prior = p->next; p->next = p->prior; delete p;","C. p->prior->next = p->prior; p->next->prior = p->next; delete p;","D. delete p; p->prior->next = p->next; p->next->prior = p->prior;"],"answer":0,"explain":"先修改 p 前驱的 next 指针和 p 后继的 prior 指针绕过 p，最后执行 delete p 释放内存，不可先释放 p 再访问其成员。"},
+          {"id":"qz_ds_02_x5","q":"若某线性表最常用的操作是在表头删除元素和在表尾插入元素，则采用以下哪种存储方式最节省时间？（ ）","options":["A. 仅设头指针的单链表","B. 仅设头指针的循环单链表","C. 仅设尾指针 rear 的带头结点循环单链表","D. 顺序表"],"answer":2,"explain":"仅设尾指针 rear 的带头结点循环单链表中，rear 指向表尾，rear->next 指向头结点，rear->next->next 指向首元结点，表尾插入与表头删除时间复杂度均为 $O(1)$。"},
+          {"id":"qz_ds_02_x6","q":"在 C++ 实现中，带头结点的非循环单链表 head 和带头结点的循环单链表 chead 的判空条件分别是（ ）。","options":["A. head == nullptr 和 chead == nullptr","B. head->next == nullptr 和 chead->next == chead","C. head->next == head 和 chead->next == nullptr","D. head == nullptr 和 chead->next == chead"],"answer":1,"explain":"带头结点的单链表头指针本身永不为空，非循环时判空为 head->next == nullptr，循环时头结点 next 指向自身，判空为 chead->next == chead。"},
+          {"id":"qz_ds_02_x7","q":"将两个长度分别为 $m$ 和 $n$ 的递增有序单链表归并为一个递增有序单链表，在最坏情况下元素关键字的比较次数为（ ）。","options":["A. $\\min(m, n)$","B. $\\max(m, n)$","C. $m + n - 1$","D. $m + n$"],"answer":2,"explain":"每次比较至少确定 1 个元素进入结果链表，当两个链表交替取完、最后仅剩 1 个元素时无需再比较，故最坏比较次数为 $m + n - 1$。"},
+          {"id":"qz_ds_02_x8","q":"关于顺序表与单链表的比较，下列说法错误的是（ ）。","options":["A. 顺序表支持 $O(1)$ 的随机存取，而单链表只能顺序存取","B. 顺序表的存储密度大于单链表（因为单链表需额外存放指针域）","C. 在已知待插入位置前驱指针的前提下，单链表插入操作的时间复杂度为 $O(1)$","D. 按值查找某元素是否存在时，单链表的时间复杂度优于顺序表"],"answer":3,"explain":"按值查找在无序顺序表和单链表中均需从头遍历，时间复杂度均为 $O(n)$；若表有序，顺序表还可用折半查找降至 $O(\\log_2 n)$，单链表则不能直接折半查找。"}
+        ]
             }
           ]
         },
@@ -2642,7 +2939,16 @@ bool GetFront(const CirQueue &sq, int &x) {
                   answer: 0,
                   explain: '因为 `front` 指向队头前一位置，故队头元素在 `(19 + 1) % 20 = 0`；尾指针 `rear = (19 + 13) % 20 = 12`！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_03_x1","q":"若元素的入栈顺序为 1, 2, 3, 4, 5，且允许在入栈过程中随时出栈，则以下不可能得到的出栈序列是（ ）。","options":["A. 3, 2, 1, 5, 4","B. 2, 3, 5, 4, 1","C. 4, 3, 5, 1, 2","D. 1, 5, 4, 3, 2"],"answer":2,"explain":"若 4 最先出栈，说明 1, 2, 3 均已按顺序入栈，其中 2 在 1 的上方，因此 2 必须比 1 先出栈，不可能出现 1 在 2 之前出栈的序列 4, 3, 5, 1, 2。"},
+          {"id":"qz_ds_03_x2","q":"将 4 个不同元素按固定顺序依次入栈，共能产生多少种不同的合法出栈序列？（ ）","options":["A. 12","B. 14","C. 16","D. 24"],"answer":1,"explain":"$n$ 个元素合法出栈序列总数为卡特兰数 $\\frac{1}{n+1}C_{2n}^{n}$。当 $n = 4$ 时，结果为 $\\frac{1}{5}C_8^4 = \\frac{70}{5} = 14$。"},
+          {"id":"qz_ds_03_x3","q":"中缀表达式 A + B * (C - D) - E / F 对应的后缀表达式（逆波兰式）为（ ）。","options":["A. A B C D - * + E F / -","B. A B + C D - * E F / -","C. A B C D - * E F / - +","D. A B C - D * + E F / -"],"answer":0,"explain":"按运算优先级加括号为 ((A + (B * (C - D))) - (E / F))，依次将运算符移至对应子式末尾，得到 A B C D - * + E F / -。"},
+          {"id":"qz_ds_03_x4","q":"循环队列存储在数组 Q[0..M-1] 中，采用牺牲一个存储单元的方案区分队空和队满，front 指向队头元素，rear 指向队尾元素的下一个位置。则队满条件和当前元素个数分别为（ ）。","options":["A. rear == front 和 (rear - front) % M","B. (rear + 1) % M == front 和 (rear - front + M) % M","C. (rear + 1) % M == front 和 (front - rear + M) % M","D. (front + 1) % M == rear 和 (rear - front + M) % M"],"answer":1,"explain":"牺牲一个单元时，队空为 front == rear，队满为 (rear + 1) % M == front，元素个数为 (rear - front + M) % M（加 M 防止 C++ 负数取模）。"},
+          {"id":"qz_ds_03_x5","q":"设循环队列数组容量 M = 6（下标 0..5），front 指向队头元素，rear 指向队尾元素的下一位置。当前 front = 4, rear = 1，若先出队 1 个元素，再入队 2 个元素，则新的 front 和 rear 分别为（ ）。","options":["A. front = 5, rear = 3","B. front = 3, rear = 3","C. front = 5, rear = 2","D. front = 0, rear = 3"],"answer":0,"explain":"出队 1 个元素后 front = (4 + 1) % 6 = 5；入队 2 个元素后 rear = (1 + 2) % 6 = 3。此时元素个数为 (3 - 5 + 6) % 6 = 4（原 3 个，减 1 加 2 得 4 个，未溢出）。"},
+          {"id":"qz_ds_03_x6","q":"两个栈共享一片连续存储空间 S[0..MaxSize-1]，栈底分别设在数组两端，初始栈顶指针为 top1 = -1 和 top2 = MaxSize，则共享栈满的判断条件是（ ）。","options":["A. top1 == top2","B. top1 + 1 == top2","C. top1 - 1 == top2","D. top1 + top2 == MaxSize"],"answer":1,"explain":"栈 1 入栈时 top1 递增，栈 2 入栈时 top2 递减，当两栈顶相邻即 top1 + 1 == top2 时，数组中已无空闲单元，发生栈满。"},
+          {"id":"qz_ds_03_x7","q":"关于栈和队列的应用，下列说法错误的是（ ）。","options":["A. 编译器检查程序中的括号匹配通常借助栈实现","B. 消除递归算法将其改写为非递归算法时通常借助栈","C. 操作系统中打印任务缓冲池通常采用队列结构","D. 用队列可以替代栈实现任意深度嵌套的函数调用返回地址保存"],"answer":3,"explain":"函数调用遵循后调用先返回（LIFO）原则，必须使用栈保存返回地址和局部现场，队列（FIFO）无法直接满足该特性。"},
+          {"id":"qz_ds_03_x8","q":"在不带头结点的链队列中（front 指向队头结点，rear 指向队尾结点），执行出队操作时，除释放队头结点并修改 front 外，在什么情况下还必须同时修改 rear 指针？（ ）","options":["A. 队列中有两个元素时","B. 队列中仅剩一个元素（出队后变为空队）时","C. 每次出队都需要修改 rear","D. 任何时候都不需要修改 rear"],"answer":1,"explain":"当队列仅剩一个元素（front == rear）时，出队后队列为空，若不将 rear 置为 nullptr，rear 会成为悬空指针。"}
+        ]
             },
             {
               id: 'ds_04',
@@ -2676,7 +2982,16 @@ $$\text{含非零常数 }c\text{ 的三角矩阵一维数组容量：} \frac{n(n
                   answer: 1,
                   explain: '下三角（含主对角线）有 $\\frac{n(n+1)}{2}$ 个元素，上三角所有元素均为同一非零常数 $c$，需额外 1 个单元存放 $c$，故共需 $\\frac{n(n+1)}{2} + 1$ 个单元！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_04_x1","q":"设二维数组 A[0..5][0..7] 按行主序存储，每个元素占 4 个字节，已知首元素地址 LOC(A[0][0]) = 1000，则元素 A[3][5] 的存储地址为（ ）。","options":["A. 1116","B. 1112","C. 1132","D. 1092"],"answer":0,"explain":"数组为 6 行 8 列，按行主序存储时 $\\text{LOC}(A[3][5]) = 1000 + (3 \\times 8 + 5) \\times 4 = 1000 + 29 \\times 4 = 1116$。"},
+          {"id":"qz_ds_04_x2","q":"设二维数组 A[1..6][1..8] 按列主序存储，每个元素占 2 个字节，已知 LOC(A[1][1]) = 200，则元素 A[4][3] 的存储地址为（ ）。","options":["A. 226","B. 230","C. 236","D. 252"],"answer":1,"explain":"数组共 6 行 8 列，按列主序存储时 A[4][3] 之前有 2 整列（每列 6 个元素）及当前列前 3 个元素，共 $2 \\times 6 + 3 = 15$ 个元素，地址为 $200 + 15 \\times 2 = 230$。"},
+          {"id":"qz_ds_04_x3","q":"将 $n$ 阶对称矩阵 $A$（行、列下标均从 1 开始）的下三角部分（含主对角线）按行主序压缩存储到一维数组 B[0..n(n+1)/2-1] 中，则当 $i < j$ 时，元素 $a_{ij}$ 在数组 B 中的下标为（ ）。","options":["A. $\\frac{i(i-1)}{2} + j - 1$","B. $\\frac{j(j-1)}{2} + i - 1$","C. $\\frac{j(j+1)}{2} + i - 1$","D. $\\frac{i(i+1)}{2} + j - 1$"],"answer":1,"explain":"因矩阵对称，$i < j$ 时 $a_{ij} = a_{ji}$，只需将 $a_{ji}$ 映射到下三角按行存储的下标：前 $j-1$ 行共 $\\frac{j(j-1)}{2}$ 个元素，加上第 $j$ 行前 $i-1$ 个元素，即 $\\frac{j(j-1)}{2} + i - 1$。"},
+          {"id":"qz_ds_04_x4","q":"将 $n$ 阶上三角矩阵 $A$（下标从 1 开始，下三角全为常数 $c$）按行主序压缩存储到 B[0..n(n+1)/2] 中（常数 $c$ 存于末尾），则当 $i \\le j$ 时，元素 $a_{ij}$ 在 B 中的下标为（ ）。","options":["A. $\\frac{(i-1)(2n - i + 2)}{2} + (j - i)$","B. $\\frac{i(2n - i + 1)}{2} + (j - i)$","C. $\\frac{(i-1)(2n - i)}{2} + (j - i)$","D. $\\frac{i(i-1)}{2} + j - 1$"],"answer":0,"explain":"上三角第 1 至第 $i-1$ 行分别有 $n, n-1, \\dots, n-i+2$ 个元素，总计 $\\frac{(i-1)(2n - i + 2)}{2}$ 个，第 $i$ 行在 $a_{ij}$ 前有 $j - i$ 个元素，故下标为 $\\frac{(i-1)(2n - i + 2)}{2} + (j - i)$。"},
+          {"id":"qz_ds_04_x5","q":"将 $n$ 阶三对角矩阵 $A$（下标从 1 开始，满足 $|i-j| \\le 1$）的非零带状区域按行主序压缩存储到一维数组 B[0..3n-3] 中，则非零元素 $a_{ij}$ 对应的下标 $k$ 为（ ）。","options":["A. $2i + j - 2$","B. $2i + j - 3$","C. $3i + j - 3$","D. $i + 2j - 3$"],"answer":1,"explain":"第 1 行有 2 个元素，第 2 至 $i-1$ 行各有 3 个元素，共 $2 + 3(i-2) = 3i - 4$ 个；第 $i$ 行从 $a_{i, i-1}$ 开始，$a_{ij}$ 前有 $j - (i-1)$ 个元素，故 $k = (3i - 4) + (j - i + 1) = 2i + j - 3$。"},
+          {"id":"qz_ds_04_x6","q":"接上题，若 $n$ 阶三对角矩阵（下标从 1 开始）按行主序压缩存储在 B[0..3n-3] 中，则 B[10] 中存储的是原矩阵中的哪一个元素？（ ）","options":["A. $a_{4,3}$","B. $a_{4,4}$","C. $a_{4,5}$","D. $a_{5,4}$"],"answer":2,"explain":"由逆映射公式 $i = \\lfloor (k + 1)/3 \\rfloor + 1 = \\lfloor 11/3 \\rfloor + 1 = 4$，再由 $k = 2i + j - 3$ 得 $j = 10 - 8 + 3 = 5$，即 $a_{4,5}$。"},
+          {"id":"qz_ds_04_x7","q":"采用三元组顺序表存储 $m \\times n$ 的稀疏矩阵（含 $t$ 个非零元素），采用快速转置算法实现矩阵转置的时间复杂度为（ ）。","options":["A. $O(m \\cdot n)$","B. $O(n \\cdot t)$","C. $O(n + t)$","D. $O(t \\log_2 t)$"],"answer":2,"explain":"快速转置预先统计原矩阵每列非零元个数 num[] 和转置后每行起始位置 cpot[]，仅需扫描列数组和三元组表各一次，时间复杂度为 $O(n + t)$。"},
+          {"id":"qz_ds_04_x8","q":"当稀疏矩阵中非零元素的个数和位置在运算（如加法、乘法）过程中经常发生动态变化时，最适合采用的压缩存储结构是（ ）。","options":["A. 三元组顺序表","B. 十字链表","C. 行逻辑链接的顺序表","D. 普通二维数组"],"answer":1,"explain":"十字链表通过每个非零元结点的 right 和 down 指针同时链接所在行和列，支持高效地动态插入和删除非零元素。"}
+        ]
             }
           ]
         },
@@ -2751,7 +3066,16 @@ int KMP(const string &S, const string &T) {
                   answer: 1,
                   explain: 'KMP 预先计算模式串自身的最长相等真前后缀 `next[]`，失配时主串指针 $i$ 绝不回溯，仅移动模式串指针 $j$，从而保证线性时间 $O(n+m)$！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_05_x1","q":"关于串的基本概念，下列说法正确的是（ ）。","options":["A. 空串与仅包含一个空格的空格串是相等的","B. 两个串相等的充要条件是两串长度相等且对应位置上的字符均相同","C. 串中任意个字符组成的序列都称为该串的子串","D. 空串不是任何非空串的子串"],"answer":1,"explain":"空串长度为 0，空格串长度大于 0，二者不等；子串必须是原串中连续的字符序列；空串是任意串的子串。"},
+          {"id":"qz_ds_05_x2","q":"设主串长度为 $n$，模式串长度为 $m$，则朴素模式匹配（BF）算法和 KMP 算法在最坏情况下的时间复杂度分别为（ ）。","options":["A. $O(n + m)$ 和 $O(n \\cdot m)$","B. $O(n \\cdot m)$ 和 $O(n + m)$","C. $O(n^2)$ 和 $O(n \\log_2 m)$","D. $O(n \\cdot m)$ 和 $O(m \\log_2 n)$"],"answer":1,"explain":"BF 算法失配时主串指针回溯，最坏时间复杂度为 $O(n \\cdot m)$；KMP 算法主串指针不回溯，求 next 数组 $O(m)$ 加匹配 $O(n)$，总计 $O(n + m)$。"},
+          {"id":"qz_ds_05_x3","q":"模式串 T = \"abaabcac\"（下标从 1 开始），其 KMP 算法的 next[1..8] 数组值为（ ）。","options":["A. 0, 1, 1, 2, 2, 3, 1, 2","B. 0, 1, 1, 1, 2, 2, 1, 2","C. 0, 1, 2, 2, 3, 1, 1, 2","D. 0, 1, 1, 2, 3, 3, 1, 2"],"answer":0,"explain":"1-based 下 next[1]=0, next[2]=1；后续各项为前 $j-1$ 个字符的最长相等真前后缀长度加 1：\"ab\"(0->1), \"aba\"(1->2), \"abaa\"(1->2), \"abaab\"(2->3), \"abaabc\"(0->1), \"abaabca\"(1->2)，即 0, 1, 1, 2, 2, 3, 1, 2。"},
+          {"id":"qz_ds_05_x4","q":"若采用 C++ 习惯的 0-based 下标（规定 next[0] = -1），则模式串 T = \"ababa\" 的 next[0..4] 数组为（ ）。","options":["A. -1, 0, 0, 1, 1","B. -1, 0, 1, 1, 2","C. -1, 0, 0, 1, 2","D. -1, 0, 0, 0, 1"],"answer":2,"explain":"0-based 下 next[j] 等于 T[0..j-1] 的最长相等真前后缀长度：next[0]=-1, next[1]=0(\"a\"), next[2]=0(\"ab\"), next[3]=1(\"aba\"), next[4]=2(\"abab\")。"},
+          {"id":"qz_ds_05_x5","q":"对于模式串 T = \"aaaab\"（下标从 1 开始），其改进后的 KMP 失配数组 nextval[1..5] 为（ ）。","options":["A. 0, 1, 2, 3, 4","B. 0, 0, 0, 0, 4","C. 0, 0, 0, 0, 0","D. 0, 1, 0, 1, 4"],"answer":1,"explain":"原 next 为 0, 1, 2, 3, 4。因 T[2]=T[1], T[3]=T[2], T[4]=T[3]，故 nextval[2..4] 均继承 nextval[1]=0；而 T[5]='b' $\\neq$ T[4]='a'，故 nextval[5]=next[5]=4。"},
+          {"id":"qz_ds_05_x6","q":"对于模式串 T = \"ababa\"（下标从 1 开始），其改进的 nextval[1..5] 数组为（ ）。","options":["A. 0, 1, 1, 2, 3","B. 0, 1, 0, 1, 0","C. 0, 1, 0, 2, 0","D. 0, 0, 1, 0, 1"],"answer":1,"explain":"先求 next[1..5] = 0, 1, 1, 2, 3。nextval[1]=0；T[2]='b'$\\neq$T[1]='a' 得 nextval[2]=1；T[3]=T[1] 得 nextval[3]=0；T[4]=T[2] 得 nextval[4]=1；T[5]=T[3] 得 nextval[5]=0。"},
+          {"id":"qz_ds_05_x7","q":"在 KMP 模式匹配过程中，当主串第 $i$ 个字符与模式串第 $j$ 个字符（$j > 1$，1-based）发生失配时，下一步指针的变化是（ ）。","options":["A. $i$ 回退到 $i - j + 2$，$j$ 置为 1","B. $i$ 保持不变，$j$ 置为 next[j]","C. $i$ 加 1，$j$ 置为 next[j]","D. $i$ 保持不变，$j$ 减 1"],"answer":1,"explain":"KMP 算法失配时主串指针 $i$ 不回溯，仅将模式串指针 $j$ 回退到 next[j]（只有当 $j$ 退到 0 时才让 $i, j$ 同时加 1）。"},
+          {"id":"qz_ds_05_x8","q":"KMP 算法中引入 nextval 数组替代 next 数组，其主要目的是（ ）。","options":["A. 将 KMP 的渐进时间复杂度从 $O(n+m)$ 降低到 $O(\\log_2 n)$","B. 减少存储模式串所需的空间复杂度","C. 消除当 T[j] == T[next[j]] 时回退后必然再次失配的无效比较","D. 使 KMP 算法能够同时匹配多个不同的模式串"],"answer":2,"explain":"当 S[i] $\\neq$ T[j] 且 T[j] == T[next[j]] 时，将 $j$ 回退到 next[j] 必然仍有 S[i] $\\neq$ T[next[j]]，nextval 通过递归跳转跳过此类冗余比较。"}
+        ]
             }
           ]
         },
@@ -2831,7 +3155,16 @@ void DestroyTree(BiNode* &root) {
                   answer: 0,
                   explain: '后序最后为 `c` $\\Rightarrow$ 根是 `c`；中序 `debac` 中 `c` 在最右，故无右子树，左子树中序 `deba`、后序 `dabe` $\\Rightarrow$ 左子树根为 `e`；依此类推得先序 `cedba`。'
                 }
-              ]
+              ,
+          {"id":"qz_ds_06_x1","q":"一棵非空二叉树中，度为 2 的结点有 15 个，度为 1 的结点有 8 个，则该二叉树的结点总数为（ ）。","options":["A. 37","B. 38","C. 39","D. 40"],"answer":2,"explain":"由二叉树性质 $n_0 = n_2 + 1$，得叶子结点数 $n_0 = 15 + 1 = 16$，总结点数 $n = n_0 + n_1 + n_2 = 16 + 8 + 15 = 39$。"},
+          {"id":"qz_ds_06_x2","q":"一棵具有 768 个结点的完全二叉树，其叶子结点的个数为（ ）。","options":["A. 383","B. 384","C. 385","D. 386"],"answer":1,"explain":"完全二叉树中最后一个非叶结点编号为 $\\lfloor 768 / 2 \\rfloor = 384$，故编号 385 至 768 均为叶子结点，共 $768 - 384 = 384$ 个。"},
+          {"id":"qz_ds_06_x3","q":"将完全二叉树按层次从 0 开始顺序编号存入 C++ 数组（根下标为 0），则下标为 $i$（$i > 0$）的结点的双亲下标和左孩子下标（若存在）分别为（ ）。","options":["A. $\\lfloor i/2 \\rfloor$ 和 $2i$","B. $\\lfloor (i-1)/2 \\rfloor$ 和 $2i + 1$","C. $\\lfloor (i+1)/2 \\rfloor$ 和 $2i + 1$","D. $\\lfloor i/2 \\rfloor$ 和 $2i + 2$"],"answer":1,"explain":"0-based 编号下，结点 $i$ 的左孩子为 $2i + 1$，右孩子为 $2i + 2$，双亲为 $\\lfloor (i-1)/2 \\rfloor$。"},
+          {"id":"qz_ds_06_x4","q":"已知一棵二叉树的先序遍历序列为 ABDECF，中序遍历序列为 DBEAFC，则其后序遍历序列为（ ）。","options":["A. DEBFCA","B. DBEFCA","C. DEBCFA","D. DFECBA"],"answer":0,"explain":"由先序知根为 A，结合中序得左子树为 DBE（根 B，左 D 右 E，后序 DEB）、右子树为 FC（根 C，左 F，后序 FC），故整树后序为 DEBFCA。"},
+          {"id":"qz_ds_06_x5","q":"下列遍历序列组合中，不能唯一确定一棵二叉树的是（ ）。","options":["A. 先序遍历序列和中序遍历序列","B. 后序遍历序列和中序遍历序列","C. 层次遍历序列和中序遍历序列","D. 先序遍历序列和后序遍历序列"],"answer":3,"explain":"先序和后序均只能确定根与子树集合，当结点仅有单孩子时无法区分左右子树；必须配合中序遍历才能唯一确定二叉树。"},
+          {"id":"qz_ds_06_x6","q":"具有 $n$ 个结点的二叉树采用二叉链表存储时，链表中空指针域的个数为（ ）。","options":["A. $n - 1$","B. $n$","C. $n + 1$","D. $2n - 1$"],"answer":2,"explain":"$n$ 个结点共有 $2n$ 个指针域，除根外每个结点有且仅有一个指向它的指针（共 $n-1$ 个非空指针），故空指针域个数为 $2n - (n - 1) = n + 1$。"},
+          {"id":"qz_ds_06_x7","q":"在中序线索二叉树中，若结点 p 的右标志 rtag == 0（表示 rchild 指向其右孩子），则结点 p 的中序后继是（ ）。","options":["A. p->rchild","B. p 的右子树中最左下方的结点","C. p 的右子树中最右下方的结点","D. p 的双亲结点"],"answer":1,"explain":"中序遍历顺序为“左-根-右”，访问完 p 后接下来访问其右子树，右子树中第一个被中序访问的是其最左下方的结点。"},
+          {"id":"qz_ds_06_x8","q":"关于二叉树非递归遍历的 C++ 实现，下列说法错误的是（ ）。","options":["A. 层次遍历通常借助队列（std::queue）实现","B. 非递归中序遍历通常借助栈（std::stack）实现","C. 非递归后序遍历中，常需记录最近一次访问的结点指针以判断是否已从右子树返回","D. 二叉树的任何非递归遍历空间复杂度都必定为 $O(1)$"],"answer":3,"explain":"基于显式栈或队列的非递归遍历，在最坏情况（如单支树或满二叉树最后一层）下辅助空间复杂度仍为 $O(n)$，只有 Morris 遍历等特殊方法才为 $O(1)$。"}
+        ]
             },
             {
               id: 'ds_07',
@@ -2864,7 +3197,16 @@ void DestroyTree(BiNode* &root) {
                   answer: 1,
                   explain: '森林转二叉树采用“左孩子右兄弟”：第 1 棵树的根作总根，其左子树是第 1 棵树的孩子，其右子树则是把第 2、3 棵树依次挂在右链上形成的二叉树！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_07_x1","q":"将一棵非空普通树按照“左孩子右兄弟”表示法转换为二叉树后，该二叉树必然具有的特征是（ ）。","options":["A. 根结点没有左子树","B. 根结点没有右子树","C. 所有叶子结点都在同一层","D. 树中不存在度为 1 的结点"],"answer":1,"explain":"普通树的根结点没有兄弟，因此在“左孩子右兄弟”转换成的二叉树中，根结点的右指针必然为空，即没有右子树。"},
+          {"id":"qz_ds_07_x2","q":"设森林 $F$ 由三棵树 $T_1, T_2, T_3$ 组成，结点数分别为 $n_1, n_2, n_3$。将森林 $F$ 转换为对应的二叉树 $B$，则 $B$ 的根结点的左子树结点数和右子树结点数分别为（ ）。","options":["A. $n_1 - 1$ 和 $n_2 + n_3$","B. $n_1$ 和 $n_2 + n_3 - 1$","C. $n_1 + n_2 - 1$ 和 $n_3$","D. $n_1 - 1$ 和 $n_2$"],"answer":0,"explain":"森林转二叉树时，$T_1$ 的根作为 $B$ 的根，$T_1$ 的其余 $n_1 - 1$ 个结点构成 $B$ 根的左子树；$T_2$ 和 $T_3$ 的全部 $n_2 + n_3$ 个结点构成 $B$ 根的右子树。"},
+          {"id":"qz_ds_07_x3","q":"森林 $F$ 转换为对应的二叉树 $B$ 后，森林 $F$ 的先序遍历序列和中序遍历序列分别对应于二叉树 $B$ 的（ ）。","options":["A. 先序遍历序列和后序遍历序列","B. 先序遍历序列和中序遍历序列","C. 中序遍历序列和后序遍历序列","D. 层次遍历序列和中序遍历序列"],"answer":1,"explain":"森林先序遍历（依次先根遍历每棵树）与对应二叉树的先序遍历相同；森林中序遍历（依次后根遍历每棵树）与对应二叉树的中序遍历相同。"},
+          {"id":"qz_ds_07_x4","q":"一棵普通树共有 $n$ 个结点，其中非叶子结点有 $m$ 个。若用孩子兄弟链表将其表示为二叉树，则该二叉树中右指针域为空的结点个数为（ ）。","options":["A. $m$","B. $m + 1$","C. $n - m$","D. $n - m + 1$"],"answer":1,"explain":"右指针为空表示该结点没有右兄弟。原树中每个非叶子结点的最后一个孩子没有右兄弟（共 $m$ 个），加上原树的根结点本身没有右兄弟，总计 $m + 1$ 个。"},
+          {"id":"qz_ds_07_x5","q":"给定一组叶子结点权值 $\\{2, 3, 5, 7, 11\\}$，构造一棵（二路）哈夫曼树，其带权路径长度 WPL 为（ ）。","options":["A. 55","B. 58","C. 60","D. 62"],"answer":2,"explain":"依次合并得内部结点权值：2+3=5，5+5=10，7+10=17，11+17=28。WPL 等于所有非叶结点权值之和，即 $5 + 10 + 17 + 28 = 60$。"},
+          {"id":"qz_ds_07_x6","q":"由 $n$ 个带权叶子结点构造的（二路）哈夫曼树，其结点总数为（ ）。","options":["A. $2n$","B. $2n - 1$","C. $2n + 1$","D. $n^2 - 1$"],"answer":1,"explain":"二路哈夫曼树中不存在度为 1 的结点（$n_1 = 0$），且 $n_2 = n_0 - 1 = n - 1$，故总结点数为 $n_0 + n_2 = 2n - 1$。"},
+          {"id":"qz_ds_07_x7","q":"下列各组二进制编码中，属于合法前缀编码的是（ ）。","options":["A. $\\{0, 10, 110, 111\\}$","B. $\\{00, 01, 010, 1\\}$","C. $\\{1, 10, 100, 1000\\}$","D. $\\{0, 01, 10, 11\\}$"],"answer":0,"explain":"前缀编码要求任意一个字符的编码都不是另一个字符编码的前缀。B 中 01 是 010 的前缀，C 中 1 是 10 的前缀，D 中 0 是 01 的前缀，仅 A 合法。"},
+          {"id":"qz_ds_07_x8","q":"关于哈夫曼树和哈夫曼编码，下列说法正确的是（ ）。","options":["A. 对于同一组权值，构造出的哈夫曼树形态一定是唯一的","B. 权值越大的叶子结点，在哈夫曼树中离根结点越远","C. 同一组权值可能构造出不同形态的哈夫曼树，但最小 WPL 是唯一的","D. 哈夫曼编码中字符编码长度一定完全相同"],"answer":2,"explain":"哈夫曼树左右子树互换或等权合并次序不同会产生不同形态，但最优 WPL 唯一；权值越大的字符编码越短（离根越近）。"}
+        ]
             }
           ]
         },
@@ -2949,7 +3291,16 @@ void Dijkstra(int n, int start, const vector<vector<int>>& g,
                   answer: 2,
                   explain: 'Dijkstra 贪心策略要求每次选出的最小 `dist[u]` 不可再被更短路径更新，若存在负权边该前提失效，故 Dijkstra 绝不支持负权边！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_08_x1","q":"对于具有 $n$ 个顶点、$e$ 条边的无向图，其邻接矩阵中非零元素的个数以及邻接表中边表结点的总数分别为（ ）。","options":["A. $e$ 和 $e$","B. $2e$ 和 $e$","C. $e$ 和 $2e$","D. $2e$ 和 $2e$"],"answer":3,"explain":"无向图的每条边 $(u, v)$ 在邻接矩阵中对应 $A[u][v]$ 和 $A[v][u]$ 两个非零项，在邻接表中分别出现在 $u$ 和 $v$ 的边表中，因此均为 $2e$。"},
+          {"id":"qz_ds_08_x2","q":"在有向图的存储结构中，为了能够以 $O(\\text{indegree}(v))$ 的时间复杂度快速求得某顶点 $v$ 的入度，最适合采用的结构是（ ）。","options":["A. 邻接矩阵","B. 邻接表","C. 逆邻接表","D. 邻接多重表"],"answer":2,"explain":"逆邻接表中每个顶点的边表专门链接指向该顶点的所有入边，遍历该边表即可直接求得入度；普通邻接表求入度需扫描全图。"},
+          {"id":"qz_ds_08_x3","q":"对于具有 $n$ 个顶点、$e$ 条边的图，采用邻接表和邻接矩阵存储时，广度优先搜索（BFS）的时间复杂度分别为（ ）。","options":["A. $O(n + e)$ 和 $O(n^2)$","B. $O(n^2)$ 和 $O(n + e)$","C. $O(n \\cdot e)$ 和 $O(n^2)$","D. $O(n + e)$ 和 $O(n \\cdot e)$"],"answer":0,"explain":"BFS 每个顶点入队出队各一次，邻接表需遍历所有边表总计 $O(n + e)$，邻接矩阵需对每个顶点扫描一整行总计 $O(n^2)$。"},
+          {"id":"qz_ds_08_x4","q":"关于求最小生成树（MST）的 Prim 算法和 Kruskal 算法，下列说法正确的是（ ）。","options":["A. Prim 算法适合稀疏图，Kruskal 算法适合稠密图","B. 朴素 Prim 算法时间复杂度为 $O(n^2)$，适合稠密图；Kruskal 算法时间复杂度为 $O(e \\log_2 e)$，适合稀疏图","C. Prim 算法和 Kruskal 算法都要求图是有向图","D. Kruskal 算法每次选择当前距离生成树最近的顶点加入"],"answer":1,"explain":"朴素 Prim 算法复杂度只与顶点数 $n$ 有关（$O(n^2)$），适合稠密图；Kruskal 算法按边权排序并借助并查集判环，复杂度 $O(e \\log_2 e)$，适合稀疏图。"},
+          {"id":"qz_ds_08_x5","q":"关于无向连通带权图的最小生成树（MST）唯一性，下列说法正确的是（ ）。","options":["A. 任意无向连通带权图的最小生成树都是唯一的","B. 只要图中各边的权值互不相同，其最小生成树就一定唯一","C. 若图中存在权值相同的边，则其最小生成树一定不唯一","D. 不同的最小生成树，其边权总和可以不相等"],"answer":1,"explain":"各边权值互不相同是 MST 唯一的充分条件（但非必要条件，存在等权边时 MST 仍可能唯一）；所有 MST 的总权值必定相同。"},
+          {"id":"qz_ds_08_x6","q":"关于 Dijkstra 单源最短路径算法，下列说法错误的是（ ）。","options":["A. 适用于边权均为非负数的有向图或无向图","B. 算法按路径长度非递减的顺序依次求出源点到各顶点的最短路径","C. 朴素数组实现的时间复杂度为 $O(n^2)$","D. 若图中存在负权边但没有负权环，Dijkstra 算法仍能保证结果正确"],"answer":3,"explain":"Dijkstra 依赖“已选入集合的顶点最短路径不会再被后续路径松弛”的贪心性质，存在负权边时该性质被破坏，算法可能出错。"},
+          {"id":"qz_ds_08_x7","q":"关于有向图的拓扑排序，下列说法错误的是（ ）。","options":["A. 有向图存在拓扑排序的充要条件是该图为有向无环图（DAG）","B. 若某有向无环图的拓扑排序中，每一步入度为 0 的候选顶点都不止一个，则其拓扑序列不唯一","C. 拓扑排序只能使用基于入度的 Kahn 算法，不能利用 DFS 实现","D. 若有向图中存在环，则按 Kahn 算法最终输出的顶点数小于图的总顶点数"],"answer":2,"explain":"对有向无环图进行深度优先搜索（DFS），按顶点退出递归（访问完成）时间的逆序排列即可得到一个合法的拓扑序列。"},
+          {"id":"qz_ds_08_x8","q":"在 AOE 网的关键路径分析中，下列说法正确的是（ ）。","options":["A. 关键路径是从源点到汇点的最短路径","B. 关键活动是指最早开始时间 $e(i)$ 与最迟开始时间 $l(i)$ 相等的活动","C. 只要缩短任意一条关键路径上的任意一个关键活动，就一定能缩短整个工程的工期","D. AOE 网中只能存在唯一一条关键路径"],"answer":1,"explain":"关键路径是源点到汇点的最长路径，关键活动满足时间余量 $l(i) - e(i) = 0$。当存在多条关键路径时，必须同时缩短所有关键路径上的公共活动或各路径上的活动才能缩短总工期。"}
+        ]
             }
           ]
         },
@@ -3023,7 +3374,16 @@ void OutputBSTDesc(BSTNode* t) {
                   answer: 0,
                   explain: '9 结点折半判定树各层结点数：第 1 层 1 个、第 2 层 2 个、第 3 层 4 个、第 4 层 2 个。总比较次数 $= 1\\times 1 + 2\\times 2 + 3\\times 4 + 4\\times 2 = 25$，故 $ASL = \\frac{25}{9}$！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_09_x1","q":"对长度为 11 的有序表进行折半查找（取 mid = (low + high) / 2），在等概率条件下查找成功的平均查找长度 $\\text{ASL}_{\\text{succ}}$ 为（ ）。","options":["A. $2.8$","B. $3.0$","C. $3.2$","D. $3.5$"],"answer":1,"explain":"画出 11 个结点的折半查找判定树：第 1 层 1 个（6），第 2 层 2 个（3, 9），第 3 层 4 个（1, 4, 7, 10），第 4 层 4 个（2, 5, 8, 11）。总比较次数为 $1\\times1 + 2\\times2 + 4\\times3 + 4\\times4 = 33$，$\\text{ASL}_{\\text{succ}} = 33 / 11 = 3.0$。"},
+          {"id":"qz_ds_09_x2","q":"对长度为 $n$ 的查找表进行分块查找，均匀分成 $b$ 块，每块含 $s$ 个记录（$n = b \\cdot s$）。若索引表和块内均采用顺序查找，则查找成功的平均查找长度在 $s$ 取何值时最小？最小值为多少？（ ）","options":["A. $s = \\sqrt{n}$，最小值为 $\\sqrt{n} + 1$","B. $s = \\log_2 n$，最小值为 $\\log_2 n + 1$","C. $s = \\sqrt{n}$，最小值为 $\\frac{\\sqrt{n}}{2}$","D. $s = n/2$，最小值为 $\\frac{n}{2} + 1$"],"answer":0,"explain":"等概率下 $\\text{ASL} = \\frac{b+1}{2} + \\frac{s+1}{2} = \\frac{n/s + s}{2} + 1$，由均值不等式，当 $s = \\sqrt{n}$ 时取得最小值 $\\sqrt{n} + 1$。"},
+          {"id":"qz_ds_09_x3","q":"在二叉排序树（BST）中删除一个同时具有左子树和右子树的结点 p，标准处理方法是（ ）。","options":["A. 直接将 p 的左子树挂在 p 的父结点下，丢弃右子树","B. 用 p 的中序前驱（左子树最大结点）或中序后继（右子树最小结点）的值替换 p，再删除该前驱或后继结点","C. 用 p 的先序后继的值替换 p，再删除该先序后继","D. 将整个二叉排序树重新按原序列建树"],"answer":1,"explain":"用中序前驱或中序后继替换 p 可以保持 BST 的中序有序性，且前驱/后继结点最多只有一棵子树，删除操作退化为简单情形。"},
+          {"id":"qz_ds_09_x4","q":"向一棵平衡二叉树（AVL 树）插入新结点后导致失衡，若新结点插入在最小不平衡子树根结点的左孩子的右子树上，则应进行的调整旋转类型是（ ）。","options":["A. LL 旋转（单右旋）","B. RR 旋转（单左旋）","C. LR 旋转（先左旋后右旋）","D. RL 旋转（先右旋后左旋）"],"answer":2,"explain":"插入位置位于最小不平衡子树根的左（L）孩子的右（R）子树，属于 LR 型失衡，需先对左孩子左旋，再对根右旋。"},
+          {"id":"qz_ds_09_x5","q":"一棵高度为 5（根结点算第 1 层）的平衡二叉树（AVL 树），最少包含多少个结点？（ ）","options":["A. 7","B. 11","C. 12","D. 16"],"answer":2,"explain":"AVL 树最少结点数满足递推式 $N_1 = 1, N_2 = 2, N_h = N_{h-1} + N_{h-2} + 1$。依次算得 $N_3 = 4, N_4 = 7, N_5 = 12$。"},
+          {"id":"qz_ds_09_x6","q":"关于 $m$ 阶 B 树（$m \\ge 3$）的性质，下列说法错误的是（ ）。","options":["A. 树中每个结点至多有 $m$ 棵子树（至多 $m-1$ 个关键字）","B. 除根结点外的每个非叶结点至少有 $\\lceil m/2 \\rceil$ 棵子树","C. 所有失败结点（外部叶子结点）均位于同一层次","D. 根结点至少必须有 $\\lceil m/2 \\rceil$ 棵子树"],"answer":3,"explain":"在 $m$ 阶 B 树中，若根结点不是叶子结点，则根结点只需至少有 2 棵子树（至少 1 个关键字），不必满足 $\\lceil m/2 \\rceil$。"},
+          {"id":"qz_ds_09_x7","q":"设哈希表长为 11，哈希函数 $H(k) = k \\bmod 11$，采用线性探测再散列处理冲突。将关键字序列 $\\{19, 14, 23, 1, 68, 20\\}$ 依次插入空表后，等概率查找成功的平均查找长度 $\\text{ASL}_{\\text{succ}}$ 为（ ）。","options":["A. $1.33$","B. $1.5$","C. $1.67$","D. $2.0$"],"answer":1,"explain":"插入位置及探测次数：19->8(1次)，14->3(1次)，23->1(1次)，1->1冲突->2(2次)，68->2,3冲突->4(3次)，20->9(1次)。总探测次数 9，共 6 个元素，$\\text{ASL}_{\\text{succ}} = 9/6 = 1.5$。"},
+          {"id":"qz_ds_09_x8","q":"关于哈希表冲突解决方法的对比，下列说法正确的是（ ）。","options":["A. 线性探测法不会产生“聚集（堆积）”现象","B. 采用开放定址法删除元素时，可以直接将该槽位置为空，不影响后续查找","C. 链地址法（拉链法）不会产生同义词之间的聚集，且删除结点方便","D. 哈希表的平均查找长度完全取决于关键字个数 $n$，与装填因子 $\\alpha$ 无关"],"answer":2,"explain":"线性探测易产生一次聚集；开放定址法删除必须做逻辑删除标记否则会截断探测链；链地址法无聚集问题且删除方便；哈希表 ASL 主要取决于装填因子 $\\alpha$。"}
+        ]
             },
             {
               id: 'ds_10',
@@ -3105,7 +3465,16 @@ void HeapAdjust(int A[], int root, int size) {
                   answer: 1,
                   explain: '第 1 趟插 54：`[54, 76, 109, 34, 86]`；第 2 趟插 109：`[54, 76, 109, 34, 86]`；第 3 趟插 34（前 4 个有序，第 5 个 86 不动）：`[34, 54, 76, 109, 86]`！'
                 }
-              ]
+              ,
+          {"id":"qz_ds_10_x1","q":"下列四组内部排序算法中，全部属于稳定排序算法的一组是（ ）。","options":["A. 直接插入排序、冒泡排序、二路归并排序、基数排序","B. 直接插入排序、希尔排序、冒泡排序、二路归并排序","C. 冒泡排序、简单选择排序、二路归并排序、基数排序","D. 快速排序、堆排序、希尔排序、简单选择排序"],"answer":0,"explain":"常见稳定排序有直接插入、冒泡、二路归并和基数排序；不稳定排序为快速排序、希尔排序、简单选择排序和堆排序（口诀：快些选堆）。"},
+          {"id":"qz_ds_10_x2","q":"当待排序列已经基本有序时，下列排序算法中效率最高（接近 $O(n)$）和效率最差（退化为 $O(n^2)$，采用首元素作枢轴）的分别是（ ）。","options":["A. 堆排序 和 归并排序","B. 直接插入排序 和 快速排序","C. 快速排序 和 直接插入排序","D. 简单选择排序 和 堆排序"],"answer":1,"explain":"序列基本有序时，直接插入排序每趟只需极少比较和移动，接近 $O(n)$；固定选首元素作枢轴的快速排序每次划分极度不均，退化为 $O(n^2)$。"},
+          {"id":"qz_ds_10_x3","q":"无论待排序序列的初始排列状态如何，元素关键字之间的比较次数恒为 $\\frac{n(n-1)}{2}$ 的排序算法是（ ）。","options":["A. 直接插入排序","B. 冒泡排序（带提前结束标志）","C. 简单选择排序","D. 快速排序"],"answer":2,"explain":"简单选择排序第 $i$ 趟必须遍历剩余所有 $n-i$ 个元素寻找最小值，比较次数与初始序列完全无关，恒为 $\\frac{n(n-1)}{2}$。"},
+          {"id":"qz_ds_10_x4","q":"对关键字序列 $\\{49, 38, 65, 97, 76, 13, 27\\}$ 以首元素 49 为枢轴（pivot），采用双向扫描法进行一趟快速排序后，得到的序列是（ ）。","options":["A. $\\{27, 38, 13, 49, 76, 97, 65\\}$","B. $\\{13, 27, 38, 49, 65, 76, 97\\}$","C. $\\{27, 38, 13, 49, 65, 97, 76\\}$","D. $\\{38, 27, 13, 49, 76, 97, 65\\}$"],"answer":0,"explain":"首趟双指针挖坑过程：右找 27 填位 0，左找 65 填位 6，右找 13 填位 2，左找 97 填位 5，指针在位 3 相遇填入 49，得 $\\{27, 38, 13, 49, 76, 97, 65\\}$。"},
+          {"id":"qz_ds_10_x5","q":"对关键字序列 $\\{15, 25, 30, 10, 40, 20\\}$ 自底向上建立初始大根堆后，堆对应的层次序列为（ ）。","options":["A. $\\{40, 30, 25, 10, 15, 20\\}$","B. $\\{40, 25, 30, 10, 15, 20\\}$","C. $\\{40, 25, 30, 20, 15, 10\\}$","D. $\\{40, 15, 30, 10, 25, 20\\}$"],"answer":1,"explain":"从下标 3（值 30）开始向下调整：结点 3(30>20) 不变；结点 2(25) 与右孩子 5(40) 交换得 40 在位 2、25 在位 5；结点 1(15) 先与 40 交换，再下滤与 25 交换，最终得 $\\{40, 25, 30, 10, 15, 20\\}$。"},
+          {"id":"qz_ds_10_x6","q":"若需要从 10000 个无序整数中快速选出最大的前 10 个数，采用以下哪种排序思想效率最高？（ ）","options":["A. 冒泡排序","B. 堆排序","C. 二路归并排序","D. 直接插入排序"],"answer":1,"explain":"利用堆排序思想（建立容量为 10 的小根堆或建大根堆后仅弹出 10 次），时间复杂度仅为 $O(n \\log_2 10)$ 或 $O(n + 10 \\log_2 n)$，无需对全部元素排序。"},
+          {"id":"qz_ds_10_x7","q":"对关键字序列 $\\{49, 38, 65, 97, 76, 13, 27, 49\\}$ 取增量 $d = 4$ 进行一趟希尔排序后，得到的序列为（ ）。","options":["A. $\\{49, 13, 27, 49, 76, 38, 65, 97\\}$","B. $\\{13, 27, 49, 49, 38, 65, 76, 97\\}$","C. $\\{49, 38, 27, 49, 76, 13, 65, 97\\}$","D. $\\{49, 13, 65, 49, 76, 38, 27, 97\\}$"],"answer":0,"explain":"增量 $d=4$ 时分为 4 组：(49,76)->(49,76)，(38,13)->(13,38)，(65,27)->(27,65)，(97,49)->(49,97)，放回原位得 $\\{49, 13, 27, 49, 76, 38, 65, 97\\}$。"},
+          {"id":"qz_ds_10_x8","q":"关于二路归并排序与链式基数排序的复杂度特征，下列说法正确的是（ ）。","options":["A. 二路归并排序的最好、最坏和平均时间复杂度均为 $O(n \\log_2 n)$，辅助空间复杂度为 $O(n)$","B. 二路归并排序是原地排序算法，辅助空间复杂度为 $O(1)$","C. 基数排序属于基于关键字比较的排序算法，时间复杂度下界为 $\\Omega(n \\log_2 n)$","D. 对 $n$ 个 $d$ 位 $r$ 进制数进行基数排序，时间复杂度为 $O(n \\cdot d \\cdot r)$"],"answer":0,"explain":"二路归并排序时间复杂度恒为 $O(n \\log_2 n)$，需要 $O(n)$ 辅助数组；基数排序基于分配与收集（非比较），时间复杂度为 $O(d(n + r))$，链式基数排序辅助空间为 $O(r)$。"}
+        ]
             }
           ]
         }

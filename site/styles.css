@@ -973,15 +973,63 @@ code, pre {
   white-space: pre;
 }
 
-/* ---------- 速查表随堂交互选择题（零输入、纯点选） ---------- */
-.quiz-section {
-  background: var(--bg-subtle);
+/* ---------- 速查表随堂交互选择题（默认折叠不占位、零输入纯点选） ---------- */
+.quiz-fold {
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 12px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.quiz-fold-head {
+  width: 100%;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  border: none;
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.quiz-fold-head:hover {
+  background: var(--purple-soft);
+}
+
+.quiz-fold-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--purple);
+  flex-shrink: 0;
+}
+
+.quiz-fold-chev {
+  transition: transform 0.2s ease;
+  font-size: 11px;
+}
+
+.quiz-fold.open .quiz-fold-chev {
+  transform: rotate(90deg);
+}
+
+.quiz-section {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 11px 12px;
   flex-direction: column;
   gap: 10px;
+}
+
+.quiz-fold.open .quiz-section {
+  display: flex;
 }
 
 .quiz-card {
@@ -1074,7 +1122,7 @@ code, pre {
   color: var(--primary);
 }
 
-/* ---------- 学科交互式知识导图（纯 CSS + 树状连线，零外网依赖） ---------- */
+/* ---------- 学科 XMind 风格横向树状思维导图（纯 CSS 精准连线，零外网依赖） ---------- */
 .mindmap-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1102,9 +1150,13 @@ code, pre {
 
 .mindmap-body {
   display: none;
-  padding: 16px;
+  padding: 18px 16px;
   border-top: 1px solid var(--border);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mindmap-box.open .mindmap-body {
@@ -1121,97 +1173,202 @@ code, pre {
   color: var(--text-muted);
 }
 
-.mm-root {
+.xmind-canvas {
+  display: inline-flex;
+  align-items: center;
+  min-width: max-content;
+  padding: 6px 10px 6px 4px;
+}
+
+.xmind-root {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 10px;
+  padding: 11px 18px;
+  border-radius: 12px;
   background: linear-gradient(135deg, #2563eb, #7c3aed);
   color: #fff;
   font-weight: 800;
   font-size: 14.5px;
-  margin-bottom: 14px;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  margin-right: 26px;
+  flex-shrink: 0;
 }
 
-.mm-branches {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+.xmind-root::after {
+  content: '';
+  position: absolute;
+  right: -26px;
+  top: 50%;
+  width: 26px;
+  height: 2px;
+  background: var(--primary);
 }
 
-.mm-branch {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--primary);
-  border-radius: 11px;
-  padding: 11px 13px;
+.xmind-branches {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
-.mm-branch[data-tone="purple"] { border-left-color: var(--purple); }
-.mm-branch[data-tone="success"] { border-left-color: var(--success); }
-.mm-branch[data-tone="warning"] { border-left-color: var(--warning); }
-.mm-branch[data-tone="danger"] { border-left-color: var(--danger); }
-
-.mm-branch-title {
+.xmind-branch {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 13.8px;
-  font-weight: 800;
+  padding: 7px 0 7px 26px;
+}
+
+/* 一级分支左侧树状连线 */
+.xmind-branch::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.xmind-branch:first-child::before {
+  top: 50%;
+}
+
+.xmind-branch:last-child::before {
+  bottom: 50%;
+}
+
+.xmind-branch:only-child::before {
+  display: none;
+}
+
+.xmind-branch::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 26px;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.xmind-topic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--primary);
+  background: var(--surface);
   color: var(--text);
-  background: none;
-  border: none;
-  padding: 0;
-  text-align: left;
+  font-size: 13.2px;
+  font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  margin-right: 22px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-.mm-branch-title:hover {
-  color: var(--primary);
+.xmind-topic:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
-.mm-weight {
-  font-size: 11px;
+.xmind-topic::after {
+  content: '';
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  width: 22px;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.xmind-branch[data-tone="purple"] .xmind-topic { border-color: var(--purple); }
+.xmind-branch[data-tone="success"] .xmind-topic { border-color: var(--success); }
+.xmind-branch[data-tone="warning"] .xmind-topic { border-color: var(--warning); }
+.xmind-branch[data-tone="danger"] .xmind-topic { border-color: var(--danger); }
+
+.xmind-weight {
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 99px;
   background: var(--bg-subtle);
   color: var(--text-muted);
-  white-space: nowrap;
 }
 
-.mm-nodes {
+.xmind-leaves {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
 }
 
-.mm-node {
+.xmind-leaf-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 3.5px 0 3.5px 20px;
+}
+
+.xmind-leaf-wrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--border-strong);
+}
+
+.xmind-leaf-wrap:first-child::before {
+  top: 50%;
+}
+
+.xmind-leaf-wrap:last-child::before {
+  bottom: 50%;
+}
+
+.xmind-leaf-wrap:only-child::before {
+  display: none;
+}
+
+.xmind-leaf-wrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 20px;
+  height: 1.5px;
+  background: var(--border-strong);
+}
+
+.xmind-leaf {
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 7px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  background: var(--surface);
   color: var(--text);
   font-size: 12.2px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.14s ease;
 }
 
-.mm-node:hover {
+.xmind-leaf:hover {
   border-color: var(--primary);
   background: var(--primary-soft);
   color: var(--primary);
-  transform: translateY(-1px);
+}
+
+.xmind-tip {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  margin-top: 8px;
 }
 
 @keyframes cardPulse {
