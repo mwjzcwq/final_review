@@ -827,6 +827,22 @@ $$i_C = C\frac{du_C}{dt},\quad u_L = L\frac{di_L}{dt},\quad W_C = \frac{1}{2}Cu_
               pitfalls: [
                 '真题 A T2 刻意设为“非关联参考方向”，此时 $i_C = -C\\frac{du_C}{dt}$，漏负号直接丢 5 分！',
                 '真题 B T1 问“电阻 $R_1$ 产生的功率”：电阻只吸收不产生，故“产生功率”必为负值（$-I^2R_1$）！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ca_01',
+                  q: '【本校模拟一 T1】基尔霍夫定律（KCL/KVL）的适用范围是（）',
+                  options: ['A. 线性时不变电路', 'B. 集中参数电路', 'C. 分布参数电路', 'D. 仅直流电阻电路'],
+                  answer: 1,
+                  explain: 'KCL 与 KVL 仅由电路拓扑结构决定，与元件是线性还是非线性、时变还是时不变无关，适用于一切集中参数电路。'
+                },
+                {
+                  id: 'qz_ca_02',
+                  q: '【西电真题 B T1 改编】某 $1\\,\\Omega$ 电阻流过 $1\\,\\text{A}$ 电流，则该电阻“产生”的功率为（）',
+                  options: ['A. $1\\,\\text{W}$', 'B. $-1\\,\\text{W}$', 'C. $0\\,\\text{W}$', 'D. $2\\,\\text{W}$'],
+                  answer: 1,
+                  explain: '电阻是耗能元件，吸收功率 $P_{\\text{吸}} = I^2 R = +1\\,\\text{W}$，因此其“产生（发出）”的功率为 $-1\\,\\text{W}$！审题务必看清“吸收”还是“产生”。'
+                }
               ]
             },
             {
@@ -902,7 +918,16 @@ $$\text{模匹配(仅纯电阻 }R_L\text{)}:\; R_L = |Z_0| = \sqrt{R_0^2+X_0^2},
                 '振幅 vs 有效值致命坑！若题干给 $u_s(t) = \\cos(t)\\,\\text{V}$，振幅 $U_m=1$，有效值 $U=1/\\sqrt{2}$，此时 $P_{L\\max} = U_{ocm}^2/(8R_0)$！',
                 '模拟二 T20(2) 反套路陷阱：若负载固定、改变“电源侧串联电阻 $R_1$”，严禁套用 $R_L=R_0$，应直接列 $P_L(R_1)$，常取 $R_1=0\\,\\Omega$！'
               ],
-              example: String.raw`真题 B T12（含 CCCS $0.5\dot{I}_1$）：置零 $\dot{U}_s$ 外加电源得 $Z_0 = 3-j3\,\Omega$，共轭匹配 $Z_L = 3+j3\,\Omega$；开路得 $\dot{U}_{oc}=6\angle -45^\circ\,\text{V}$，故 $P_{L\max}=6^2/(4\times 3)=3\,\text{W}$。`
+              example: String.raw`真题 B T12（含 CCCS $0.5\dot{I}_1$）：置零 $\dot{U}_s$ 外加电源得 $Z_0 = 3-j3\,\Omega$，共轭匹配 $Z_L = 3+j3\,\Omega$；开路得 $\dot{U}_{oc}=6\angle -45^\circ\,\text{V}$，故 $P_{L\max}=6^2/(4\times 3)=3\,\text{W}$。`,
+              quiz: [
+                {
+                  id: 'qz_ca_03',
+                  q: '【正弦最大功率核心题】某含源一端口网络戴维南等效为 $\\dot{U}_{oc} = 10\\angle 0^\\circ\\,\\text{V}$（有效值），$Z_0 = (3 + j4)\\,\\Omega$。若负载仅为可变纯电阻 $R_L$，则 $R_L$ 取何值时获最大功率？',
+                  options: ['A. $3\\,\\Omega$', 'B. $4\\,\\Omega$', 'C. $5\\,\\Omega$', 'D. $7\\,\\Omega$'],
+                  answer: 2,
+                  explain: '注意审题！本题负载是“纯电阻 $R_L$”，应采用模匹配 $R_L = |Z_0| = \\sqrt{3^2+4^2} = 5\\,\\Omega$（只有任意复阻抗负载 $Z_L$ 可调时才取共轭匹配 $3-j4\\,\\Omega$）。'
+                }
+              ]
             }
           ]
         },
@@ -927,7 +952,16 @@ $$\tau_{RC} = R_0 C,\qquad \tau_{RL} = \frac{L}{R_0},\qquad u_C(t_{0+})=u_C(t_{0
                 '非状态变量的零状态响应 $i_{zs}(0_+)$ 不一定为 0！绝不能盲目套 $i(\\infty)(1-e^{-t/\\tau})$，应先求 $u_{Czs}(t)$ 再求支路电流，或画出零状态 $0_+$ 电路实算！',
                 '二次换路求电容电流 $i_C(t)$ 时，每次换路都会跳变，务必先求 $u_C(t)$ 再由 $i_C = C\\frac{du_C}{dt}$ 分段求导。'
               ],
-              example: String.raw`真题 A T11：$t<0$ 得 $u_C(0_-)=\frac{10}{3}\,\text{V}$；$0\le t<4\,\text{s}$ 放电 $\tau_1=2\,\text{s} \Rightarrow i_C(t)=-\frac{5}{3}e^{-t/2}\,\text{A}$；$t\ge 4\,\text{s}$ 时 $u_C(4_+)=\frac{10}{3}e^{-2}, u_C(\infty)=2, \tau_2=1\,\text{s} \Rightarrow i_C(t)\approx 1.549e^{-(t-4)}\,\text{A}$。`
+              example: String.raw`真题 A T11：$t<0$ 得 $u_C(0_-)=\frac{10}{3}\,\text{V}$；$0\le t<4\,\text{s}$ 放电 $\tau_1=2\,\text{s} \Rightarrow i_C(t)=-\frac{5}{3}e^{-t/2}\,\text{A}$；$t\ge 4\,\text{s}$ 时 $u_C(4_+)=\frac{10}{3}e^{-2}, u_C(\infty)=2, \tau_2=1\,\text{s} \Rightarrow i_C(t)\approx 1.549e^{-(t-4)}\,\text{A}$。`,
+              quiz: [
+                {
+                  id: 'qz_ca_04',
+                  q: '【一阶电路概念高频】在一阶 RC 电路换路瞬间（$t = 0_+$），下列物理量中一定不能发生跳变的是（）',
+                  options: ['A. 电容电流 $i_C$', 'B. 电容电压 $u_C$', 'C. 电阻电压 $u_R$', 'D. 电源电流 $i_s$'],
+                  answer: 1,
+                  explain: '由换路定则（能量不能突变），电容电压 $u_C(0_+)=u_C(0_-)$、电感电流 $i_L(0_+)=i_L(0_-)$ 不能跳变；其余非状态变量（$i_C, u_L, u_R$）均可跳变！'
+                }
+              ]
             }
           ]
         },
@@ -965,7 +999,16 @@ $$\text{带宽：} B_f = \frac{f_0}{Q}\ (\text{Hz}),\quad B_\omega = \frac{\omeg
                 '绝对禁止把外并电阻 $R\'$ 直接和线圈串联电阻 $r$ 并联！必须和等效并联电阻 $R_p$ 并联！',
                 '区分串联谐振（$Q=\\rho/R$，$f>f_0$ 感性，$U_L=U_C=QU_s$）与简单并联谐振（$Q=R/\\rho$）。'
               ],
-              example: String.raw`真题 B T13：$L=100\,\mu\text{H}, C=100\,\text{pF}, r=10\,\Omega \Rightarrow f_0\approx 1.59\,\text{MHz}, \rho=10^3\,\Omega, R_p=100\,\text{k}\Omega, Q=100, B=15.9\,\text{kHz}$；扩宽至 $B'=31.8\,\text{kHz} \Rightarrow Q'=50 \Rightarrow R_p//R'=50\,\text{k}\Omega \Rightarrow R'=100\,\text{k}\Omega$。`
+              example: String.raw`真题 B T13：$L=100\,\mu\text{H}, C=100\,\text{pF}, r=10\,\Omega \Rightarrow f_0\approx 1.59\,\text{MHz}, \rho=10^3\,\Omega, R_p=100\,\text{k}\Omega, Q=100, B=15.9\,\text{kHz}$；扩宽至 $B'=31.8\,\text{kHz} \Rightarrow Q'=50 \Rightarrow R_p//R'=50\,\text{k}\Omega \Rightarrow R'=100\,\text{k}\Omega$。`,
+              quiz: [
+                {
+                  id: 'qz_ca_05',
+                  q: '【西电真题 B T13 浓缩】高 $Q$ 并联谐振电路原等效并联谐振电阻 $R_p = 100\\,\\text{k}\\Omega$、通频带 $B = 15.9\\,\\text{kHz}$。欲将带宽扩大一倍至 $31.8\\,\\text{kHz}$，需在两端并联多大的外接电阻 $R\'$？',
+                  options: ['A. $50\\,\\text{k}\\Omega$', 'B. $100\\,\\text{k}\\Omega$', 'C. $200\\,\\text{k}\\Omega$', 'D. $10\\,\\Omega$'],
+                  answer: 1,
+                  explain: '带宽加倍 $\\Rightarrow Q\' = Q/2 \\Rightarrow$ 总并联电阻 $R_p // R\' = R_p / 2 = 50\\,\\text{k}\\Omega$，解得 $R\' = R_p = 100\\,\\text{k}\\Omega$！（千万别拿 $R\'$ 去和线圈串联电阻 $r$ 并联！）。'
+                }
+              ]
             }
           ]
         },
@@ -986,7 +1029,16 @@ $$\text{理想变压器 }(n:1):\; \dot{U}_1 = \pm n\dot{U}_2,\quad \dot{I}_1 = \
                 '理想变压器同名端反置（一上一下）时 $\\dot{U}_2 = -\\dot{U}_1/n$，相位差 $180^\\circ$（模拟一 T8 选 $9\\angle 180^\\circ\\,\\text{V}$）。',
                 '有跨接电阻连在原副边之间时（模拟二 T14），不能用 $n^2 Z_L$，需直接用约束方程 $u_1=nu_2, i_1=-i_2/n$ 列式。'
               ],
-              example: String.raw`真题 A T8：左 $8\,\text{H},5\,\text{H}(M=2)$ 同侧并得 $\frac{40-4}{13-4}=4\,\text{H}$；右 $11\,\text{H},3\,\text{H}(M=1)$ 异侧并得 $\frac{33-1}{14+2}=2\,\text{H}$；串联总 $L_{ab}=6\,\text{H}$。`
+              example: String.raw`真题 A T8：左 $8\,\text{H},5\,\text{H}(M=2)$ 同侧并得 $\frac{40-4}{13-4}=4\,\text{H}$；右 $11\,\text{H},3\,\text{H}(M=1)$ 异侧并得 $\frac{33-1}{14+2}=2\,\text{H}$；串联总 $L_{ab}=6\,\text{H}$。`,
+              quiz: [
+                {
+                  id: 'qz_ca_06',
+                  q: '【本校模拟一 T8 改编】理想变压器原副边变比 $1:2$，原边电压 $\\dot{U}_1 = 4.5\\angle 0^\\circ\\,\\text{V}$，且原副边同名端一上一下反置，则副边电压 $\\dot{U}_2$ 等于（）',
+                  options: ['A. $9\\angle 0^\\circ\\,\\text{V}$', 'B. $9\\angle 180^\\circ\\,\\text{V}$', 'C. $2.25\\angle 0^\\circ\\,\\text{V}$', 'D. $2.25\\angle 180^\\circ\\,\\text{V}$'],
+                  answer: 1,
+                  explain: '变比 $1:2$ 升压 2 倍得幅值 $9\\,\\text{V}$；因同名端反置，极性相反，$\\dot{U}_2 = -2\\dot{U}_1 = 9\\angle 180^\\circ\\,\\text{V}$！'
+                }
+              ]
             },
             {
               id: 'ca_10',
@@ -1033,7 +1085,16 @@ $$U_a - U_b = \int_a^b \vec{E}\cdot d\vec{l},\qquad A_{ab} = q(U_a - U_b) = -\De
                 '【原题池必背】立方体顶角放点电荷 $q$，求一个不相邻侧面的电通量：补成 $2\\times 2\\times 2$ 大立方体得 $\\Phi = \\frac{1}{8}\\cdot\\frac{1}{3}\\cdot\\frac{q}{\\varepsilon_0} = \\frac{q}{24\\varepsilon_0}$（2022秋填空1 & 模拟二选择11）！',
                 '移动负电荷（电子）时，$A_{ab} = (-e)(U_a - U_b)$，电势升高反而电场力做正功、电势能减小！'
               ],
-              example: String.raw`2021 计算 1：半径 $R$ 球体 $\rho = A/r$。$r<R$ 时 $q_{\text{in}}=\int_0^r \frac{A}{r'}4\pi r'^2 dr'=2\pi A r^2 \Rightarrow E=\frac{A}{2\varepsilon_0}$（常量！）；$r>R$ 时 $q_{\text{in}}=2\pi A R^2 \Rightarrow E=\frac{AR^2}{2\varepsilon_0 r^2}$。`
+              example: String.raw`2021 计算 1：半径 $R$ 球体 $\rho = A/r$。$r<R$ 时 $q_{\text{in}}=\int_0^r \frac{A}{r'}4\pi r'^2 dr'=2\pi A r^2 \Rightarrow E=\frac{A}{2\varepsilon_0}$（常量！）；$r>R$ 时 $q_{\text{in}}=2\pi A R^2 \Rightarrow E=\frac{AR^2}{2\varepsilon_0 r^2}$。`,
+              quiz: [
+                {
+                  id: 'qz_ph_01',
+                  q: '【2022秋填空1 & 模拟二选11 复用原题】真空中一立方体某顶角处放有点电荷 $q$，则穿过与该顶角不相邻的任一侧面的电通量 $\\Phi_e$ 为（）',
+                  options: ['A. $\\frac{q}{6\\varepsilon_0}$', 'B. $\\frac{q}{8\\varepsilon_0}$', 'C. $\\frac{q}{24\\varepsilon_0}$', 'D. $\\frac{q}{48\\varepsilon_0}$'],
+                  answer: 2,
+                  explain: '用 8 个相同立方体将点电荷 $q$ 包在 $2\\times 2\\times 2$ 大立方体中心：大立方体总通量 $\\frac{q}{\\varepsilon_0}$，平均分给 6 个大面（每个大面由 4 个小面组成），共 24 个等价小面，故每个不相邻小面通量为 $\\frac{q}{24\\varepsilon_0}$！'
+                }
+              ]
             },
             {
               id: 'ph_02',
@@ -1066,7 +1127,16 @@ $$w_m = \frac{1}{2}\vec{B}\cdot\vec{H} = \frac{1}{2}\mu H^2 = \frac{B^2}{2\mu},\
                 '【原题池必背】无限长圆柱直导线单位长度“内部”磁能为 $\\frac{\\mu_0 I^2}{16\\pi}$（2022秋选择5，注意是 $16\\pi$ 不是 $8\\pi$！）。',
                 '洛伦兹力 $\\vec{F}=q\\vec{v}\\times\\vec{B}$ 遇电子务必记得 $q=-e$ 方向反向！'
               ],
-              example: String.raw`【模拟三 & 真题二复用原题】同轴电缆（内半径 $R_1$，外导体 $R_2\sim R_3$，$\mu_r=1$，中间充介质 $\mu$，等值反向电流 $I$）：(1) $R_2<r<R_3$ 包围净电流 $I\frac{R_3^2-r^2}{R_3^2-R_2^2} \Rightarrow B = \frac{\mu_0 I(R_3^2-r^2)}{2\pi r(R_3^2-R_2^2)}$；(2) $R_1<r<R_2$ 磁能密度 $w_m = \frac{1}{2}\mu H^2 = \frac{\mu I^2}{8\pi^2 r^2}$。`
+              example: String.raw`【模拟三 & 真题二复用原题】同轴电缆（内半径 $R_1$，外导体 $R_2\sim R_3$，$\mu_r=1$，中间充介质 $\mu$，等值反向电流 $I$）：(1) $R_2<r<R_3$ 包围净电流 $I\frac{R_3^2-r^2}{R_3^2-R_2^2} \Rightarrow B = \frac{\mu_0 I(R_3^2-r^2)}{2\pi r(R_3^2-R_2^2)}$；(2) $R_1<r<R_2$ 磁能密度 $w_m = \frac{1}{2}\mu H^2 = \frac{\mu I^2}{8\pi^2 r^2}$。`,
+              quiz: [
+                {
+                  id: 'qz_ph_02',
+                  q: '【2022秋选5原题】半径为 $R$ 的无限长直圆柱导体均匀通电流 $I$，则单位长度导体“内部”存储的磁场能量为（）',
+                  options: ['A. $\\frac{\\mu_0 I^2}{4\\pi}$', 'B. $\\frac{\\mu_0 I^2}{8\\pi}$', 'C. $\\frac{\\mu_0 I^2}{16\\pi}$', 'D. $\\frac{\\mu_0 I^2}{32\\pi}$'],
+                  answer: 2,
+                  explain: '内部 $B = \\frac{\\mu_0 I r}{2\\pi R^2}$，单位长度内磁能 $\\frac{W_m}{l} = \\int_0^R \\frac{B^2}{2\\mu_0}\\cdot 2\\pi r\\,dr = \\frac{\\mu_0 I^2}{4\\pi R^4}\\int_0^R r^3 dr = \\frac{\\mu_0 I^2}{16\\pi}$（切记是 $16\\pi$ 不是 $8\\pi$！）。'
+                }
+              ]
             }
           ]
         },
@@ -1089,7 +1159,21 @@ $$M_{12} = M_{21} = M = \frac{\Psi_{21}}{I_1},\quad L_{\text{串}} = L_1 + L_2 \
                 '木环与铜环处于相同变化磁场中，感生电动势完全相等（木环只是没有感应电流！模拟三 & 真题二原题）。',
                 '导体棒绕中间某点 $C$ 转动时，两端电势差 $U_A - U_B = \\frac{1}{2}B\\omega(L_{CA}^2 - L_{CB}^2)$，注意平方差而不是长度差平方！'
               ],
-              example: String.raw`2022秋计算 3：直导线通 $I(t)=I_0 e^{-\lambda t}$，距导线 $a$ 处宽 $b$ 滑棒以 $v$ 滑动。$\Phi(t)=\frac{\mu_0 I_0 v}{2\pi}\ln(\frac{a+b}{a})\,t e^{-\lambda t}$，求导得 $\varepsilon_i = -\frac{\mu_0 I_0 v}{2\pi}\ln(\frac{a+b}{a})e^{-\lambda t}(1-\lambda t)$，须分 $t<1/\lambda$（逆时针）与 $t>1/\lambda$（顺时针）作答！`
+              example: String.raw`2022秋计算 3：直导线通 $I(t)=I_0 e^{-\lambda t}$，距导线 $a$ 处宽 $b$ 滑棒以 $v$ 滑动。$\Phi(t)=\frac{\mu_0 I_0 v}{2\pi}\ln(\frac{a+b}{a})\,t e^{-\lambda t}$，求导得 $\varepsilon_i = -\frac{\mu_0 I_0 v}{2\pi}\ln(\frac{a+b}{a})e^{-\lambda t}(1-\lambda t)$，须分 $t<1/\lambda$（逆时针）与 $t>1/\lambda$（顺时针）作答！`,
+              quiz: [
+                {
+                  id: 'qz_ph_03',
+                  q: '【模拟三选4 & 真题二选4 复用原题】形状和大小完全相同的铜环与木环，处于同一均匀变化的磁场中，则两环中（）',
+                  options: [
+                    'A. 铜环有感生电动势，木环无感生电动势',
+                    'B. 两环感生电动势大小相等，但木环无感应电流',
+                    'C. 两环均有相同的感生电动势和感应电流',
+                    'D. 两环均无感生电动势'
+                  ],
+                  answer: 1,
+                  explain: '感生电动势由变化磁场激发的感生电场决定，只与磁通变化率有关，与环的材质无关！故木环与铜环感生电动势完全相等，只是木环电阻无穷大没有感应电流。'
+                }
+              ]
             }
           ]
         },
@@ -1111,7 +1195,21 @@ $$m = \gamma m_0,\quad E_k = (\gamma - 1)m_0 c^2,\quad E^2 = (pc)^2 + (m_0 c^2)^
                 '两同质量粒子相向等速 $v$ 碰撞合二为一，静止质量 $M_0 = 2\\gamma m_0$（动能转化为了静质量，不是 $2m_0$！）。',
                 '速算勾股数：$u=0.6c \\Rightarrow \\sqrt{1-\\beta^2}=0.8, \\gamma=1.25$；$u=0.8c \\Rightarrow \\sqrt{1-\\beta^2}=0.6, \\gamma=5/3$。'
               ],
-              example: String.raw`2022秋计算 4：飞船 $u=0.8c$，船上测光脉冲从船尾到船头 $\Delta t'=3\times 10^{-7}\,\text{s}$。(1) 固有长 $L_0=c\Delta t'=90\,\text{m}$；(2) 地球测船长 $L=90\times 0.6=54\,\text{m}$；(3) 地球测两事件空间间隔 $\Delta x = \frac{90 + 0.8c\cdot(90/c)}{0.6} = 270\,\text{m}$。`
+              example: String.raw`2022秋计算 4：飞船 $u=0.8c$，船上测光脉冲从船尾到船头 $\Delta t'=3\times 10^{-7}\,\text{s}$。(1) 固有长 $L_0=c\Delta t'=90\,\text{m}$；(2) 地球测船长 $L=90\times 0.6=54\,\text{m}$；(3) 地球测两事件空间间隔 $\Delta x = \frac{90 + 0.8c\cdot(90/c)}{0.6} = 270\,\text{m}$。`,
+              quiz: [
+                {
+                  id: 'qz_ph_04',
+                  q: '【2022秋选10原题】一静止质量为 $m_0$、静止体积为 $V_0$ 的立方体，沿其一条棱的方向以高速 $v$ 运动，则静止观察者测得该立方体的密度 $\\rho$ 为（）',
+                  options: [
+                    'A. $\\frac{m_0}{V_0}$',
+                    'B. $\\frac{m_0}{V_0\\sqrt{1-v^2/c^2}}$',
+                    'C. $\\frac{m_0}{V_0(1-v^2/c^2)}$',
+                    'D. $\\frac{m_0\\sqrt{1-v^2/c^2}}{V_0}$'
+                  ],
+                  answer: 2,
+                  explain: '运动质量 $m = \\gamma m_0$，沿运动方向长度收缩导致体积 $V = V_0 / \\gamma$，故密度 $\\rho = \\frac{m}{V} = \\gamma^2 \\frac{m_0}{V_0} = \\frac{m_0}{V_0(1-v^2/c^2)}$！'
+                }
+              ]
             }
           ]
         },
@@ -1144,7 +1242,23 @@ $$\text{四个量子数：} n=1,2,\dots;\; l=0\sim n-1;\; m_l=0,\pm 1,\dots,\pm 
                 '波函数整体乘以放大倍数 $D$ 时，经归一化后粒子空间分布概率不变！（模拟二选择15原题坑）。',
                 '三角降幂必背：$\\sin^2\\theta = \\frac{1-\cos 2\\theta}{2}$，$\\cos^2\\theta = \\frac{1+\cos 2\\theta}{2}$。'
               ],
-              example: String.raw`【四套卷反复复现神题】对称势阱 $[-a,a]$ 中 $\psi(x)=\frac{1}{\sqrt{a}}\cos\frac{3\pi x}{2a}$：(1) $x=\frac{5a}{6}$ 处概率密度 $|\psi|^2 = \frac{1}{a}\cos^2(\frac{5\pi}{4}) = \frac{1}{2a}$；(2) $[-a/6,a/6]$ 区间概率 $P=\frac{1}{2a}\int_{-a/6}^{a/6}(1+\cos\frac{3\pi x}{a})dx = \frac{1}{6}+\frac{1}{3\pi}$！`
+              example: String.raw`【四套卷反复复现神题】对称势阱 $[-a,a]$ 中 $\psi(x)=\frac{1}{\sqrt{a}}\cos\frac{3\pi x}{2a}$：(1) $x=\frac{5a}{6}$ 处概率密度 $|\psi|^2 = \frac{1}{a}\cos^2(\frac{5\pi}{4}) = \frac{1}{2a}$；(2) $[-a/6,a/6]$ 区间概率 $P=\frac{1}{2a}\int_{-a/6}^{a/6}(1+\cos\frac{3\pi x}{a})dx = \frac{1}{6}+\frac{1}{3\pi}$！`,
+              quiz: [
+                {
+                  id: 'qz_ph_05',
+                  q: '【2021填空9 & 2022秋选6 复用原题】用频率为 $\\nu$ 的单色光照射某金属，光电子最大初动能为 $E_{km}$。若改用频率为 $2\\nu$ 的单色光照射同一金属，则最大初动能变为（）',
+                  options: ['A. $2E_{km}$', 'B. $h\\nu + E_{km}$', 'C. $h\\nu - E_{km}$', 'D. $2h\\nu + E_{km}$'],
+                  answer: 1,
+                  explain: '由爱因斯坦光电方程 $h\\nu = E_{km} + A$ 得逸出功 $A = h\\nu - E_{km}$；改用 $2\\nu$ 光照射时 $E_{km}\' = 2h\\nu - A = 2h\\nu - (h\\nu - E_{km}) = h\\nu + E_{km}$！绝不是 $2E_{km}$！'
+                },
+                {
+                  id: 'qz_ph_06',
+                  q: '【高频量子数】主量子数 $n = 4$ 的电子壳层（N 壳层）最多可容纳多少个电子？',
+                  options: ['A. 8', 'B. 18', 'C. 32', 'D. 50'],
+                  answer: 2,
+                  explain: '由泡利不相容原理，主量子数为 $n$ 的壳层最多容纳 $2n^2$ 个电子；代入 $n=4$ 得 $2 \\times 4^2 = 32$ 个。'
+                }
+              ]
             }
           ]
         }
@@ -1187,6 +1301,15 @@ $$\text{圈 0 得 } \overline{F} = Q_1 + Q_2 + \dots \implies F_{\text{与或非
               pitfalls: [
                 '卡诺图行列顺序严格为格雷码 `00, 01, 11, 10`，左右边界和上下边界相邻！',
                 '教材模拟一 Q1.6 印刷勘误提醒：$F(A,B,C)=\\prod M(0,2,4,5,6)$ 的正确最小项是 $\\sum m(1,3,7)$（原书误印成 1,3,6）。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_dl_01',
+                  q: '【模拟一 Q1.6 纠错版】已知三变量逻辑函数 $F(A,B,C) = \\prod M(0,2,4,5,6)$，则其标准与或式（最小项之和）为（）',
+                  options: ['A. $\\sum m(1,3,6)$', 'B. $\\sum m(1,3,7)$', 'C. $\\sum m(0,2,4,5,6)$', 'D. $\\sum m(1,2,7)$'],
+                  answer: 1,
+                  explain: '三变量全部编号为 $0\\sim 7$，最小项集合与最大项集合严格互补：$\\{0..7\\} \\setminus \\{0,2,4,5,6\\} = \\{1,3,7\\}$！'
+                }
               ]
             }
           ]
@@ -1223,6 +1346,20 @@ $$\text{1位比较器：} F_{A>B}=S_{A>B}+S_{A=B}A\overline{B},\quad F_{A=B}=S_{
                 '利用补码减法恒等式把全部 4 种运算统一改写成 $S = A + Y + C_{\\text{in}}$ 形式。',
                 '对照 $(S_1, S_0)$ 列出 $C_{\\text{in}}$ 与逐位输入 $Y_i$ 的真值表并化简：上例中 $C_{\\text{in}} = S_1 \\oplus S_0$，$Y_i = S_0\\overline{B_i} + S_1\\overline{S_0}B_i$（或用 8 个 4选1 MUX 选通 $0, \\overline{B_i}, B_i, \\overline{B_i}$）。',
                 '画出完整模块框图，标清 8 位总线位宽 `[7:0]` 与进位端！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_dl_02',
+                  q: '【2021 真题三.2 精简】用单颗 8 位全加器（$S = A + Y + C_{\\text{in}}$）实现 8 位补码减法 $A - B$ 时，应设置（）',
+                  options: [
+                    'A. $Y = \\overline{B},\\ C_{\\text{in}} = 0$',
+                    'B. $Y = \\overline{B},\\ C_{\\text{in}} = 1$',
+                    'C. $Y = B,\\ C_{\\text{in}} = 1$',
+                    'D. $Y = 0,\\ C_{\\text{in}} = 1$'
+                  ],
+                  answer: 1,
+                  explain: '补码减法恒等式：$A - B \\equiv A + \\overline{B} + 1 \\pmod{2^8}$，因此加数端送 $\\overline{B}$、最低位进位输入 $C_{\\text{in}} = 1$；若算 $A-B-1$ 则置 $C_{\\text{in}}=0$！'
+                }
               ]
             }
           ]
@@ -1246,6 +1383,20 @@ $$\text{Mealy型: } Z = f(Q^n, X)\ (\text{同拍输出, }k\text{位常需}k\text
               pitfalls: [
                 '画触发器波形图先看时钟符号：无圆圈 `>` 上升沿触发，有圆圈 `o>` 下降沿触发，仅看有效沿到来前一瞬间的输入值！',
                 '序列检测审清“可重叠”还是“不可重叠”：若不可重叠，$S_3\\xrightarrow{1/1}S_0$；可重叠则回到 $S_1$！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_dl_03',
+                  q: '【2021 真题二.2 精简】设计“1101”可重叠 Mealy 型序列检测器（$S_0$:无, $S_1$:1, $S_2$:11, $S_3$:110），当处于 $S_3$ 且收到输入 `1` 时，输出与次态分别为（）',
+                  options: [
+                    'A. 输出 1，次态 $S_0$',
+                    'B. 输出 1，次态 $S_1$',
+                    'C. 输出 0，次态 $S_1$',
+                    'D. 输出 1，次态 $S_2$'
+                  ],
+                  answer: 1,
+                  explain: '收到第 4 位 `1` 立即凑成 `1101`，Mealy 型同拍输出 `1`；因为题目要求“可重叠”，这个末尾的 `1` 同时充当下一个序列的起始 `1`，故次态跳回 $S_1$！'
+                }
               ]
             }
           ]
@@ -1270,7 +1421,16 @@ $$\text{74LS160 进位: } O_C = Q_D Q_A T,\qquad \text{74LS161 进位: } O_C = Q
               pitfalls: [
                 '同步置数 vs 异步清零相差 1 个状态！例如从 `0000` 计到 `0110`(6) 时触发 $\\overline{LD}=0$ 同步置零，因 `0110` 是稳定有效态，模值 $M=6-0+1=7$；若是异步清零 $\\overline{C_r}=0$，则 `0110` 瞬间归零不计入有效态，模值 $M=6$！'
               ],
-              example: String.raw`模拟二填空 7：双片 74LS160 同步级联，高位进位 $O_C'$ 取反接两片 $\overline{LD}$。低位预置 $ABCD=1100 \Rightarrow DCBA=0011=3$，高位 $A'B'C'D'=0110 \Rightarrow D'C'B'A'=0110=6$，初值 $N_0=63$，计到 $99$ 置数 $\Rightarrow M = 99-63+1 = 37$；若要 $M=60$，则 $N_0=100-60=40$（高位 0100、低位 0000）。`
+              example: String.raw`模拟二填空 7：双片 74LS160 同步级联，高位进位 $O_C'$ 取反接两片 $\overline{LD}$。低位预置 $ABCD=1100 \Rightarrow DCBA=0011=3$，高位 $A'B'C'D'=0110 \Rightarrow D'C'B'A'=0110=6$，初值 $N_0=63$，计到 $99$ 置数 $\Rightarrow M = 99-63+1 = 37$；若要 $M=60$，则 $N_0=100-60=40$（高位 0100、低位 0000）。`,
+              quiz: [
+                {
+                  id: 'qz_dl_04',
+                  q: '【模拟一大题六精简】74LS161 同步置数预置 `DCBA=0000`，当计到 `0110`（十进制 6）时使 $\\overline{LD}=0$，则该电路构成（）',
+                  options: ['A. 模 5 计数器', 'B. 模 6 计数器', 'C. 模 7 计数器', 'D. 模 8 计数器'],
+                  answer: 2,
+                  explain: '同步置数 $\\overline{LD}=0$ 要等下一个时钟上升沿才置 `0000`，因此 `0110` 是稳定有效态，有效态为 `0000`~`0110` 共 $6 - 0 + 1 = 7$ 个状态（模 7）！若是异步清零 $\\overline{C_r}=0$ 才是模 6。'
+                }
+              ]
             },
             {
               id: 'dl_07',
@@ -1314,7 +1474,21 @@ $$\text{全概率: } P(A) = \sum_{i=1}^n P(B_i)P(A|B_i),\qquad \text{贝叶斯: 
                 '求 $P(A\\bar{B})$ 极值用不等式：$\\max\\{0, P(A)+P(B)-1\\} \\le P(AB) \\le \\min\\{P(A), P(B)\\}$。',
                 '第 $n$ 次独立重复试验恰好第 $k$ 次成功（负二项）：$C_{n-1}^{k-1} p^k (1-p)^{n-k}$。'
               ],
-              example: String.raw`试卷三解答 1（10球7新，取2用后放回变旧再取2）：设 $B_i$=首次取到 $i$ 个新球（$i=0,1,2$），$P(B_0)=\frac{1}{15}, P(B_1)=\frac{7}{15}, P(B_2)=\frac{7}{15}$；$P(A|B_0)=\frac{7}{15}, P(A|B_1)=\frac{1}{3}, P(A|B_2)=\frac{2}{9}$；全概率 $P(A)=\frac{196}{675}$，贝叶斯 $P(B_2|A)=\frac{5}{14}$。`
+              example: String.raw`试卷三解答 1（10球7新，取2用后放回变旧再取2）：设 $B_i$=首次取到 $i$ 个新球（$i=0,1,2$），$P(B_0)=\frac{1}{15}, P(B_1)=\frac{7}{15}, P(B_2)=\frac{7}{15}$；$P(A|B_0)=\frac{7}{15}, P(A|B_1)=\frac{1}{3}, P(A|B_2)=\frac{2}{9}$；全概率 $P(A)=\frac{196}{675}$，贝叶斯 $P(B_2|A)=\frac{5}{14}$。`,
+              quiz: [
+                {
+                  id: 'qz_ps_01',
+                  q: '【概率高频概念】设事件 $A, B$ 满足 $P(A)>0, P(B)>0$，则下列结论一定正确的是（）',
+                  options: [
+                    'A. 若 $A, B$ 互不相容，则 $A, B$ 一定相互独立',
+                    'B. 若 $A, B$ 相互独立，则 $A, B$ 一定不互不相容',
+                    'C. 若 $P(A\\cup B)=P(A)+P(B)$，则 $A, B$ 相互独立',
+                    'D. 若 $A \\subset B$，则 $P(A\\bar{B}) = P(B)-P(A)$'
+                  ],
+                  answer: 1,
+                  explain: '若 $A,B$ 独立则 $P(AB)=P(A)P(B)>0$，故 $AB \\ne \\varnothing$（一定不互不相容）！相反，若互不相容则 $P(AB)=0 \\ne P(A)P(B)$，必不独立。'
+                }
+              ]
             }
           ]
         },
@@ -1334,6 +1508,15 @@ $$X\sim N(\mu,\sigma^2) \implies aX+b \sim N(a\mu+b,\ a^2\sigma^2),\quad P(X=x_0
                 '【超高频坑】正态记号 $N(2, 3)$ 第 2 个数是方差 $\\sigma^2=3$，不是标准差！故 $Y=5-2X \\sim N(1, 12)$，标准化分母是 $\\sqrt{12}=2\\sqrt{3}$！',
                 '指数分布 $E(2)$ 中参数 $\\lambda=2$，则 $P(Y>2)=e^{-2\\times 2}=e^{-4}$，别把 $\\lambda$ 当期望！',
                 '$aF_1(x)+bF_2(x)$ 为合法分布函数的充要条件是 $a\\ge 0, b\\ge 0$ 且 $a+b=1$。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ps_02',
+                  q: '【三套 A 卷高频坑】已知 $X \\sim N(2, 3)$，令 $Y = 5 - 2X$，则 $Y$ 服从的分布为（）',
+                  options: ['A. $N(1, 6)$', 'B. $N(1, 12)$', 'C. $N(1, 36)$', 'D. $N(9, 12)$'],
+                  answer: 1,
+                  explain: '$E(Y) = 5 - 2\\times 2 = 1$；$D(Y) = (-2)^2 D(X) = 4 \\times 3 = 12$！切记 $N(2,3)$ 中第 2 个数 3 本身就是方差 $\\sigma^2$，别再平方成 9！'
+                }
               ]
             },
             {
@@ -1382,6 +1565,20 @@ $$\frac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1),\qquad \frac{S_1^2/\sigma_1^2}{S_2^2
               pitfalls: [
                 '卡方拼装原题（2024填空4）：$X\\sim N(0,\\sigma^2)$，$a\\bar{X}^2 + bS^2 \\sim \\chi^2(k) \\implies a=\\frac{n}{\\sigma^2}, b=\\frac{n-1}{\\sigma^2}, k=n$！',
                 '$S^2$ 是 $\\sigma^2$ 的无偏估计，但 $S$ 不是 $\\sigma$ 的无偏估计！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ps_03',
+                  q: '【2024 A 卷填空 4 改编】设 $X_1,\\dots,X_n$ 是来自 $N(0, \\sigma^2)$ 的样本，若 $a\\bar{X}^2 + bS^2 \\sim \\chi^2(k)$，则 $(a, b, k)$ 分别为（）',
+                  options: [
+                    'A. $(\\frac{n}{\\sigma^2},\\ \\frac{n-1}{\\sigma^2},\\ n)$',
+                    'B. $(\\frac{1}{\\sigma^2},\\ \\frac{n-1}{\\sigma^2},\\ n-1)$',
+                    'C. $(\\frac{n}{\\sigma^2},\\ \\frac{n}{\\sigma^2},\\ n)$',
+                    'D. $(\\frac{n-1}{\\sigma^2},\\ \\frac{n}{\\sigma^2},\\ n+1)$'
+                  ],
+                  answer: 0,
+                  explain: '因为 $\\frac{n\\bar{X}^2}{\\sigma^2}\\sim\\chi^2(1)$ 与 $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$ 相互独立，由卡方分布可加性相加得 $\\chi^2(1+n-1)=\\chi^2(n)$！'
+                }
               ]
             },
             {
@@ -1412,6 +1609,20 @@ $$\text{两方差比置信区间}:\ \left(\frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{\a
                 '方差比置信区间右端点 $F_{\\alpha/2}(n_2-1, n_1-1)$ 的两个自由度顺序要对调！',
                 '审清题干给的是样本标准差 $s$ 还是样本方差 $s^2$！',
                 '显著性水平 $\\alpha$ 单调性：$\\alpha$ 越小拒绝域越小，故 $\\alpha=0.05$ 接受 $H_0 \\Rightarrow \\alpha=0.01$ 必接受 $H_0$！'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ps_04',
+                  q: '【假设检验高频选择】对同一组样本数据，若在显著性水平 $\\alpha = 0.05$ 下接受了原假设 $H_0$，则在 $\\alpha = 0.01$ 下必然（）',
+                  options: [
+                    'A. 拒绝 $H_0$',
+                    'B. 接受 $H_0$',
+                    'C. 无法确定',
+                    'D. 增大犯第一类错误的概率'
+                  ],
+                  answer: 1,
+                  explain: '显著性水平 $\\alpha$ 越小，拒绝域越小、接受域越大。既然样本观测值落在 $\\alpha=0.05$ 较小的接受域内，就必然落在 $\\alpha=0.01$ 更大的接受域内，故必接受 $H_0$！'
+                }
               ]
             }
           ]
@@ -1419,96 +1630,601 @@ $$\text{两方差比置信区间}:\ \left(\frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{\a
       ]
     },
 
-    /* ==================== 5. 数据结构（真题高频手算与易错速查表） ==================== */
+    /* ==================== 5. 数据结构（7章精细知识点 + 考场 C++ 代码 + 交互选择题） ==================== */
     'data-structures': {
-      examSummary: '基于本校 2 套完整闭卷真题提炼。主观大题固定套路占 52~60 分：读程序写功能(2题) + 二叉树/森林互转 + 哈夫曼树(注意左小右大) + 无向网所有形态最小生成树 + 散列表构造与ASL + 折半判定树 + BST构造与删除 + 链表/队列/BST算法设计(2题)。',
+      examSummary: '基于本校 2 套完整闭卷真题重构为 7 大精细章节！每章均配齐可直接考场默写的 C++ 核心代码与点选式真题例题。主观大题固定套路占 52~60 分：读程序写功能(2题) + 二叉树/森林互转 + 哈夫曼树 + 所有形态最小生成树 + 散列表与ASL + 折半判定树 + BST构造删除 + 链表/队列/BST的C++算法设计(2题)。',
       chapters: [
         {
           id: 'ds_ch1',
-          title: '第 1 篇 · 复杂度、线性表、循环队列与矩阵压缩（选填高频坑）',
+          title: '第 1 章 · 绪论、算法特性与时间复杂度',
           items: [
             {
               id: 'ds_01',
-              title: '复杂度判别、循环队列约定 & 矩阵压缩存储两大易错坑',
-              badge: '★★★★★ 选填刷屏',
-              source: '真题卷一填1/4/5 · 真题卷二填1/10/11',
-              formula: String.raw`$$\text{累加循环 }\texttt{while(s<n)\{s+=i; i++;\}} \implies O(\sqrt{n});\qquad n\text{元素合法出栈数}=C_n=\frac{1}{n+1}\binom{2n}{n}\ (C_4=14)$$
-$$\text{仅有 rear 与 quelen 的循环队列队头下标：} \texttt{(rear - quelen + 1 + m) \% m}$$
-$$\text{按列主序压缩下三角 }a_{ij}(i\ge j):\; \text{LOC}(a_{11}) + \left[\frac{(2n-j+2)(j-1)}{2} + i - j\right]\cdot d$$`,
-              pitfalls: [
-                '西电循环队列真题约定：`front` 指向队头元素的前一位置、`rear` 指向队尾元素（卷一填4：`Q[20]` 长 13、`front=19` $\\Rightarrow$ 队头下标 `0`，`rear=12`）！',
-                '三角矩阵另一半为“非零常数 $c$”时，一维数组容量必须是 $n(n+1)/2 + 1$，最后 1 位存常数 $c$！',
-                '双向链表删除 `*p` 的直接前驱时间复杂度为 $O(1)$（两卷填空均考，别错写 $O(n)$！）；频繁表头表尾插删用“带尾指针循环链表”。'
-              ]
-            },
-            {
-              id: 'ds_02',
-              title: 'KMP 算法 0-based vs 1-based 口径差异（高危预警！）',
-              badge: '★★★★☆ 卷二填空原题',
-              source: '真题卷二填14',
-              formula: String.raw`$$\text{本校真题 0-based (}j=0\sim 8\text{)：} T=\texttt{"ababaabab"} \implies \text{next}=[-1,0,0,1,2,3,1,2,3]$$
-$$\text{严蔚敏教材 1-based (}j=1\sim 9\text{)：} \text{每项整体 }+1 \implies \text{next}=[0,1,1,2,3,4,2,3,4]$$`,
-              pitfalls: [
-                '考场做 KMP 填空务必先看题目给的下标是从 `0` 开始还是从 `1` 开始（或者看已知 `next[0]=-1` 还是 `next[1]=0`），两者精确相差 1！可切换上方【交互算法可视化 → KMP】单步对照。'
+              title: '算法五大特性、存储结构分类与时间复杂度速判',
+              badge: '★★★★★ 选填必考',
+              source: '真题卷一填1 · 真题卷二填1/6/选1/2',
+              formula: String.raw`$$O(1) < O(\log n) < O(\sqrt{n}) < O(n) < O(n\log n) < O(n^2) < O(2^n) < O(n!)$$
+$$\text{累加型 } 1+2+\dots+k \ge n \implies O(\sqrt{n});\qquad \text{倍增型 } 2^k \ge n \implies O(\log_2 n)$$`,
+              points: [
+                '算法五大必备特性：有穷性、确定性、可行性、输入（≥0个）、输出（≥1个）；注意“高效性”不是必备特性！',
+                '数据的四种存储结构：顺序存储、链式存储、索引存储、散列存储。',
+                'C++ 引用形参（如 void Init(SqList &L)）会直接修改实参，无需传二级指针，是本校算法设计题高频写法。'
+              ],
+              code: {
+                title: 'C++ 三种高频复杂度循环模型对比',
+                content: `// 1. 累加型（卷一填1原题）：1+2+...+k >= n  ==>  O(sqrt(n))
+int s = 0, i = 1;
+while (s < n) { s += i; i++; }
+
+// 2. 倍增型：2^k >= n  ==>  O(log n)
+for (int k = 1; k < n; k *= 2) { /* O(1) */ }
+
+// 3. 三角双层嵌套（卷二填1原题）：1+2+...+n  ==>  O(n^2)
+long long sum = 0;
+for (int a = 1; a <= n; a++) {
+    long long fac = 1;
+    for (int b = 1; b <= a; b++) fac *= b;
+    sum += fac;
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_01',
+                  q: '【真题卷一填1改编】执行代码 `int s=0, i=1; while(s < n) { s += i; i++; }` 的时间复杂度为（）',
+                  options: ['A. $O(\\log_2 n)$', 'B. $O(\\sqrt{n})$', 'C. $O(n)$', 'D. $O(n^2)$'],
+                  answer: 1,
+                  explain: '循环执行 $k$ 次后，$s = 1+2+\\dots+k = \\frac{k(k+1)}{2} \\approx \\frac{k^2}{2}$。令 $\\frac{k^2}{2} \\ge n$ 得 $k \\approx \\sqrt{2n}$，故时间复杂度为 $O(\\sqrt{n})$！切忌看见单层 while 就选 $O(n)$。'
+                },
+                {
+                  id: 'qz_ds_02',
+                  q: '【真题卷二选2】下列选项中，不属于算法五个基本特性的是（）',
+                  options: ['A. 有穷性', 'B. 确定性', 'C. 可行性', 'D. 高效性'],
+                  answer: 3,
+                  explain: '算法五大基本特性是：有穷性、确定性、可行性、输入、输出。“高效性”属于好算法的设计目标（评价标准），不是算法成立的必备特性。'
+                }
               ]
             }
           ]
         },
         {
           id: 'ds_ch2',
-          title: '第 2 篇 · 二叉树、森林互转、哈夫曼与图论 MST（主观题大户）',
+          title: '第 2 章 · 线性表（顺序表、单链表与双向链表 C++ 实现）',
           items: [
             {
-              id: 'ds_03',
-              title: '二叉树性质、森林互转 & 哈夫曼编码',
-              badge: '★★★★★ 两卷均考2~3道大题',
-              source: '卷一简6/8 · 卷二问1/2/6',
-              formula: String.raw`$$n_0 = n_2 + 1,\qquad n\text{结点二叉链表空指针域} = n+1 = 2n_0 + n_1 = \text{线索数}$$
-$$WPL = \sum w_i \cdot l_i\quad (\text{卷二问6严格规定：合并时“最小放左子树，次小放右子树”！})$$`,
+              id: 'ds_02',
+              title: '顺序表插删移动次数 & 链表选型（带尾指针循环链表 / 双链表）',
+              badge: '★★★★★ 选填+压轴代码',
+              source: '真题卷一选1/算1 · 真题卷二选3/16/算1',
+              formula: String.raw`$$\text{顺序表第 }i\text{ 位插入移动 } n-i+1\text{ 个 (平均 }\frac{n}{2}\text{)};\quad \text{删除第 }i\text{ 位移动 } n-i\text{ 个 (平均 }\frac{n-1}{2}\text{)}$$`,
               points: [
-                '叶子结点在先序、中序、后序遍历中的相对次序完全不变！',
-                '仅先序+后序不唯一（先序 `ABC`、后序 `CBA` 有 4 棵树）；但给 BST 的后序就能唯一确定树（隐含条件：BST 中序必为升序！）。',
-                '树/森林 $\\leftrightarrow$ 二叉树口诀：“左孩子，右兄弟”；二叉树转森林直接不断断开根的右链即可！'
-              ]
-            },
-            {
-              id: 'ds_04',
-              title: '图的存储特性 & 画出“所有形态”最小生成树（压轴防丢分！）',
-              badge: '★★★★★ 两卷压轴图论大题',
-              source: '卷一简7(4种MST) · 卷二问3(2种MST)',
-              points: [
-                '无向图邻接矩阵零元素个数 $n^2 - 2e$；邻接表边表结点数必为偶数（若为奇数必是有向图！）；邻接矩阵唯一、邻接表不唯一。',
-                '【高危必查】两套真题均要求画出“所有形态的最小生成树”！用 Kruskal 按权从小到大选边时，凡出现等权边均可替代连接相同连通分量，务必穷举所有组合（卷一简7有 4 种形态总权 15；卷二问3有 2 种形态总权 26）。'
+                '顺序表优点：支持随机存取 $O(1)$、存储密度高（=1）；缺点：插删需移动大量元素。',
+                '若最常用操作是在表头或表尾插入/删除元素，最省时的链式结构是“仅设尾指针 rear 的单向循环链表”（访问表尾 $O(1)$，访问表头 `rear->next` 也是 $O(1)$！）。',
+                '双向链表中删除已知指针 `*p` 的直接前驱只需修改指针，时间复杂度 $O(1)$（两套真题填空均考！）。'
+              ],
+              code: {
+                title: 'C++ 单链表高频真题模板（删奇数位结点 + 判两链表相等 + 双链表删前驱）',
+                content: `struct LNode {
+    int data;
+    LNode* next;
+};
+
+// 1. 【卷一算1原题】删除带头结点单链表奇数位置(第1,3,5...)结点并释放
+void DeleteOddPos(LNode* L) {
+    LNode* pre = L;
+    LNode* p = L->next;
+    int pos = 1;
+    while (p != nullptr) {
+        if (pos % 2 == 1) {
+            pre->next = p->next;
+            delete p;           // 或 free(p)
+            p = pre->next;
+        } else {
+            pre = p;
+            p = p->next;
+        }
+        pos++;
+    }
+}
+
+// 2. 【卷二算1原题】判断两个带头结点单链表是否完全相等
+int IsEqualLink(LNode* h1, LNode* h2) {
+    LNode *p1 = h1->next, *p2 = h2->next;
+    while (p1 != nullptr && p2 != nullptr) {
+        if (p1->data != p2->data) return 0;
+        p1 = p1->next;
+        p2 = p2->next;
+    }
+    return (p1 == nullptr && p2 == nullptr) ? 1 : 0; // 易漏：必须同时到尾！
+}
+
+// 3. 双向链表 O(1) 删除 *p 的直接前驱结点 q
+void DeletePrior(DNode* p) {
+    if (!p || !p->prior) return;
+    DNode* q = p->prior;
+    if (q->prior) q->prior->next = p;
+    p->prior = q->prior;
+    delete q;
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_03',
+                  q: '【真题卷一选1】若线性表最常用的操作是在表尾插入和表头删除，则采用哪种存储结构最省时间？',
+                  options: ['A. 单链表', 'B. 仅设头指针的单向循环链表', 'C. 仅设尾指针的单向循环链表', 'D. 顺序表'],
+                  answer: 2,
+                  explain: '仅设尾指针 `rear` 的循环单链表中：表尾为 `rear`（尾插 $O(1)$），头结点为 `rear->next`，首元结点为 `rear->next->next`（头删也是 $O(1)$），完全无需遍历！'
+                },
+                {
+                  id: 'qz_ds_04',
+                  q: '【真题卷二填空改编】在带头结点的双向链表中，已知指针 `p` 指向某中间结点，删除其直接前驱结点的时间复杂度是（）',
+                  options: ['A. $O(1)$', 'B. $O(\\log n)$', 'C. $O(n)$', 'D. $O(n^2)$'],
+                  answer: 0,
+                  explain: '双向链表结点自带 `prior` 指针，通过 `q = p->prior` 可 $O(1)$ 直接定位前驱并修改相邻两对指针后释放 `q`。'
+                }
               ]
             }
           ]
         },
         {
           id: 'ds_ch3',
-          title: '第 3 篇 · 查找（折半/BST/哈希）、排序对比与必考算法设计',
+          title: '第 3 章 · 栈、循环队列与矩阵压缩存储',
           items: [
             {
-              id: 'ds_05',
-              title: '折半判定树、BST 删除与散列表 ASL',
-              badge: '★★★★★ 两卷必考 2~3 道大题',
-              source: '卷一简3/4/9 · 卷二问7/8',
-              formula: String.raw`$$\text{顺序查找 }ASL_{\text{等概}}=\frac{n+1}{2},\qquad \text{分块(}s\text{块每块}n/s\text{，顺序查索引)}: ASL=\frac{s+n/s}{2}+1$$
-$$\text{哈希表长 } m = \frac{n}{\alpha},\quad \text{除留余数取 } p \le m \text{ 最大素数},\quad ASL_{\text{成功}}=\frac{1}{n}\sum \text{各关键字比较次数}$$`,
+              id: 'ds_03',
+              title: '栈合法出栈序列（卡特兰数）& 西电循环队列 C++ 写法',
+              badge: '★★★★★ 选填+8分算法设计',
+              source: '真题卷一选4/填4/算2',
+              formula: String.raw`$$n\text{ 个元素进栈合法出栈种数：} C_n = \frac{1}{n+1}\binom{2n}{n}\quad (C_3=5,\ C_4=14,\ C_5=42)$$
+$$\text{仅用 rear 与 quelen 表示循环队列：队头下标 } = \texttt{(rear - quelen + 1 + MAXN) \% MAXN}$$`,
               pitfalls: [
-                '折半判定树一定是二叉排序树和平衡二叉树，但不一定是完全二叉树！',
-                'BST 删除度为 2 的结点：用左子树最大结点（中序前驱）或右子树最小结点（中序后继）替代。',
-                '开放定址法（闭散列表）不可直接物理删除元素（会断掉后续探测链），需设删除标记；链地址法（开散列表）可直接删！'
+                '西电教材循环队列高危约定：`front` 指向队头元素的前一位置、`rear` 指向队尾元素本身！卷一填4：`Q[20]` 长度 13、`front=19` $\\Rightarrow$ 队头元素下标 `(19+1)%20 = 0`，`rear = (19+13)%20 = 12`！',
+                '合法出栈判断口诀：在出栈序列中，任意一个元素后面比它小的所有元素，必须严格按降序排列（大先出、小后出）。'
+              ],
+              code: {
+                title: 'C++ 【卷一算2原题】仅用 rear 和 quelen 实现循环队列初始化与取队头',
+                content: `const int MAXN = 100;
+struct CirQueue {
+    int data[MAXN];
+    int rear;    // 指向队尾元素位置
+    int quelen;  // 当前队列元素个数
+};
+
+void InitQueue(CirQueue &sq) {
+    sq.rear = MAXN - 1; // 或 -1，首次入队 (rear+1)%MAXN 恰好落到下标 0
+    sq.quelen = 0;
+}
+
+bool EnQueue(CirQueue &sq, int x) {
+    if (sq.quelen == MAXN) return false; // 队满
+    sq.rear = (sq.rear + 1) % MAXN;
+    sq.data[sq.rear] = x;
+    sq.quelen++;
+    return true;
+}
+
+bool GetFront(const CirQueue &sq, int &x) {
+    if (sq.quelen == 0) return false; // 队空
+    int headIdx = (sq.rear - sq.quelen + 1 + MAXN) % MAXN; // +MAXN 防止负数取模！
+    x = sq.data[headIdx];
+    return true;
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_05',
+                  q: '【真题卷一选4】元素 1, 2, 3, 4 依次进栈，则可能得到的不同合法出栈序列共有多少种？',
+                  options: ['A. 12', 'B. 14', 'C. 16', 'D. 24'],
+                  answer: 1,
+                  explain: '直接套用卡特兰数公式 $C_4 = \\frac{1}{4+1}\\binom{8}{4} = \\frac{70}{5} = 14$ 种。'
+                }
               ]
             },
             {
-              id: 'ds_06',
-              title: '核心排序稳定性/复杂度速查 & 期末算法设计高频套路',
-              badge: '★★★★★ 选填+压轴代码',
-              source: '卷一算1/2 · 卷二选7/8/算1/2',
+              id: 'ds_04',
+              title: '二维数组地址计算 & 三角矩阵压缩存储',
+              badge: '★★★★☆ 两卷必考填空',
+              source: '真题卷一填5/简2 · 真题卷二填10/11',
+              formula: String.raw`$$\text{按行主序压缩下三角 }a_{ij}(i\ge j, 1\text{起}):\; k = \frac{i(i-1)}{2} + j - 1$$
+$$\text{按列主序压缩下三角 }a_{ij}(i\ge j, 1\text{起}):\; k = \frac{(2n-j+2)(j-1)}{2} + (i - j)$$
+$$\text{含非零常数 }c\text{ 的三角矩阵一维数组容量：} \frac{n(n+1)}{2} + 1$$`,
+              pitfalls: [
+                '审清是“按行优先”还是“按列优先”！卷一填5 刻意考了按列主序压缩下三角，套错行主序公式直接丢分！',
+                '当另一半三角为非零常数 $c$（而非 0）时，数组长度一定要 $+1$，末尾位置 `B[n(n+1)/2]` 专门存放常数 $c$。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ds_06',
+                  q: '【真题卷二填10改编】数组 `A[0..7][0..9]` 每元素占 2 字节，首址 500，按行主序存储时 `A[6][8]` 的地址是（）',
+                  options: ['A. 636', 'B. 640', 'C. 628', 'D. 568'],
+                  answer: 0,
+                  explain: '数组共 8 行 10 列（下标从 0 起）。按行主序：`A[6][8]` 前面共有 $6 \\times 10 + 8 = 68$ 个元素，地址 $= 500 + 68 \\times 2 = 636$！（若按列主序则是 $500 + (8 \\times 8 + 6) \\times 2 = 640$）。'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ds_ch4',
+          title: '第 4 章 · 串与 KMP 模式匹配（C++ 实现与双口径对照）',
+          items: [
+            {
+              id: 'ds_05',
+              title: 'KMP 算法 0-based vs 1-based next / nextval 完整 C++ 实现',
+              badge: '★★★★☆ 卷二填空原题',
+              source: '真题卷二填14',
+              formula: String.raw`$$\text{本校真题 0-based (}j=0\sim 8\text{)：} T=\texttt{"ababaabab"} \implies \text{next}=[-1,0,0,1,2,3,1,2,3]$$
+$$\text{严蔚敏 1-based (}j=1\sim 9\text{)：每项整体 }+1 \implies \text{next}=[0,1,1,2,3,4,2,3,4]$$`,
               points: [
-                '稳定性口诀“快希选堆不稳定”（快速、希尔、简单选择、堆排序不稳定；直接插入、冒泡、二路归并、基数排序稳定）。',
-                '直接插入排序第 $k$ 趟保证前 $k+1$ 个元素局部有序，后面元素不动（第 1 趟插第 2 个元素！）。',
-                '【算法设计高频 4 模板】① 单链表遍历删奇数位/值等于x结点（双指针 `pre, p` + `free(p)`）；② 判断两链表相等（循环结束后务必判 `p1==NULL && p2==NULL`）；③ 逆中序从大到小输出 BST（先右、再根、后左）；④ 递归后序销毁二叉树。'
+                'KMP 核心优势：主串指针 $i$ 永不回溯，失配时仅模式串指针 $j$ 回退为 `next[j]`，时间复杂度 $O(n+m)$。',
+                '手算 `next`（0-based）：`next[0] = -1, next[1] = 0`；对于 $j \\ge 2$，`next[j]` 等于子串 `T[0..j-1]` 的最大相等真前后缀长度！'
+              ],
+              code: {
+                title: 'C++ KMP 算法完整代码（0-based 本校真题标准版）',
+                content: `#include <vector>
+#include <string>
+using namespace std;
+
+// 计算 0-based next 数组：next[0] = -1
+vector<int> getNext(const string &T) {
+    int m = (int)T.size();
+    vector<int> next(m, -1);
+    int i = 0, j = -1;
+    while (i < m - 1) {
+        if (j == -1 || T[i] == T[j]) {
+            i++; j++;
+            next[i] = j;
+        } else {
+            j = next[j];
+        }
+    }
+    return next;
+}
+
+// KMP 匹配，返回首次出现下标（未找到返回 -1）
+int KMP(const string &S, const string &T) {
+    vector<int> next = getNext(T);
+    int i = 0, j = 0, n = (int)S.size(), m = (int)T.size();
+    while (i < n && j < m) {
+        if (j == -1 || S[i] == T[j]) {
+            i++; j++;
+        } else {
+            j = next[j];
+        }
+    }
+    return (j == m) ? (i - m) : -1;
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_07',
+                  q: '【真题卷二填14改编】在 0-based 体系（`next[0]=-1, next[1]=0`）下，模式串 `T = "ababaabab"` 的 `next[5]` 与 `next[6]` 分别是（）',
+                  options: ['A. 3, 1', 'B. 2, 1', 'C. 3, 2', 'D. 4, 2'],
+                  answer: 0,
+                  explain: '下标 `0..4` 为 `"ababa"`，最大相等真前后缀为 `"aba"`（长 3），故 `next[5]=3`；下标 `0..5` 为 `"ababaa"`，最大相等真前后缀仅为 `"a"`（长 1），故 `next[6]=1`！可在上方【算法可视化 → KMP】单步验证。'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ds_ch5',
+          title: '第 5 章 · 二叉树遍历、森林互转与哈夫曼树（主观大题主力）',
+          items: [
+            {
+              id: 'ds_06',
+              title: '二叉树性质、递归/非递归遍历、层次遍历与后序销毁 C++ 实现',
+              badge: '★★★★★ 两卷必考大题',
+              source: '卷一选2/5/6/8 · 卷二问2/4',
+              formula: String.raw`$$n_0 = n_2 + 1,\qquad n\text{ 结点二叉链表空指针域} = n + 1 = 2n_0 + n_1 = \text{线索总数}$$`,
+              points: [
+                '叶子结点在先序、中序、后序遍历中的相对先后次序完全不变！',
+                '先序+中序 或 后序+中序 可唯一确定二叉树；仅先序+后序不唯一（先序 `ABC` 后序 `CBA` 有 4 棵树）。',
+                '销毁二叉树必须采用【后序遍历】（先释放左、右子树，最后 `delete root`，防止访问野指针，卷二问4原题！）。'
+              ],
+              code: {
+                title: 'C++ 二叉树非递归中序、层次遍历与后序销毁（必背模板）',
+                content: `#include <stack>
+#include <queue>
+#include <iostream>
+using namespace std;
+
+struct BiNode {
+    char data;
+    BiNode *lchild, *rchild;
+};
+
+// 1. 非递归中序遍历（利用栈）
+void InOrderNonRec(BiNode* root) {
+    stack<BiNode*> st;
+    BiNode* p = root;
+    while (p || !st.empty()) {
+        while (p) { st.push(p); p = p->lchild; } // 一路向左入栈
+        p = st.top(); st.pop();
+        cout << p->data << " ";                  // 访问根
+        p = p->rchild;                           // 转向右子树
+    }
+}
+
+// 2. 层次遍历 BFS（利用队列）
+void LevelOrder(BiNode* root) {
+    if (!root) return;
+    queue<BiNode*> q;
+    q.push(root);
+    while (!q.empty()) {
+        BiNode* p = q.front(); q.pop();
+        cout << p->data << " ";
+        if (p->lchild) q.push(p->lchild);
+        if (p->rchild) q.push(p->rchild);
+    }
+}
+
+// 3. 【卷二问4原题】后序递归销毁整棵二叉树
+void DestroyTree(BiNode* &root) {
+    if (!root) return;
+    DestroyTree(root->lchild);
+    DestroyTree(root->rchild);
+    delete root;
+    root = nullptr;
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_08',
+                  q: '【真题卷一选2】一棵二叉树有 15 个度为 2 的结点和 30 个度为 1 的结点，则该二叉树的叶子结点个数为（）',
+                  options: ['A. 15', 'B. 16', 'C. 31', 'D. 46'],
+                  answer: 1,
+                  explain: '由二叉树基本性质 $n_0 = n_2 + 1$，叶子结点数只与度为 2 的结点有关（与 $n_1=30$ 无关），故 $n_0 = 15 + 1 = 16$。'
+                },
+                {
+                  id: 'qz_ds_09',
+                  q: '【真题卷二问2改编】已知某二叉树后序遍历为 `dabec`，中序遍历为 `debac`，则其先序遍历为（）',
+                  options: ['A. `cedba`', 'B. `cdeba`', 'C. `ceadb`', 'D. `cabde`'],
+                  answer: 0,
+                  explain: '后序最后为 `c` $\\Rightarrow$ 根是 `c`；中序 `debac` 中 `c` 在最右，故无右子树，左子树中序 `deba`、后序 `dabe` $\\Rightarrow$ 左子树根为 `e`；依此类推得先序 `cedba`。'
+                }
+              ]
+            },
+            {
+              id: 'ds_07',
+              title: '树/森林与二叉树互转 & 哈夫曼树与 WPL',
+              badge: '★★★★★ 两卷必考 2 道大题',
+              source: '卷一简6/8 · 卷二问1/6',
+              formula: String.raw`$$WPL = \sum_{i=1}^n w_i \cdot l_i \quad (\text{含 }n\text{ 个叶子结点的哈夫曼树总结点数为 } 2n-1)$$`,
+              steps: [
+                '【树/森林转二叉树】：口诀“左孩子右兄弟”——每棵树所有兄弟间连横线，仅保留父结点与第一个孩子的连线，再把各棵树的根依次挂在前一棵树根的右孩子上。',
+                '【二叉树转森林】：不断断开根结点的右孩子链，拆成多棵子树；每棵子树中把每个结点的右链全部还原为兄弟结点。',
+                '【哈夫曼树手算】：每次选权值最小的两个根合并成新根（卷二问6特别规定“最小放左子树，次小放右子树”！），左分支标 0、右分支标 1 即得前缀编码。'
+              ],
+              quiz: [
+                {
+                  id: 'qz_ds_10',
+                  q: '【真题卷二问6改编】对权值集合 {4, 7, 5, 2, 9} 构造哈夫曼树，其带权路径长度 WPL 等于（）',
+                  options: ['A. 54', 'B. 58', 'C. 60', 'D. 64'],
+                  answer: 2,
+                  explain: '合并过程：`(2,4)→6`，`(5,6)→11`，`(7,9)→16`，`(11,16)→27`。WPL 等于所有非叶新根权值之和：$6 + 11 + 16 + 27 = 60$！（速算验证：无需逐个数路径长度，直接加所有合并出的内部结点权值最不易错！）。'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ds_ch6',
+          title: '第 6 章 · 图的存储、BFS/DFS、最小生成树与 Dijkstra',
+          items: [
+            {
+              id: 'ds_08',
+              title: '邻接矩阵/邻接表 C++ 定义、BFS/DFS & 所有形态 MST / Dijkstra',
+              badge: '★★★★★ 两卷压轴图论大题',
+              source: '卷一简7(4种MST) · 卷二问3(2种MST)/选12/17/18',
+              formula: String.raw`$$\text{无向图邻接矩阵零元素数} = n^2 - 2e;\qquad \text{邻接表边表结点数} = 2e\ (\text{必为偶数！})$$
+$$\text{Dijkstra 复杂度：邻接矩阵 } O(V^2),\ \text{堆优化 } O((V+E)\log V);\quad \text{不支持负权边!}$$`,
+              pitfalls: [
+                '两套西电真题均要求画出“所有形态的最小生成树”！用 Kruskal 选边遇到等权边时，务必检查所有合法替代组合（卷一简7有 4 种 MST 总权 15；卷二问3有 2 种 MST 总权 26）。',
+                '若邻接表边表结点总数为奇数，则该图一定是有向图（无向图每条边存两次，必为偶数）！'
+              ],
+              code: {
+                title: 'C++ 图的 BFS 遍历 & Dijkstra 邻接矩阵核心模板',
+                content: `#include <vector>
+#include <queue>
+using namespace std;
+const int INF = 0x3f3f3f3f;
+
+// 1. 邻接表 BFS 遍历
+void BFS(int start, const vector<vector<int>>& adj, vector<bool>& vis) {
+    queue<int> q;
+    vis[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        for (int v : adj[u]) {
+            if (!vis[v]) {
+                vis[v] = true;
+                q.push(v);
+            }
+        }
+    }
+}
+
+// 2. Dijkstra 最短路径（邻接矩阵 g[n][n]，复杂度 O(n^2)）
+void Dijkstra(int n, int start, const vector<vector<int>>& g,
+              vector<int>& dist, vector<int>& path) {
+    dist.assign(n, INF);
+    path.assign(n, -1);
+    vector<bool> S(n, false);
+    dist[start] = 0;
+
+    for (int round = 0; round < n; round++) {
+        int u = -1;
+        for (int i = 0; i < n; i++)
+            if (!S[i] && (u == -1 || dist[i] < dist[u])) u = i;
+        if (u == -1 || dist[u] == INF) break;
+        S[u] = true;
+        for (int v = 0; v < n; v++) {
+            if (!S[v] && g[u][v] < INF && dist[u] + g[u][v] < dist[v]) {
+                dist[v] = dist[u] + g[u][v];
+                path[v] = u;
+            }
+        }
+    }
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_11',
+                  q: '【真题卷二选12】某图的邻接表中共有 7 个边表结点，则该图一定是（）',
+                  options: ['A. 无向图', 'B. 有向图', 'C. 连通图', 'D. 强连通图'],
+                  answer: 1,
+                  explain: '无向图的每条边在邻接表中要作为两条弧分别挂在两个顶点的边表上，故无向图边表结点数必为偶数 $2e$；现为奇数 7，必为有向图！'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ds_ch7',
+          title: '第 7 章 · 查找（折半/BST/哈希）与内部排序（C++ 完整模板）',
+          items: [
+            {
+              id: 'ds_09',
+              title: '折半查找、BST 构造/删除/逆中序输出 & 散列表 ASL',
+              badge: '★★★★★ 两卷必考 3 道大题',
+              source: '卷一简3/4/9 · 卷二问7/8/算2',
+              formula: String.raw`$$\text{折半查找 } O(\log_2 n);\quad \text{分块(}s\text{块每块}n/s\text{)}: ASL = \frac{s + n/s}{2} + 1$$
+$$\text{哈希表长 } m = \frac{n}{\alpha},\quad H(k) = k \bmod p\ (p \le m\text{ 最大素数})$$`,
+              pitfalls: [
+                '折半判定树一定是二叉排序树和平衡二叉树，但不一定是完全二叉树！',
+                'BST 删除度为 2 的结点：用左子树最大结点（中序前驱）或右子树最小结点（中序后继）替代！',
+                '开放定址法（闭散列表）不可直接物理删除元素，否则会切断后续元素的探测链，必须打墓碑标记！'
+              ],
+              code: {
+                title: 'C++ 折半查找 + BST 插入/逆中序降序输出（卷二算2原题）',
+                content: `// 1. 折半查找（升序数组 A[0..n-1]）
+int BinarySearch(const int A[], int n, int key) {
+    int low = 0, high = n - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (A[mid] == key) return mid;
+        else if (A[mid] < key) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+
+// 2. BST 结点与插入
+struct BSTNode {
+    int key;
+    BSTNode *lchild, *rchild;
+};
+
+void InsertBST(BSTNode* &t, int x) {
+    if (!t) { t = new BSTNode{x, nullptr, nullptr}; return; }
+    if (x < t->key) InsertBST(t->lchild, x);
+    else if (x > t->key) InsertBST(t->rchild, x);
+}
+
+// 3. 【卷二算2原题】按关键字从大到小输出 BST（逆中序：右 -> 根 -> 左）
+void OutputBSTDesc(BSTNode* t) {
+    if (!t) return;
+    OutputBSTDesc(t->rchild);
+    cout << t->key << " ";
+    OutputBSTDesc(t->lchild);
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_12',
+                  q: '【真题卷一选10】关于散列表删除操作，下列说法正确的是（）',
+                  options: [
+                    'A. 开放定址法（线性探测）可以直接物理置空删除元素',
+                    'B. 链地址法（拉链法）可以直接删除对应链表结点',
+                    'C. 增大装填因子 $\\alpha$ 可以减少哈希冲突',
+                    'D. 折半查找适用于任何链式存储的有序表'
+                  ],
+                  answer: 1,
+                  explain: '链地址法各桶互不干扰可直接删除结点；开放定址法直接置空会中断探测链；减小（而非增大）装填因子 $\\alpha$ 才能减少冲突；折半查找必须支持随机存取（顺序表）。'
+                }
+              ]
+            },
+            {
+              id: 'ds_10',
+              title: '内部排序稳定性、每趟手算与 C++ 核心代码（快排 / 堆排 / 直插）',
+              badge: '★★★★★ 选填+手算高频',
+              source: '真题卷二选7/8',
+              points: [
+                '稳定性口诀：“快希选堆不稳定”（快速、希尔、简单选择、堆排序不稳定；直接插入、冒泡、二路归并、基数排序稳定）。',
+                '空间复杂度：归并排序 $O(n)$，快速排序平均 $O(\\log n)$（最坏 $O(n)$），其余直插/希尔/堆排/冒泡均 $O(1)$。',
+                '直接插入排序第 $k$ 趟保证前 $k+1$ 个元素有序（后面元素不动）；快排每一趟至少使 1 个枢轴元素最终归位！'
+              ],
+              code: {
+                title: 'C++ 快速排序（严蔚敏挖坑版）+ 直接插入排序 + 堆排序筛选',
+                content: `// 1. 快速排序（严蔚敏挖坑填数版，与期末手算一趟结果完全一致！）
+int Partition(int A[], int low, int high) {
+    int pivot = A[low];
+    while (low < high) {
+        while (low < high && A[high] >= pivot) --high;
+        A[low] = A[high];
+        while (low < high && A[low] <= pivot) ++low;
+        A[high] = A[low];
+    }
+    A[low] = pivot;
+    return low;
+}
+void QuickSort(int A[], int low, int high) {
+    if (low < high) {
+        int p = Partition(A, low, high);
+        QuickSort(A, low, p - 1);
+        QuickSort(A, p + 1, high);
+    }
+}
+
+// 2. 直接插入排序
+void InsertSort(int A[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = A[i], j = i - 1;
+        while (j >= 0 && A[j] > key) {
+            A[j + 1] = A[j];
+            j--;
+        }
+        A[j + 1] = key;
+    }
+}
+
+// 3. 大根堆向下调整（0-based 下标）
+void HeapAdjust(int A[], int root, int size) {
+    int cur = root, key = A[root];
+    for (int child = 2 * cur + 1; child < size; child = 2 * cur + 1) {
+        if (child + 1 < size && A[child + 1] > A[child]) child++;
+        if (A[child] > key) { A[cur] = A[child]; cur = child; }
+        else break;
+    }
+    A[cur] = key;
+}`
+              },
+              quiz: [
+                {
+                  id: 'qz_ds_13',
+                  q: '【真题卷二选7】以首元素 5 为枢轴，对序列 `[5, 1, 4, 3, 7, 2, 8, 6]` 进行一趟快速排序（严蔚敏挖坑法）后的结果是（）',
+                  options: [
+                    'A. `[2, 1, 4, 3, 5, 7, 8, 6]`',
+                    'B. `[1, 2, 3, 4, 5, 7, 8, 6]`',
+                    'C. `[2, 1, 3, 4, 5, 6, 7, 8]`',
+                    'D. `[4, 1, 2, 3, 5, 7, 8, 6]`'
+                  ],
+                  answer: 0,
+                  explain: '先从右向左找 `<5` 的 `2` 填入 `A[0]`；再从左向右找 `>5` 的 `7` 填入 `2` 的坑；随后右指针左移遇 `low` 停止，枢轴 `5` 归位下标 4，得 `[2, 1, 4, 3, 5, 7, 8, 6]`！（可在上方【算法可视化 → 排序】直接点选本真题样例单步观看！）。'
+                },
+                {
+                  id: 'qz_ds_14',
+                  q: '【真题卷二选8】对序列 `[76, 54, 109, 34, 86]` 进行直接插入排序，第 3 趟排序后的结果是（）',
+                  options: [
+                    'A. `[54, 76, 109, 34, 86]`',
+                    'B. `[34, 54, 76, 109, 86]`',
+                    'C. `[34, 54, 76, 86, 109]`',
+                    'D. `[34, 76, 54, 109, 86]`'
+                  ],
+                  answer: 1,
+                  explain: '第 1 趟插 54：`[54, 76, 109, 34, 86]`；第 2 趟插 109：`[54, 76, 109, 34, 86]`；第 3 趟插 34（前 4 个有序，第 5 个 86 不动）：`[34, 54, 76, 109, 86]`！'
+                }
               ]
             }
           ]

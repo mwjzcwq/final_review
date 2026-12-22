@@ -12,6 +12,7 @@
 
   const STORAGE_KEY_FC = 'final_review_2027_flashcards_v1';
   const STORAGE_KEY_STARS = 'final_review_2027_stars_v1';
+  const STORAGE_KEY_QUIZ = 'final_review_2027_quiz_v1';
   const STORAGE_KEY_THEME = 'final_review_2027_theme_v1';
 
   const appState = {
@@ -50,6 +51,7 @@
 
   let fcProgress = loadJson(STORAGE_KEY_FC, {});   // { [cardId]: 'mastered' | 'review' }
   let starredItems = loadJson(STORAGE_KEY_STARS, {}); // { [itemId]: true }
+  let quizAnswers = loadJson(STORAGE_KEY_QUIZ, {});   // { [quizId]: chosenIndex }
 
   /* -------------------- 工具函数 -------------------- */
   function esc(str) {
@@ -590,7 +592,9 @@
             (it.points || []).join(' '),
             (it.steps || []).join(' '),
             (it.pitfalls || []).join(' '),
-            it.example || ''
+            it.example || '',
+            it.code ? (it.code.title || '') + ' ' + (it.code.content || it.code) : '',
+            (it.quiz || []).map((qz) => qz.q + ' ' + qz.options.join(' ') + ' ' + (qz.explain || '')).join(' ')
           ]
             .join(' ')
             .toLowerCase();
@@ -655,6 +659,66 @@
                       </div>`
                     : ''
                 }
+
+                ${
+                  it.code
+                    ? `<div class="cpp-box">
+                        <div class="cpp-box-head">
+                          <span>💻 ${esc(typeof it.code === 'string' ? 'C++ 核心实现代码' : it.code.title || 'C++ 核心实现代码')}</span>
+                          <button class="cpp-copy-btn" data-copy-code="${it.id}" type="button">📋 复制代码</button>
+                        </div>
+                        <pre class="cpp-pre" id="code-${it.id}">${esc(typeof it.code === 'string' ? it.code : it.code.content)}</pre>
+                      </div>`
+                    : ''
+                }
+
+                ${
+                  it.quiz && it.quiz.length
+                    ? `<div class="quiz-section">
+                        <div class="block-label" style="color:var(--purple);margin-bottom:0">📝 随堂交互选择题（点击即判对错 · 无需输入）</div>
+                        ${it.quiz
+                          .map((qz, qIdx) => {
+                            const chosen = quizAnswers[qz.id];
+                            const answered = chosen !== undefined;
+                            const isRight = answered && chosen === qz.answer;
+                            return `
+                              <div class="quiz-card">
+                                <div class="quiz-q">${qIdx + 1}. ${highlightText(qz.q, kw)}</div>
+                                <div class="quiz-options">
+                                  ${qz.options
+                                    .map((opt, optIdx) => {
+                                      let cls = '';
+                                      let mark = '';
+                                      if (answered) {
+                                        if (optIdx === qz.answer) {
+                                          cls = 'correct';
+                                          mark = '✅';
+                                        } else if (optIdx === chosen) {
+                                          cls = 'wrong';
+                                          mark = '❌';
+                                        }
+                                      }
+                                      return `<button class="quiz-opt ${cls}" data-quiz-id="${qz.id}" data-opt-idx="${optIdx}" type="button" ${answered ? 'disabled' : ''}><span>${highlightText(opt, kw)}</span><span>${mark}</span></button>`;
+                                    })
+                                    .join('')}
+                                </div>
+                                ${
+                                  answered
+                                    ? `<div class="quiz-explain">
+                                        <div class="quiz-explain-head">
+                                          <span style="color:${isRight ? 'var(--success)' : 'var(--danger)'}">${isRight ? '✅ 回答正确！' : '❌ 答错了，再看一眼解析：'}</span>
+                                          <button class="quiz-reset-btn" data-quiz-reset="${qz.id}" type="button">↺ 重做</button>
+                                        </div>
+                                        <div>${highlightText(qz.explain || '', kw)}</div>
+                                      </div>`
+                                    : ''
+                                }
+                              </div>`;
+                          })
+                          .join('')}
+                      </div>`
+                    : ''
+                }
               </article>`;
           })
           .join('');
@@ -670,15 +734,30 @@
       })
       .join('');
 
+    // 统计本课选择题作答进度
+    let totalQuiz = 0, doneQuiz = 0, rightQuiz = 0;
+    cs.chapters.forEach((ch) =>
+      ch.items.forEach((it) =>
+        (it.quiz || []).forEach((qz) => {
+          totalQuiz++;
+          if (quizAnswers[qz.id] !== undefined) {
+            doneQuiz++;
+            if (quizAnswers[qz.id] === qz.answer) rightQuiz++;
+          }
+        })
+      )
+    );
+
     container.innerHTML = `
       <div class="cs-toolbar">
         <div class="cs-search-wrap">
           <span class="cs-search-icon">🔍</span>
-          <input id="inpCsSearch" class="search-input" type="search" value="${esc(appState.csSearch)}" placeholder="实时搜索公式、定理、芯片型号、易错词（如：戴维南 / 74LS161 / 贝叶斯 / 偏振）…" />
+          <input id="inpCsSearch" class="search-input" type="search" value="${esc(appState.csSearch)}" placeholder="实时搜索公式、定理、芯片型号、C++代码、选择题关键词…" />
         </div>
         <button class="btn btn-sm ${appState.csOnlyStarred ? 'active' : ''}" id="btnOnlyStarred" type="button">⭐ 仅看标星重点</button>
         <button class="btn btn-sm" id="btnExpandAll" type="button">展开全部</button>
         <button class="btn btn-sm" id="btnCollapseAll" type="button">折叠全部</button>
+        ${totalQuiz ? `<span class="pill pill-purple" style="margin-left:auto">📝 随堂选择：已刷 ${doneQuiz}/${totalQuiz}${doneQuiz ? `（正确率 ${Math.round((rightQuiz / doneQuiz) * 100)}%）` : ''}</span>` : ''}
       </div>
       ${cs.examSummary ? `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;color:var(--text-muted)"><strong>📋 本校试卷画像：</strong>${esc(cs.examSummary)}</div>` : ''}
       ${matchCount ? chaptersHtml : '<div class="empty-state">没有找到匹配的考点，换个关键词或取消“仅看标星”试试。</div>'}
@@ -728,6 +807,44 @@
         saveJson(STORAGE_KEY_STARS, starredItems);
         showToast(starredItems[id] ? '⭐ 已加入重点标星' : '已取消标星');
         renderCheatsheetBody(exam, container);
+      });
+    });
+
+    // 复制 C++ 代码按钮
+    container.querySelectorAll('[data-copy-code]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pre = container.querySelector('#code-' + btn.dataset.copyCode);
+        if (!pre) return;
+        const text = pre.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('📋 C++ 代码已复制到剪贴板')).catch(() => showToast('请长按代码手动复制'));
+        } else {
+          showToast('请长按代码手动复制');
+        }
+      });
+    });
+
+    // 交互选择题作答与重做（保持当前滚动位置不跳动！）
+    container.querySelectorAll('[data-quiz-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.quizId;
+        const optIdx = Number(btn.dataset.optIdx);
+        const y = window.scrollY;
+        quizAnswers[qid] = optIdx;
+        saveJson(STORAGE_KEY_QUIZ, quizAnswers);
+        renderCheatsheetBody(exam, container);
+        window.scrollTo(0, y);
+      });
+    });
+
+    container.querySelectorAll('[data-quiz-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.quizReset;
+        const y = window.scrollY;
+        delete quizAnswers[qid];
+        saveJson(STORAGE_KEY_QUIZ, quizAnswers);
+        renderCheatsheetBody(exam, container);
+        window.scrollTo(0, y);
       });
     });
 
