@@ -1,0 +1,19 @@
+{
+  "name": "2027 期末复习冲刺站",
+  "short_name": "期末冲刺站",
+  "description": "完全离线 · 7 科期末考点速查、背诵闪卡与数据结构算法单步可视化",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
