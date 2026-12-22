@@ -29,6 +29,9 @@
         <button class="btn btn-ghost" id="btnOverview" type="button" title="查看全部考试倒计时与总览">
           📅 考试总览
         </button>
+        <button class="btn btn-ghost" id="btnSettings" type="button" title="设置与检查更新">
+          ⚙️ <span class="hide-xs">设置</span>
+        </button>
         <button class="btn btn-ghost" id="btnTheme" type="button" aria-label="切换浅色或深色主题">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">深色模式</span>
@@ -80,6 +83,38 @@
 
   <!-- 回到顶部按钮 -->
   <button class="back-to-top" id="btnTop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <!-- 设置与检查更新弹窗 -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h3 id="settingsTitle" style="margin:0;font-size:17px;">⚙️ 设置与检查更新</h3>
+        <button class="btn btn-sm btn-ghost" id="btnCloseSettings" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-card">
+          <div class="setting-row">
+            <div>
+              <strong>🔄 题库与页面热更新</strong>
+              <div class="setting-sub" id="settingVerInfo">当前题库版本：加载中…</div>
+            </div>
+            <button class="btn btn-sm btn-primary" id="btnCheckUpdate" type="button">立即检查更新</button>
+          </div>
+          <div class="update-status" id="updateStatusBox">点击上方按钮从国内加速节点检查最新题库与界面功能（背诵进度不会丢失）。</div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-row">
+            <div>
+              <strong>🗑️ 重置本机学习记录</strong>
+              <div class="setting-sub">清空闪卡掌握状态、标星重点与选择题答题记录</div>
+            </div>
+            <button class="btn btn-sm" id="btnResetAllData" type="button">全部清空</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast 轻提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -1055,6 +1055,104 @@
 
   document.getElementById('btnOverview').addEventListener('click', () => switchView('overview'));
 
+  /* -------------------- 设置与手动检查更新弹窗 -------------------- */
+  const settingsModal = document.getElementById('settingsModal');
+  const updateStatusBox = document.getElementById('updateStatusBox');
+  const settingVerInfo = document.getElementById('settingVerInfo');
+  const btnCheckUpdate = document.getElementById('btnCheckUpdate');
+
+  function refreshVersionLabel() {
+    const dataVer = (DATA.meta && DATA.meta.dataVersion) || '2026.12.22.5';
+    if (window.AndroidUpdater && typeof window.AndroidUpdater.getVersionSummary === 'function') {
+      try {
+        settingVerInfo.textContent = window.AndroidUpdater.getVersionSummary();
+        return;
+      } catch {}
+    }
+    settingVerInfo.textContent = `当前题库版本：v${dataVer}（网页 / 离线版）`;
+  }
+
+  // 供安卓原生端回调实时更新进度
+  window.__onUpdateStatus = function (msg, done) {
+    if (updateStatusBox) updateStatusBox.textContent = msg;
+    if (btnCheckUpdate && done) {
+      btnCheckUpdate.disabled = false;
+      btnCheckUpdate.textContent = '立即检查更新';
+    }
+    refreshVersionLabel();
+  };
+
+  function openSettings() {
+    refreshVersionLabel();
+    settingsModal.classList.add('open');
+    settingsModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSettings() {
+    settingsModal.classList.remove('open');
+    settingsModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('btnSettings').addEventListener('click', openSettings);
+  document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
+  settingsModal.addEventListener('click', (e) => {
+    if (e.target === settingsModal) closeSettings();
+  });
+
+  btnCheckUpdate.addEventListener('click', () => {
+    btnCheckUpdate.disabled = true;
+    btnCheckUpdate.textContent = '检查中…';
+
+    // 1. 安卓 App 内：调用原生全量热更新引擎
+    if (window.AndroidUpdater && typeof window.AndroidUpdater.checkUpdateManual === 'function') {
+      updateStatusBox.textContent = '正在连接国内加速节点检查最新版本…';
+      try {
+        window.AndroidUpdater.checkUpdateManual();
+      } catch (err) {
+        window.__onUpdateStatus('调用原生更新失败：' + err, true);
+      }
+      return;
+    }
+
+    // 2. 网页 / Cloudflare PWA 内：主动请求最新 version.json 并刷新 Service Worker
+    if (location.protocol === 'file:') {
+      window.__onUpdateStatus('当前为本地离线双击打开（file://），请下载最新压缩包或使用在线网页/安卓 App 获取自动更新。', true);
+      return;
+    }
+
+    updateStatusBox.textContent = '正在向服务器检查最新版本…';
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((info) => {
+        const cur = (DATA.meta && DATA.meta.dataVersion) || '';
+        if (navigator.serviceWorker) {
+          navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((rg) => rg.update()));
+        }
+        if (info.version && info.version !== cur) {
+          window.__onUpdateStatus(`发现新版本 v${info.version}！\n${info.notes || ''}\n正在刷新页面加载最新内容…`, true);
+          setTimeout(() => location.reload(true), 900);
+        } else {
+          window.__onUpdateStatus(`✅ 当前已是最新版本 v${info.version || cur}！\n${info.notes || ''}`, true);
+        }
+      })
+      .catch(() => {
+        window.__onUpdateStatus('⚠️ 当前处于离线状态或网络不可达，已继续使用本地离线题库。', true);
+      });
+  });
+
+  document.getElementById('btnResetAllData').addEventListener('click', () => {
+    if (!confirm('确定清空本机所有的背诵进度、重点标星和选择题答题记录吗？')) return;
+    fcProgress = {};
+    starredItems = {};
+    quizAnswers = {};
+    saveJson(STORAGE_KEY_FC, fcProgress);
+    saveJson(STORAGE_KEY_STARS, starredItems);
+    saveJson(STORAGE_KEY_QUIZ, quizAnswers);
+    showToast('已清空本机全部学习记录');
+    closeSettings();
+    switchView(appState.currentView);
+  });
+
   const btnTop = document.getElementById('btnTop');
   window.addEventListener('scroll', () => {
     btnTop.classList.toggle('show', window.scrollY > 280);

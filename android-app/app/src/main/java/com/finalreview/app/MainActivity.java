@@ -8,6 +8,7 @@ import android.content.res.AssetManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -26,18 +27,30 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class MainActivity extends Activity {
 
     private static final String PREF_NAME = "final_review_app_meta";
     private static final String KEY_EXTRACTED_CODE = "extracted_version_code";
 
+    // 全量热更新文件清单：改题库、改样式、加导图、加算法可视化全都能热更新，免重装 APK！
+    private static final String[] HOT_UPDATE_FILES = new String[] {
+        "index.html",
+        "styles.css",
+        "app.js",
+        "algo.js",
+        "data.js"
+    };
+
     private WebView webView;
     private File siteDir;
     private long lastBackPressMs = 0L;
+    private volatile boolean isCheckingUpdate = false;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    @SuppressLint("SetJavaScriptEnabled")
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,26 +68,51 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setAllowFileAccessFromFileURLs(true);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
 
+        webView.addJavascriptInterface(new UpdaterBridge(), "AndroidUpdater");
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
 
         File indexFile = new File(siteDir, "index.html");
         webView.loadUrl("file://" + indexFile.getAbsolutePath());
 
-        // 启动后在后台静默检查 GitHub 最新题库（断网自动静默跳过，绝不阻塞离线使用）
-        checkGitHubHotUpdateAsync();
+        // 启动时在后台静默检查一次热更新（断网自动跳过）
+        checkGitHubHotUpdateAsync(false);
     }
 
     /**
-     * 首次安装或升级 APK 时，将内置 assets/site 完整释放到应用内部存储，
-     * 这样既能 100% 离线秒开，又支持后续热更新直接覆盖 data.js。
+     * 提供给前端“设置 -> 立即检查更新”按钮调用的原生桥接对象
      */
+    private class UpdaterBridge {
+        @JavascriptInterface
+        public String getVersionSummary() {
+            String dataVer = readLocalVersion();
+            if (dataVer.isEmpty()) dataVer = "内置版";
+            return "App v" + BuildConfig.VERSION_NAME + " · 题库 v" + dataVer;
+        }
+
+        @JavascriptInterface
+        public void checkUpdateManual() {
+            checkGitHubHotUpdateAsync(true);
+        }
+    }
+
+    private void notifyWebStatus(String msg, boolean done) {
+        mainHandler.post(() -> {
+            if (webView == null || isFinishing() || isDestroyed()) return;
+            String safeMsg = JSONObject.quote(msg);
+            webView.evaluateJavascript(
+                    "if(window.__onUpdateStatus){window.__onUpdateStatus(" + safeMsg + "," + done + ");}",
+                    null
+            );
+        });
+    }
+
     private void ensureLocalSiteReady() {
         SharedPreferences prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
         int lastCode = prefs.getInt(KEY_EXTRACTED_CODE, -1);
@@ -95,65 +133,94 @@ public class MainActivity extends Activity {
         String[] list = am.list(assetPath);
         if (list == null || list.length == 0) {
             File parent = outDir.getParentFile();
-            if (parent != null && !parent.exists()) {
-                parent.mkdirs();
-            }
+            if (parent != null && !parent.exists()) parent.mkdirs();
             try (InputStream in = am.open(assetPath);
                  FileOutputStream out = new FileOutputStream(outDir)) {
                 byte[] buf = new byte[8192];
                 int len;
-                while ((len = in.read(buf)) > 0) {
-                    out.write(buf, 0, len);
-                }
+                while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
             }
             return;
         }
-        if (!outDir.exists()) {
-            outDir.mkdirs();
-        }
+        if (!outDir.exists()) outDir.mkdirs();
         for (String name : list) {
             copyAssetDir(assetPath + "/" + name, new File(outDir, name));
         }
     }
 
-    /**
-     * 后台多源静默检测 GitHub 上的 site/version.json，有新版则下载 site/data.js 原子覆盖。
-     */
-    private void checkGitHubHotUpdateAsync() {
-        final String repo = BuildConfig.GITHUB_REPO;
-        final String branch = BuildConfig.GITHUB_BRANCH;
-        if (repo == null || repo.isEmpty() || repo.contains("YOUR_GITHUB_USER")) {
+    private void checkGitHubHotUpdateAsync(boolean manual) {
+        if (isCheckingUpdate) {
+            if (manual) notifyWebStatus("正在检查更新中，请稍候…", false);
             return;
         }
 
+        final String repo = BuildConfig.GITHUB_REPO;
+        final String branch = BuildConfig.GITHUB_BRANCH;
+        if (repo == null || repo.isEmpty() || repo.contains("YOUR_GITHUB_USER")) {
+            if (manual) notifyWebStatus("未配置远端仓库地址。", true);
+            return;
+        }
+
+        isCheckingUpdate = true;
         new Thread(() -> {
             try {
                 String localVersion = readLocalVersion();
-                String remoteVersionJson = fetchFromMirrors(repo, branch, "site/version.json");
-                if (remoteVersionJson == null) {
-                    return; // 断网或超时，静默跳过
+                if (manual) notifyWebStatus("正在连接国内加速节点查询最新版本…", false);
+
+                MirrorResult verRes = fetchFromMirrors(repo, branch, "site/version.json");
+                if (verRes == null) {
+                    if (manual) {
+                        notifyWebStatus("⚠️ 连接更新节点失败（请确认手机已联网，稍后再试）。\n本地离线题库可正常使用。", true);
+                    }
+                    return;
                 }
 
-                JSONObject remoteObj = new JSONObject(remoteVersionJson);
+                JSONObject remoteObj = new JSONObject(verRes.content);
                 String remoteVersion = remoteObj.optString("version", "").trim();
-                String notes = remoteObj.optString("notes", "题库与考点已更新").trim();
+                String notes = remoteObj.optString("notes", "题库与界面功能已更新").trim();
 
                 if (remoteVersion.isEmpty() || remoteVersion.equals(localVersion)) {
-                    return; // 已是最新
+                    if (manual) {
+                        notifyWebStatus("✅ 当前已是最新版本 v" + localVersion + "（节点：" + verRes.sourceName + "）\n" + notes, true);
+                    }
+                    return;
                 }
 
-                String newDataJs = fetchFromMirrors(repo, branch, "site/data.js");
-                if (newDataJs == null || !newDataJs.contains("window.REVIEW_DATA")) {
-                    return; // 校验不通过，拒绝覆盖以防损坏本地题库
+                // 拉取全部前端核心文件到内存，全部校验通过后再原子覆盖！
+                Map<String, String> downloaded = new LinkedHashMap<>();
+                for (int i = 0; i < HOT_UPDATE_FILES.length; i++) {
+                    String fname = HOT_UPDATE_FILES[i];
+                    if (manual) {
+                        notifyWebStatus("发现新版本 v" + remoteVersion + "，正在下载 (" + (i + 1) + "/" + HOT_UPDATE_FILES.length + ")：" + fname + " …", false);
+                    }
+                    MirrorResult fileRes = fetchFromMirrors(repo, branch, "site/" + fname);
+                    if (fileRes == null || fileRes.content.trim().isEmpty()) {
+                        if (manual) notifyWebStatus("⚠️ 下载 " + fname + " 失败，已保留原本地版本不受影响。", true);
+                        return;
+                    }
+                    if ("data.js".equals(fname) && !fileRes.content.contains("window.REVIEW_DATA")) {
+                        if (manual) notifyWebStatus("⚠️ 校验 data.js 完整性失败，已取消覆盖。", true);
+                        return;
+                    }
+                    downloaded.put(fname, fileRes.content);
                 }
 
-                // 原子写入 data.js 与 version.json
-                writeFileAtomically(new File(siteDir, "data.js"), newDataJs);
-                writeFileAtomically(new File(siteDir, "version.json"), remoteVersionJson);
+                // 全部下载校验通过，原子写入本地 site/ 目录
+                for (Map.Entry<String, String> entry : downloaded.entrySet()) {
+                    writeFileAtomically(new File(siteDir, entry.getKey()), entry.getValue());
+                }
+                writeFileAtomically(new File(siteDir, "version.json"), verRes.content);
 
+                if (manual) {
+                    notifyWebStatus("🎉 已成功下载 v" + remoteVersion + "（全量页面与题库）！请在弹窗点击立即刷新。", true);
+                }
                 mainHandler.post(() -> showUpdateDialog(remoteVersion, notes));
-            } catch (Exception ignored) {
-                // 静默忽略任何网络/解析异常，保证离线体验零干扰
+            } catch (Exception e) {
+                if (manual) {
+                    notifyWebStatus("⚠️ 检查更新出错：" + e.getMessage(), true);
+                }
+            } finally {
+                isCheckingUpdate = false;
             }
         }).start();
     }
@@ -173,19 +240,27 @@ public class MainActivity extends Activity {
         }
     }
 
-    private String fetchFromMirrors(String repo, String branch, String relPath) {
+    private static class MirrorResult {
+        final String sourceName;
+        final String content;
+        MirrorResult(String sourceName, String content) {
+            this.sourceName = sourceName;
+            this.content = content;
+        }
+    }
+
+    private MirrorResult fetchFromMirrors(String repo, String branch, String relPath) {
         long ts = System.currentTimeMillis();
-        String[] urls = new String[] {
-            // 优先走国内校园网/运营商直连更稳的 jsDelivr 与国内镜像，最后兜底 GitHub Raw
-            "https://cdn.jsdelivr.net/gh/" + repo + "@" + branch + "/" + relPath + "?t=" + ts,
-            "https://fastly.jsdelivr.net/gh/" + repo + "@" + branch + "/" + relPath + "?t=" + ts,
-            "https://ghproxy.net/https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath,
-            "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath + "?t=" + ts
+        String[][] mirrors = new String[][] {
+            { "jsDelivr 国内", "https://cdn.jsdelivr.net/gh/" + repo + "@" + branch + "/" + relPath + "?t=" + ts },
+            { "Fastly CDN", "https://fastly.jsdelivr.net/gh/" + repo + "@" + branch + "/" + relPath + "?t=" + ts },
+            { "GHProxy 镜像", "https://ghproxy.net/https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath },
+            { "GitHub Raw", "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + relPath + "?t=" + ts }
         };
-        for (String urlStr : urls) {
-            String content = httpGet(urlStr);
+        for (String[] m : mirrors) {
+            String content = httpGet(m[1]);
             if (content != null && !content.trim().isEmpty()) {
-                return content;
+                return new MirrorResult(m[0], content);
             }
         }
         return null;
@@ -197,20 +272,16 @@ public class MainActivity extends Activity {
             URL url = new URL(urlStr);
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(3000);
-            conn.setReadTimeout(5000);
+            conn.setConnectTimeout(3500);
+            conn.setReadTimeout(6000);
             conn.setUseCaches(false);
-            conn.setRequestProperty("User-Agent", "FinalReviewApp/1.0");
-            if (conn.getResponseCode() != 200) {
-                return null;
-            }
+            conn.setRequestProperty("User-Agent", "FinalReviewApp/1.2");
+            if (conn.getResponseCode() != 200) return null;
             try (BufferedReader br = new BufferedReader(
                     new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
                 StringBuilder sb = new StringBuilder();
                 String line;
-                while ((line = br.readLine()) != null) {
-                    sb.append(line).append('\n');
-                }
+                while ((line = br.readLine()) != null) sb.append(line).append('\n');
                 return sb.toString();
             }
         } catch (Exception e) {
@@ -226,9 +297,7 @@ public class MainActivity extends Activity {
             fos.write(content.getBytes(StandardCharsets.UTF_8));
             fos.flush();
         }
-        if (target.exists()) {
-            target.delete();
-        }
+        if (target.exists()) target.delete();
         if (!tmp.renameTo(target)) {
             throw new IOException("Atomic rename failed for " + target.getName());
         }
@@ -237,11 +306,13 @@ public class MainActivity extends Activity {
     private void showUpdateDialog(String version, String notes) {
         if (isFinishing() || isDestroyed()) return;
         new AlertDialog.Builder(this)
-                .setTitle("发现最新题库 v" + version)
-                .setMessage(notes + "\n\n点击“立即刷新”即可生效（你的背诵进度和标星不会丢失）。")
+                .setTitle("发现最新内容 v" + version)
+                .setMessage(notes + "\n\n点击“立即刷新”即可生效（背诵进度、标星与答题记录不会丢失）。")
                 .setPositiveButton("立即刷新", (dialog, which) -> {
-                    webView.reload();
-                    Toast.makeText(this, "已更新至最新题库 v" + version, Toast.LENGTH_SHORT).show();
+                    webView.clearCache(true);
+                    File indexFile = new File(siteDir, "index.html");
+                    webView.loadUrl("file://" + indexFile.getAbsolutePath());
+                    Toast.makeText(this, "已更新至 v" + version, Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("稍后", null)
                 .show();
